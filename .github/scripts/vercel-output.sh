@@ -40,12 +40,15 @@ cp -r "$PUBLIC" "$OUT/static"
 # they must keep answering. The pages use relative links only, which is what
 # lets them work under this prefix. The route sits after "filesystem", so a
 # Hugo page at /apps/earthmarks/ would shadow it; check-build.sh asserts there
-# is none.
+# is none. The bare /apps/earthmarks gets its own redirect before "filesystem":
+# trailingSlash only adds the slash to paths that exist here, so without it the
+# link without a slash was a 404.
 cat > "$OUT/config.json" <<'JSON'
 {
   "version": 3,
   "trailingSlash": true,
   "routes": [
+    { "src": "/apps/earthmarks", "status": 308, "headers": { "Location": "/apps/earthmarks/" } },
     { "handle": "filesystem" },
     { "src": "/apps/earthmarks/(.*)", "dest": "https://earthmarks.vercel.app/$1" },
     { "src": "/pt-br/.*", "status": 404, "dest": "/pt-br/404.html" },
