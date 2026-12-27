@@ -397,6 +397,8 @@ Both check out submodules recursively with `fetch-depth: 0` (needed for `enableG
 
 Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. `vercel.json` sets `trailingSlash: true`. There is no `static/_redirects` — that was Netlify-era.
 
+**`/apps/earthmarks/` is not built here.** The routes live in `.github/scripts/vercel-output.sh` (the `rewrites` key of `vercel.json` is never read, because the deploy is `--prebuilt`), and one of them proxies `/apps/earthmarks/(.*)` to `https://earthmarks.vercel.app/$1`, the Earthmarks app's own Vercel project built from `site/` in `italolelis/earthmarks`. The App Store listing links its privacy and support pages there. The gate asserts nothing is generated under that prefix, since a real file would shadow the proxy.
+
 ## Analytics and privacy
 
 **Google Analytics was removed** (it was `G-KYX115R541`). No `googleAnalytics` key, no `[privacy.googleAnalytics]` block. Replaced by **Vercel Web Analytics + Speed Insights**, configured under `[params.analytics.vercel]` and rendered by `layouts/partials/plugin/analytics.html` as two `<script defer>` tags from `/_vercel/*`. No npm package involved.

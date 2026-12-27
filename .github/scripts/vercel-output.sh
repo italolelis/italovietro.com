@@ -31,12 +31,23 @@ cp -r "$PUBLIC" "$OUT/static"
 # "handle": "filesystem" serves any real file first; the two rules after it are
 # the fallbacks, so a missing Portuguese page gets the Portuguese 404 instead of
 # the English one.
+#
+# /apps/earthmarks/ is the landing, privacy and support pages of the Earthmarks
+# iPhone app. They live in the app's own repo (italolelis/earthmarks, site/) and
+# deploy to their own Vercel project, so this route proxies to it rather than
+# copying the pages in here: one source, and an app release never needs a site
+# release. The App Store listing links to these URLs, App Review included, so
+# they must keep answering. The pages use relative links only, which is what
+# lets them work under this prefix. The route sits after "filesystem", so a
+# Hugo page at /apps/earthmarks/ would shadow it; check-build.sh asserts there
+# is none.
 cat > "$OUT/config.json" <<'JSON'
 {
   "version": 3,
   "trailingSlash": true,
   "routes": [
     { "handle": "filesystem" },
+    { "src": "/apps/earthmarks/(.*)", "dest": "https://earthmarks.vercel.app/$1" },
     { "src": "/pt-br/.*", "status": 404, "dest": "/pt-br/404.html" },
     { "src": "/.*", "status": 404, "dest": "/404.html" }
   ]

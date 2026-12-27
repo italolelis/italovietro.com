@@ -1807,6 +1807,14 @@ contains "$EN_HOME" '/lib/fontawesome-free/' 'icon CSS is served from this origi
 absent_from "$EN_HOME" 'typeit' 'no typing animation script on the en home page'
 absent_from "$PT_HOME" 'typeit' 'nor on the pt-br home page'
 
+# /apps/earthmarks/ is proxied to the Earthmarks app's own Vercel project by a
+# route in .github/scripts/vercel-output.sh. That route comes after "filesystem",
+# so anything Hugo writes under the prefix would silently replace the app's
+# pages -- including the privacy and support URLs App Review follows.
+echo 'Earthmarks proxy'
+missing "$PUBLIC/apps/earthmarks/index.html" 'nothing built at /apps/earthmarks/, so the proxy route answers'
+missing "$PUBLIC/apps/earthmarks/privacy/index.html" 'nor at its privacy page'
+
 # Presence only. These assert the rules survive a refactor or a theme bump --
 # they say nothing about whether the result looks right, which is why the
 # interaction work is signed off by review in both themes rather than by CI.
