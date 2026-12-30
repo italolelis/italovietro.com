@@ -68,6 +68,10 @@ _Avoid_: App card, tile, product, project
 The legal notice German law requires, covering this site and the apps' own sites, in three languages on one page. The one place the legal name and a postal address appear. Called by its German name in every language.
 _Avoid_: Imprint, legal notice, legal page, about the publisher
 
+**Theme**:
+The reader's choice of light or dark. It follows the system until they press the switch in the header, and is remembered in their browser. The word does not mean a Hugo theme: the one this site was built on is called LoveIt, by name -- see [ADR-0007](./docs/adr/0007-the-site-owns-its-templates.md). Older comments say "the theme" for LoveIt; they change as its code goes.
+_Avoid_: Mode, colour scheme, skin; "the theme" for LoveIt
+
 **Post-build assertion**:
 A check in `scripts/check-build.sh` run against the generated HTML and compiled CSS, not against source. It asserts what a browser receives, so it survives reorganisation of content and stylesheets.
 _Avoid_: Test, lint, smoke test
