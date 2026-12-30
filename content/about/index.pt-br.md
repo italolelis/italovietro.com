@@ -39,6 +39,8 @@ Quando não estou pensando em sistemas distribuídos, você me encontra gerencia
 
 {{< plate src="images/plates/desk.webp" alt="Uma aquarela de uma escrivaninha em Berlim ao entardecer: um pequeno homelab com luzes piscando, uma chaleira e um coador sobre uma balança, um dado de vinte lados e um caderno. Na parede, um desenho infantil de uma família de três e um cartão-postal de uma praia tropical; pela janela, a Fernsehturm contra um céu alaranjado." >}}
 
----
+## Sobre essa parede {#cobogo}
 
-Se quiser que eu fale no seu evento ou no seu podcast, escreva para [me@italovietro.com](mailto:me@italovietro.com). O que já fiz está em [Palestras](/pt-br/palestras/), e bio e fotos estão no [kit do palestrante](/pt-br/palestras/kit/).
+Essa parede vazada que aparece em todas as páginas é um *cobogó*. É um bloco brasileiro, inventado no Recife em 1929, e o nome vem dos três engenheiros que o criaram: Coimbra, Boeckmann e Góis. Ele deixa passar a luz e a brisa, o que faz toda a diferença no calor do Nordeste, onde eu comecei.
+
+Cada seção aqui tem o seu próprio bloco. E sim, um deles é uma xícara de café feita de servidores.

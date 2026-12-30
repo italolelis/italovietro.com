@@ -39,6 +39,8 @@ When I'm not thinking about distributed systems, you'll find me managing my home
 
 {{< plate src="images/plates/desk.webp" alt="A watercolour of a desk in Berlin at dusk: a small homelab with blinking lights, a kettle and a pour-over on a scale, a twenty-sided die and a notebook. On the wall, a child’s drawing of a family of three and a postcard from a tropical beach; through the window, the Fernsehturm against an orange sky." >}}
 
----
+## About that wall {#cobogo}
 
-If you'd like me at your event or on your podcast, write to [me@italovietro.com](mailto:me@italovietro.com). What I've done so far is in [Speaking](/speaking/), and a bio and photos are in the [speaker kit](/speaking/kit/).
+The pierced wall on every page is a *cobogó*. It's a Brazilian block, invented in Recife in 1929, and the name comes from the three engineers behind it: Coimbra, Boeckmann and Góis. It lets the light and the breeze through, which matters a lot in the heat of the Northeast, where I started.
+
+Every section here has its own block. And yes, one of them is a coffee cup made of servers.

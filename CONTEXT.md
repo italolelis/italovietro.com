@@ -12,7 +12,7 @@ _Avoid_: Container, wrapper, content width, column width
 Retired. The sentence on the home page that linked to each section, while the phone's header hid them behind a button. The header shows all five on every screen now, and the home page shows what is in them.
 
 **Invitation**:
-The sentence that says how to book Italo to speak: the address and the speaker kit. Held in the home page's front matter and printed in the footer of every page, so there is one copy. About closes on the same thing in its own words.
+The sentence that says how to book Italo to speak: the address and the speaker kit. Held in the home page's front matter and printed in the footer of every page, so there is one copy.
 _Avoid_: Call to action, CTA, contact block, contact form
 
 **Greeting**:

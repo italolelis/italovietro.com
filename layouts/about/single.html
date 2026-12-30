@@ -1,0 +1,30 @@
+{{- /* About. The words are one Markdown file; this stands each heading beside its text, on a
+       band of its own ground. What is above the first heading is the hello: the portrait
+       and who Italo is. The last part tells where the wall comes from, and has one beside
+       it: it is found by its anchor, `#cobogo`, which the footer of every page links to.
+
+       It ended on how to book Italo. The footer says that now, right under it. */ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- $parts := split (.Content | string) "<h2" -}}
+    {{- partial "page-top.html" (dict "page" .) -}}
+    <div class="single about">
+        <div class="about__hello">
+            <div class="content">{{ index $parts 0 | safeHTML }}</div>
+        </div>
+        {{- range after 1 $parts }}
+            {{- $part := split (printf "<h2%s" .) "</h2>" -}}
+            {{- $wall := in (index $part 0) `id="cobogo"` }}
+        <section class="about__part{{ if $wall }} about__part--wall{{ end }}">
+            <div class="about__in">
+                {{- if $wall }}
+                <div class="about__wall">{{ partial "cobogo.html" (dict "page" $ "block" "home" "cols" 4 "rows" 3 "cup" (dict "col" 2 "row" 1)) }}</div>
+                {{- end }}
+                <div class="about__head">{{ index $part 0 | safeHTML }}</h2></div>
+                <div class="content">{{ delimit (after 1 $part) "</h2>" | safeHTML }}</div>
+            </div>
+        </section>
+        {{- end }}
+    </div>
+{{- end -}}

@@ -154,6 +154,8 @@ other = "The books I hand over first"
 other = "Menu"
 ["site.talk"]
 other = "Come and talk"
+["site.wall"]
+other = "Why the clay blocks?"
 ["site.home"]
 other = "Home"
 ["site.notFound"]

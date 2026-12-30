@@ -541,11 +541,15 @@ matches "$CSS" '\.home-floor__light\{[^}]*skewX\(var\(--lean,' 'the light on the
 # "Beyond the Code" moved to About, whole, with its Plate.
 text_has "$EN_ABOUT" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
 text_has "$PT_ABOUT" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
-# About ends on the way to book him.
+# The wall's story: at the foot of About, and one link to it in every footer (ADR-0008).
 for f in "$EN_ABOUT" "$PT_ABOUT"; do
-    in_order "$f" '<hr>.*href=mailto:me@italovietro.com.*speaking|<hr>.*href=mailto:me@italovietro.com.*palestras' "About ends on how to book him (${f#"$PUBLIC"/})"
+    in_order "$f" '<section class="about__part about__part--wall">.*<svg class="cobogo".*<h2 id=cobogo>.*<em>cobogó</em>.*1929.*</section></div></main>' "About ends on where the wall comes from (${f#"$PUBLIC"/})"
+    occurs "$f" '<section class=about__part>' 4 'after the people, the teams, the systems and the rest of life'
+    absent_from "$f" 'class=content><h2' 'and every heading stands beside its text'
 done
-rule_sets ':where\(\.single \.content\) figure' 'margin:0' 'the portrait is on the left edge, with every other figure (ADR-0004)'
+contains "$EN_POST" '<a href=/about/#cobogo>Why the clay blocks?</a>' 'the footer links to it'
+contains "$PT_HOME" '<a href=/pt-br/sobre/#cobogo>Por que esses blocos?</a>' 'in Portuguese too'
+rule_sets ':where\(\.single \.content\) figure' 'margin:0' 'a figure is on the left edge, the portrait too (ADR-0004)'
 rule_lacks '.*\.portrait(__img)?' 'text-align:center|margin:[^;]*auto' 'and nothing centres it'
 
 # The one assertion in this script that reads source and not output, because the output
@@ -2033,8 +2037,8 @@ wall "$PUBLIC/recommended-reading/index.html" '<rect x="32" y="24" width="14"' '
 wall "$PUBLIC/speaking/index.html" '<circle cx="50" cy="50" r="13"' 'Speaking'
 wall "$EN_KIT" '<circle cx="50" cy="50" r="13"' 'the speaker kit'
 wall "$EN_APPS" 'width="34" height="34" rx="10"' 'Apps'
-wall "$EN_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About'
-wall "$PT_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About, in Portuguese,'
+contains "$EN_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About opens beside its own Block'
+contains "$PT_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About opens beside its own Block'
 absent_from "$EN_POST" 'class="cobogo"' 'a post opens on its words, with no wall'
 for page in "$EN_POST" "$EN_ARCHIVE" "$EN_APPS"; do
     in_order "$page" '<footer class=footer>.*<h2 class=footer-title>Come and talk</h2>.*href=mailto:me@italovietro.com.*href=/speaking/kit/' "${page#"$PUBLIC"/}: the footer says how to book a talk"
