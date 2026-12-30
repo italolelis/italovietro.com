@@ -14,7 +14,7 @@ afternoon:
   text: "If I have at least fifteen minutes, I like to brew a V60 in my Origami cone. I follow [The Barn’s recipe](https://thebarn.de/blogs/the-barn-blog/v60-drip). It’s simple, and it makes a great cup."
   recipe:
     - name: "Coffee"
-      value: "14 g, ground on my Porlex Mini"
+      value: "15 g, ground on my Porlex Mini"
     - name: "Water"
       value: "250 g, at 94 °C"
     - name: "Time"

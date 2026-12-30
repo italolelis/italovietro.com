@@ -14,7 +14,7 @@ afternoon:
   text: "Se eu tenho pelo menos quinze minutos, gosto de preparar um V60 no meu cone da Origami. Sigo a [receita da The Barn (em inglês)](https://thebarn.de/blogs/the-barn-blog/v60-drip). É simples, e o café fica ótimo."
   recipe:
     - name: "Café"
-      value: "14 g, moído no Porlex Mini"
+      value: "15 g, moído no Porlex Mini"
     - name: "Água"
       value: "250 g, a 94 °C"
     - name: "Tempo"
