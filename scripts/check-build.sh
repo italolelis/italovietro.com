@@ -1855,15 +1855,28 @@ PT_PRIVACY="$PUBLIC/pt-br/privacidade/index.html"
 exists "$EN_PRIVACY" 'the privacy page is built in English'
 exists "$PT_PRIVACY" 'and in Portuguese'
 for page in "$EN_HOME" "$EN_APPS" "$EN_ARCHIVE" "$EN_ABOUT"; do
-    matches "$page" 'footer-legal"><a href=/privacy/>Privacy</a>' "${page#"$PUBLIC"/}: the footer links the privacy page"
+    matches "$page" 'footer-legal"><a href=/impressum/>Impressum</a> · <a href=/privacy/>Privacy</a>' "${page#"$PUBLIC"/}: the footer links the Impressum and the privacy page"
 done
 for page in "$PT_HOME" "$PT_APPS" "$PT_ARCHIVE" "$PT_ABOUT"; do
-    matches "$page" 'footer-legal"><a href=/pt-br/privacidade/>Privacidade</a>' "${page#"$PUBLIC"/}: the footer links the privacy page"
+    matches "$page" 'footer-legal"><a href=/pt-br/impressum/>Impressum</a> · <a href=/pt-br/privacidade/>Privacidade</a>' "${page#"$PUBLIC"/}: the footer links the privacy page"
 done
 for page in "$EN_PRIVACY" "$PT_PRIVACY"; do
     contains "$page" 'mailto:me@italovietro.com' "${page#"$PUBLIC"/}: says who to write to"
     contains "$page" 'Vercel Web Analytics' "${page#"$PUBLIC"/}: names the analytics the site loads"
 done
+# The Impressum: a legal page, so what is asserted is that it is whole. The address is the
+# one Online-Impressum matches letters by, and losing its number loses the letters.
+echo 'Impressum'
+for page in "$PUBLIC/impressum/index.html" "$PUBLIC/pt-br/impressum/index.html"; do
+    name="${page#"$PUBLIC"/}"
+    exists "$page" "$name is built"
+    occurs "$page" 'class=imprint lang=' 3 "$name: three languages"
+    in_order "$page" 'lang=de>.*lang=en>.*lang=pt-BR>' "$name: German first"
+    occurs "$page" 'Italo Lelis de Vietro<br>c/o Online-Impressum 14808<br>Europaring 90<br>53757 Sankt Augustin<br>' 3 "$name: the whole address, in each"
+    occurs "$page" 'href=https://mein.online-impressum.de/italovietro-com/' 3 "$name: the contact form, in each"
+    contains "$page" 'mailto:me@italovietro.com' "$name: the email"
+done
+
 picture_hosts=$(grep -rhoE '<img[^>]* src="?https?://[^/" >]+' "$PUBLIC" --include='*.html' | grep -oE 'https?://[^/]+$' | sort -u |
     grep -vE '^https://(github\.com|images-na\.ssl-images-amazon\.com|prodimage\.images-bn\.com)$' || true)
 if [ -z "$picture_hosts" ]; then

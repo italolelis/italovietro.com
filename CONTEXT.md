@@ -60,6 +60,10 @@ _Avoid_: Press kit, media kit, EPK, bio page
 One of Italo's own apps on the Apps page: its icon, its name, a sentence, where it stands, and the top of one real screen, painted in the app's own colour. Not an Entry: there are few apps and each has a look of its own. An app gets a panel once its own site is live, never as a placeholder.
 _Avoid_: App card, tile, product, project
 
+**Impressum**:
+The legal notice German law requires, covering this site and the apps' own sites, in three languages on one page. The one place the legal name and a postal address appear. Called by its German name in every language.
+_Avoid_: Imprint, legal notice, legal page, about the publisher
+
 **Post-build assertion**:
 A check in `scripts/check-build.sh` run against the generated HTML and compiled CSS, not against source. It asserts what a browser receives, so it survives reorganisation of content and stylesheets.
 _Avoid_: Test, lint, smoke test

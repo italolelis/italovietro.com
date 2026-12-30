@@ -1,0 +1,54 @@
+# The Impressum (layouts/impressum/single.html), the one place its facts are written.
+#
+# The address belongs to Online-Impressum.de, which accepts legal mail for Italo. Keep it
+# as they give it, number included: without "Online-Impressum 14808" a letter cannot be
+# matched to him. Their basic package covers one project, and they confirmed in writing
+# (December 2026) that this site and the apps under /apps/ are one, and that the apps'
+# pages may link here. If that subscription ends, this address has to go the same day.
+#
+# The name is the legal one, which an Impressum needs; the site says "Italo Vietro".
+name: "Italo Lelis de Vietro"
+address:
+  - "italovietro.com – Italo Lelis de Vietro"
+  - "c/o Online-Impressum 14808"
+  - "Europaring 90"
+  - "53757 Sankt Augustin"
+# The second way to reach him that § 5 DDG asks for, beside the email.
+form: "https://mein.online-impressum.de/italovietro-com/"
+
+# One page holds all three languages, German first, whichever language the site is being
+# read in. German is not a language of the site, only of this page.
+languages:
+  - lang: "de"
+    heading: "Deutsch"
+    provider: "Angaben gemäß § 5 DDG"
+    country: "Deutschland"
+    contact: "Kontakt"
+    email: "E-Mail"
+    formLabel: "Kontaktformular"
+    formNote: "über den Button „Zweiter Kontaktweg“"
+    responsible: "Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV"
+    sameAddress: "Anschrift wie oben"
+    scope: "Dieses Impressum gilt für italovietro.com und die Seiten der Apps unter italovietro.com/apps/."
+  - lang: "en"
+    heading: "English"
+    provider: "Information under § 5 DDG (German Digital Services Act)"
+    country: "Germany"
+    contact: "Contact"
+    email: "Email"
+    formLabel: "Contact form"
+    formNote: "through the button “Zweiter Kontaktweg”"
+    responsible: "Responsible for the content under § 18 (2) MStV"
+    sameAddress: "address as above"
+    scope: "This legal notice covers italovietro.com and the pages of the apps under italovietro.com/apps/."
+  - lang: "pt-BR"
+    heading: "Português"
+    provider: "Informações conforme o § 5 da DDG (lei alemã de serviços digitais)"
+    country: "Alemanha"
+    contact: "Contato"
+    email: "E-mail"
+    formLabel: "Formulário de contato"
+    formNote: "pelo botão “Zweiter Kontaktweg”"
+    responsible: "Responsável pelo conteúdo conforme o § 18 (2) do MStV"
+    sameAddress: "endereço acima"
+    scope: "Este aviso legal vale para italovietro.com e para as páginas dos apps em italovietro.com/apps/."

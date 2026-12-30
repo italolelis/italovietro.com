@@ -28,6 +28,7 @@ italovietro.com/
 │   └── music/
 ├── content/                     # see content map below
 ├── data/upcoming.yaml           # confirmed future appearances
+├── data/imprint.yaml            # the Impressum's name, address and wording
 ├── i18n/                        # strings for the episode layout and the speaking links, merged over the theme's
 ├── docs/
 │   ├── adr/                     # 6 architecture decision records
@@ -56,6 +57,7 @@ Page bundles, one file per language. **The directory name is not the URL** — `
 | `content/recommended-reading/` | `/recommended-reading/` | `/pt-br/leituras-recomendadas/` |
 | `content/speaking/` | `/speaking/` | `/pt-br/palestras/` |
 | `content/apps/` | `/apps/` | `/pt-br/apps/` |
+| `content/impressum/` | `/impressum/` | `/pt-br/impressum/` |
 | `content/privacy/` | `/privacy/` | `/pt-br/privacidade/` |
 | `content/speaker-kit/` | `/speaking/kit/` | `/pt-br/palestras/kit/` |
 | `content/episodes/<slug>/` | `/episodes/<slug>/` | `/pt-br/episodes/<slug>/` |
@@ -99,6 +101,7 @@ layouts/
 ├── index.rss.xml, posts/rss.xml, # theme mirrors: .Site.Language.Locale
 │   taxonomy/rss.xml
 ├── apps/single.html              # the Apps page: one App panel per app
+├── impressum/single.html         # the Impressum, three languages on one page
 ├── episodes/single.html          # episode pages
 ├── posts/single.html             # a post: the masthead, the Contents box without emoji, the footer
 ├── partials/
@@ -402,6 +405,8 @@ Both check out submodules recursively with `fetch-depth: 0` (needed for `enableG
 Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. `vercel.json` sets `trailingSlash: true`. There is no `static/_redirects` — that was Netlify-era.
 
 **The Apps page** (`content/apps/`, `layouts/apps/single.html`, `_apps.scss`) shows one **App panel** per app, from `apps` in front matter: `id`, `name`, `url`, `icon`, `screen`, `screenAlt`, `blurb`, `status`. The panel is painted in `--app-<id>`, a token in `_tokens.scss` for both modes. An app is listed once its own site answers, not before. Keep its files flat in the bundle (`earthmarks-icon.svg`): a directory named after the app would publish under the proxied prefix below.
+
+**The Impressum** (`layouts/impressum/single.html`) renders `data/imprint.yaml`: one page holding German, English and Portuguese, the same in both site languages. The comments in that file say whose address it is and what it may be used for. Every app's own site links to it.
 
 **The privacy page** states what the site loads. A change to analytics, hosting or where pictures come from is a change to that page, in both languages.
 

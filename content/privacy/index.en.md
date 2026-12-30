@@ -12,7 +12,7 @@ In short: no cookies, no ads, no account, and nothing that follows you to other 
 
 ## Who is responsible
 
-Italo Vietro runs this site. For anything about privacy, write to [me@italovietro.com](mailto:me@italovietro.com).
+Italo Vietro runs this site. For anything about privacy, write to [me@italovietro.com](mailto:me@italovietro.com). The full name and postal address are in the [Impressum](/impressum/).
 
 ## When you open a page
 
@@ -34,7 +34,9 @@ If you switch between the light and dark themes, your browser remembers the choi
 
 A few older posts show images that load from Amazon, Barnes & Noble or GitHub. When you open one of those posts, that company receives your IP address, as it would if you visited its site.
 
-## If you write an email
+## If you write
+
+The Impressum also links to a contact form. That form is on the site of Online-Impressum.de (Clear-Media UG, Germany), which passes the message on and has [its own privacy policy](https://www.online-impressum.de/datenschutzerklaerung/).
 
 Your message and address are used to answer you, and kept as long as the conversation needs. The legal basis is a legitimate interest in replying (Art. 6(1)(f) GDPR).
 

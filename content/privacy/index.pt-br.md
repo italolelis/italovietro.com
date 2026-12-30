@@ -12,7 +12,7 @@ Em resumo: sem cookies, sem anúncios, sem conta, e nada que siga você em outro
 
 ## Quem é o responsável
 
-Italo Vietro mantém este site. Para qualquer assunto de privacidade, escreva para [me@italovietro.com](mailto:me@italovietro.com).
+Italo Vietro mantém este site. Para qualquer assunto de privacidade, escreva para [me@italovietro.com](mailto:me@italovietro.com). O nome completo e o endereço postal estão no [Impressum](/pt-br/impressum/).
 
 ## Quando você abre uma página
 
@@ -34,7 +34,9 @@ Se você alternar entre os temas claro e escuro, o seu navegador guarda a escolh
 
 Alguns artigos mais antigos mostram imagens carregadas da Amazon, da Barnes & Noble ou do GitHub. Quando você abre um desses artigos, a empresa recebe o seu endereço IP, como receberia se você visitasse o site dela.
 
-## Se você escrever um e-mail
+## Se você escrever
+
+O Impressum também tem um link para um formulário de contato. Esse formulário fica no site da Online-Impressum.de (Clear-Media UG, Alemanha), que repassa a mensagem e tem [a sua própria política de privacidade](https://www.online-impressum.de/datenschutzerklaerung/).
 
 A sua mensagem e o seu endereço são usados para responder a você, e guardados pelo tempo que a conversa precisar. A base legal é o interesse legítimo em responder (art. 6(1)(f) do RGPD).
 

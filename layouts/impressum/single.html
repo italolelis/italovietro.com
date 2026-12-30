@@ -1,0 +1,33 @@
+{{- /*
+    The Impressum, at /impressum/ and /pt-br/impressum/: the legal notice German law asks
+    for, linked from every footer here and on the apps' own sites. The label is the
+    German word in both languages, because that is the one people look for.
+
+    It holds all three languages at once, from data/imprint.yaml, so the address is
+    written once. Each block carries its own `lang`, for screen readers and hyphenation.
+*/ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- $i := hugo.Data.imprint -}}
+    <div class="page single special">
+        <h1 class="single-title">{{ .Title }}</h1>
+        <div class="content" id="content">
+            {{- range $i.languages }}
+                <section class="imprint" lang="{{ .lang }}">
+                    <h2>{{ .heading }}</h2>
+                    <h3>{{ .provider }}</h3>
+                    <address class="imprint__address">
+                        {{- range $i.address }}{{ . }}<br>{{ end }}{{ .country -}}
+                    </address>
+                    <h3>{{ .contact }}</h3>
+                    <p>{{ .email }}: <a href="mailto:{{ site.Params.author.email }}">{{ site.Params.author.email }}</a><br>
+                    <a href="{{ $i.form }}" target="_blank" rel="noopener noreferrer">{{ .formLabel }}</a> ({{ .formNote }})</p>
+                    <h3>{{ .responsible }}</h3>
+                    <p>{{ $i.name }}, {{ .sameAddress }}</p>
+                    <p class="imprint__scope">{{ .scope }}</p>
+                </section>
+            {{- end }}
+        </div>
+    </div>
+{{- end -}}
