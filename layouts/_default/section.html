@@ -44,7 +44,9 @@
         {{- $pages := .Pages.GroupByDate "2006" -}}
         {{- $pages = .Paginate $pages .Site.Params.section.paginate -}}
         {{- range $pages.PageGroups -}}
+            <section class="group">
             <h2 class="group-title">{{ .Key }}</h2>
+            <div class="group__list">
             {{- range .Pages -}}
                 {{- /* The Entry (layouts/partials/entry.html). An off-site piece links
                        to where it ran and opens there; a post written here links to its
@@ -57,6 +59,8 @@
                 {{- with .Params.host }}{{ $date = printf "%s · %s" . $date }}{{ end -}}
                 {{- partial "entry.html" (dict "title" (.Title | emojify) "link" (.Params.externalUrl | default .RelPermalink) "date" $date) -}}
             {{- end -}}
+            </div>
+            </section>
         {{- end -}}
         {{- partial "paginator.html" . -}}
     </div>

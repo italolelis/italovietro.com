@@ -141,6 +141,9 @@ other = "Copiar"
 ["kit.copied"]
 other = "Copiado"
 
+["reading.shelf"]
+other = "Os livros que eu entrego primeiro"
+
 # The site header and the 404 page.
 ["site.menu"]
 other = "Menu"

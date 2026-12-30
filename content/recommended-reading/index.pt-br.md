@@ -1,6 +1,7 @@
 ---
 title: O que estou lendo
 slug: leituras-recomendadas
+subtitle: "Esta não é uma lista completa, mas apenas os que ficaram comigo. Os que eu revisito. Os que eu coloco nas mãos das pessoas quando perguntam “o que devo ler?”"
 aliases: ["/pt-br/minha-lista-de-leitura/"]
 socialImage: /media/image-2.jpg
 draft: false
@@ -8,10 +9,6 @@ draft: false
 
 
 Sempre acreditei que **o conhecimento viaja mais rápido que o código**. Ao longo dos anos, esses livros, newsletters e podcasts moldaram como penso sobre construir sistemas, liderar times e crescer como líder de engenharia.
-
-Esta não é uma lista completa, mas apenas os que ficaram comigo. Os que eu revisito. Os que eu coloco nas mãos das pessoas quando perguntam "o que devo ler?"
-
----
 
 * [Comece por aqui](#comece-por-aqui)
 * [Mais livros](#mais-livros)

@@ -268,3 +268,22 @@
         text-align: left;
     }
 }
+
+// --- The picture at the top -----------------------------------------------
+//
+// A low strip over the text, on a post that has one.
+.featured-image {
+    margin: .5rem 0 1rem;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.featured-image img {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}

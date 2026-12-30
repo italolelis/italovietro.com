@@ -239,7 +239,7 @@ The partials:
 | `base/` | The ground every page stands on: `mixins` (the 1200px container, `wide`), `normalize`, `page` (the document, links), `layout` (the container, and the text of a page that opens on a wall), `controls` (what is laid over a page), `lists` (the indexes of tags and categories), `pagination` |
 | `_typography.scss` | **The site's voice** (ADR-0006), imported after the values and `base/`. The serif stack (`--font-serif`) and the `serif`/`sans` mixins, the size scale, the Measure (`$measure`, `measure`), the masthead mixins (`headline`, `display`, `dek`, `kicker`), and what holds for every `.single` page: the column, the title above it, an article's headings, lists, quotations, tables, pictures, the rule. Page stylesheets read from it and set no `font-family` of their own |
 | `_masthead.scss` | The masthead of a post and of an Episode page (see *The masthead*): kicker, headline, dek, meta line, built from the type module's mixins. Imported after the type module, before the page stylesheets |
-| `_post.scss` | What sits around a post's text: the Contents box (both the floating one and the one inside the article) and the foot (tags, share row, previous and next). The Episode page's share row takes the same rules |
+| `_post.scss` | What sits around a post's text: the Contents box (both the floating one and the one inside the article) and the foot (tags, share row, previous and next), and the picture at the top. The Episode page's share row takes the same rules |
 | `_header.scss` | The header: the title and the mark, the menu, the controls. It is not fixed |
 | `_footer.scss` | The footer and its links |
 | `_cobogo.scss` | The wall of Blocks, and the top of a page that has one |
@@ -248,12 +248,10 @@ The partials:
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
 | `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
 | `_about.scss` | About page + portrait |
-| `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the icon colour per kind, the one hover, and the hairline under an h2 that heads a list of Entries. No page stylesheet restates any of it |
-| `_speaking.scss` | The picture at the top of a page (a post's too), and the Speaking page's own crop of the stage photo. Its Entries are `_entry.scss`'s |
+| `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the one hover, and the grid that stands a heading (a year, a kind of talk) beside its Entries. No page stylesheet restates any of it |
 | `_kit.scss` | The speaker kit: the facts as a two-column list, the two bios, the photos two to a row with their downloads |
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |
-| `_reading-list.scss` | The reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
-| `_archive.scss` | The writing archive and tag pages, around their Entries: the year headings |
+| `_reading-list.scss` | The Shelf (the featured books, spines out: `layouts/recommended-reading/single.html`), the reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
 | `_interactions.scss` | Focus rings, selected text, reduced motion. (The Entry's hover is `_entry.scss`'s) |
 
 **A page stylesheet styles only its own page**, through markup the page declares: a class on its wrapper, or a kind of Entry (`.entry--book`, the reading list's own). A selector that names no page (`.single .content > ul:first-of-type`) matches every page that renders through `.single`; that is how a post's job ladder once rendered as the reading list's nav strip. Rules that are true of every page belong in `_typography.scss`.
@@ -274,7 +272,7 @@ There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing 
 | `--header` | the timeline's bar | `--accent-hover` | the Accent, hovered |
 | `--ink` | body text | `--accent-wash` | the tint under a hovered Entry |
 | `--heading` | headlines, brighter than `--ink` in dark | `--selection-ink` | text over a selection |
-| `--muted` | dates, labels, captions | `--entry-podcast`, `--entry-panel` | the two Entry types that are not the Accent |
+| `--muted` | dates, labels, captions | | |
 | `--hairline` | the faint divider under a heading | `--ep-ink`, `--on-ink` | the Episode ink, and text on a fill of it |
 | `--rule` | a visible rule: a quote's bar, a box | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
 | `--code-paper`, `--code-ink`, `--code-bar`, `--code-bar-shut`, `--code-label`, `--code-mark` | code, the bar over a block of it, and a highlighted line | `--table-paper`, `--table-head`, `--table-line` | a table |
@@ -311,13 +309,14 @@ One partial renders every Entry (CONTEXT.md): a book, a talk, an Upcoming appear
 | `links` | A list of `{ label, url }` on the meta line after `meta`: a talk's Watch, Slides, Event. Absolute ones open in a new tab |
 | `date` | The right-hand column, in tabular figures, on the title's row. Text, because `2020–2023` is a date here. A source goes in front (`Parloa Labs · June 4`): that is how a row tells Elsewhere from a post written here |
 | `note` | HTML under the rest. Only the reading list passes one |
-| `kind` | `book`, `post`, `talk`, `panel`, `podcast`, `host`, `upcoming`; default `post`. Becomes `entry--<kind>` and, for the last five, picks the icon |
+| `kind` | `book`, `post`, `talk`, `panel`, `podcast`, `host`, `upcoming`; default `post`. Becomes `entry--<kind>` |
+| `id` | an anchor. A featured book has one, for its spine on the Shelf |
 | `featured` | bool. The reading list's heavier "Start Here" weight |
 | `level` | Heading level of the title, default 3. The tag page passes 2: its title is the h1 and no year heading comes between |
 
 The shape is title, then date on the same row, then the muted line, then the note; on a phone it is one column, with the date under the meta. A book's author shares the title's line unless it is featured. Rules that hold for it, each asserted by the gate: the title is `600` weight and `margin: 0` on every list (a heading rule meant for prose once made a talk's title 700 with 19px of margin on one page and 600 on another); the date is the only rule that sets tabular figures; there is one hover, a tint and an Accent edge, on every list; and no `[theme=dark]` rule touches an Entry.
 
-A new list of Entries is a new call to this partial, not new markup and not new CSS. An h2 above Entries gets its hairline from them (`.single .content > h2:has(~ .entry)`), so a page declares nothing. The home page renders no Entries: it keeps the same order and the same prose as before it became a layout, and Upcoming appears on the speaking page only (`{{< upcoming >}}`, below), not on the home page.
+A new list of Entries is a new call to this partial, not new markup and not new CSS. A heading above Entries takes its place beside them from the Entries themselves (`.single .content:has(> .entry)`), so a page declares nothing. The home page renders eight, four talks and four pieces of writing, Upcoming first.
 
 ### `talk` — speaking page Entries
 

@@ -3,13 +3,6 @@
 {{- define "content" -}}
     {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
     <div class="page single special opens-on-wall">
-        {{- /* Featured image */ -}}
-        {{- with .Params.featuredimage -}}
-            <div class="featured-image featured-image--stage">
-                <img src="{{ . }}" alt="{{ $.Params.featuredimagealt | default $.Title }}">
-            </div>
-        {{- end -}}
-
         {{- /* Content */ -}}
         <div class="content" id="content">
             {{- .Content | safeHTML -}}
