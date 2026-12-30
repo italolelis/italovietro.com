@@ -530,13 +530,13 @@ while IFS='|' read -r home about quote; do
     contains "$home" ">$quote</a></li>" "quoted on the home page: $quote"
     text_has "$about" "$(sed "s/’/\\&rsquo;/g" <<<"$quote")" 'and said in About'
 done <<QUOTES
-$EN_HOME|$EN_ABOUT|Adding people doesn’t make you faster. Making people effective does.
-$EN_HOME|$EN_ABOUT|Your org chart is your architecture.
-$PT_HOME|$PT_ABOUT|Adicionar pessoas não te faz mais rápido. Tornar as pessoas eficazes, sim.
-$PT_HOME|$PT_ABOUT|Seu organograma é sua arquitetura.
+$EN_HOME|$EN_ABOUT|We all only learn by failing, to be very honest.
+$EN_HOME|$EN_ABOUT|At some point, the success of my team became my own success.
+$EN_HOME|$EN_ABOUT|Engineers like to over-engineer things because it’s cool and fun.
+$PT_HOME|$PT_ABOUT|A gente só aprende errando, pra ser bem sincero.
+$PT_HOME|$PT_ABOUT|Em algum momento, o sucesso do meu time virou o meu próprio sucesso.
+$PT_HOME|$PT_ABOUT|Engenheiro gosta de complicar as coisas porque é legal e divertido.
 QUOTES
-contains "$EN_ABOUT" 'the best engineering cultures are built on trust, not process.' 'and the one that opens a sentence only on the home page'
-contains "$PT_ABOUT" 'as melhores culturas de engenharia são construídas com confiança, não com processo.' 'in Portuguese too'
 matches "$CSS" '\.home-floor__light\{[^}]*skewX\(var\(--lean,' 'the light on the floor turns with the hour'
 # "Beyond the Code" is on About, with its Plate. Rewritten in Italo's own voice with the
 # rest of the page, so what is held here is that it is there and links on, not each word.

@@ -22,11 +22,11 @@ panels:
     page: /coffee
     label: "O que eu preparo, e como"
 quotes:
-  - text: "As melhores culturas de engenharia são construídas com confiança, não com processo."
+  - text: "A gente só aprende errando, pra ser bem sincero."
     section: o-que-aprendi-sobre-pessoas
-  - text: "Adicionar pessoas não te faz mais rápido. Tornar as pessoas eficazes, sim."
+  - text: "Em algum momento, o sucesso do meu time virou o meu próprio sucesso."
     section: o-que-aprendi-sobre-times
-  - text: "Seu organograma é sua arquitetura."
+  - text: "Engenheiro gosta de complicar as coisas porque é legal e divertido."
     section: o-que-aprendi-sobre-sistemas
 ---
 

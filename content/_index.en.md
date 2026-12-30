@@ -22,11 +22,11 @@ panels:
     page: /coffee
     label: "What I brew, and how"
 quotes:
-  - text: "The best engineering cultures are built on trust, not process."
+  - text: "We all only learn by failing, to be very honest."
     section: what-ive-learned-about-people
-  - text: "Adding people doesn’t make you faster. Making people effective does."
+  - text: "At some point, the success of my team became my own success."
     section: what-ive-learned-about-teams
-  - text: "Your org chart is your architecture."
+  - text: "Engineers like to over-engineer things because it’s cool and fun."
     section: what-ive-learned-about-systems
 ---
 
