@@ -1,0 +1,61 @@
+{{- /*
+    A cobogó: a wall of pierced clay Blocks (ADR-0008, CONTEXT.md).
+
+        partial "cobogo.html" (dict "page" . "cols" 4 "rows" 2)
+
+    Each section has a Block of its own, picked here from the page; `block` picks one by
+    name. `cup`, a dict of `col` and `row` counted from nought, puts the cup block of the
+    mark in one place of the wall.
+
+    Decoration, so it is hidden from a screen reader. It is inline and has no script: the
+    Block is drawn once and used in every place of a mask, the mask is laid over the sky
+    twice, a shade darker and a little off for the thickness of the clay and then the face,
+    and the joints are one path. The colours are tokens (_cobogo.scss), so in dark mode the
+    light comes through from the other side.
+
+    The ids are per wall: two walls on a page must not share one.
+*/ -}}
+{{- $blocks := dict
+    "home" (dict "turn" `<path d="M9 9Q46 9 46 46Q9 46 9 9Z"/>`)
+    "writing" (dict "holes" `<rect x="12" y="14" width="76" height="15" rx="7.5"/><rect x="12" y="42" width="54" height="15" rx="7.5"/><rect x="12" y="70" width="76" height="15" rx="7.5"/>`)
+    "reading" (dict "holes" `<rect x="12" y="12" width="14" height="76" rx="3"/><rect x="32" y="24" width="14" height="64" rx="3"/><rect x="52" y="12" width="14" height="76" rx="3"/><rect x="72" y="36" width="14" height="52" rx="3"/>`)
+    "speaking" (dict "turn" `<path d="M87.4 56.6A38 38 0 0 1 56.6 87.4L54.2 73.6A24 24 0 0 0 73.6 54.2Z"/>` "holes" `<circle cx="50" cy="50" r="13"/>`)
+    "apps" (dict "turn" `<rect x="12" y="12" width="34" height="34" rx="10"/>`)
+    "homelab" (dict "holes" `<path fill-rule="evenodd" d="M14 12H86V70H70V88H30V70H14ZM26 12V30H32V12ZM40 12V30H46V12ZM54 12V30H60V12ZM68 12V30H74V12Z"/>`)
+    "coffee" (dict "holes" `<g transform="rotate(32 50 50)"><ellipse cx="50" cy="50" rx="30" ry="42"/><path d="M50 4C32 34 68 66 50 96" fill="none" stroke="white" stroke-width="8"/></g>`)
+    "about" (dict "holes" `<path d="M12 88V48A17 17 0 0 1 46 48V88ZM54 88V48A17 17 0 0 1 88 48V88Z"/><rect x="12" y="12" width="76" height="10" rx="5"/>`)
+-}}
+{{- $sections := dict "posts" "writing" "episodes" "speaking" "recommended-reading" "reading" "speaking" "speaking" "speaker-kit" "speaking" "apps" "apps" "about" "about" "homelab" "homelab" "coffee" "coffee" "tags" "writing" "categories" "writing" -}}
+{{- $name := .block | default (index $sections (index (split (strings.TrimPrefix "/" .page.Path) "/") 0)) | default "home" -}}
+{{- $block := index $blocks $name -}}
+{{- if not $block }}{{ errorf "cobogo.html: there is no Block called %q" $name }}{{ end -}}
+{{- $n := add (.page.Store.Get "walls" | default 0) 1 -}}
+{{- .page.Store.Set "walls" $n -}}
+{{- $w := mul .cols 100 }}{{ $h := mul .rows 100 -}}
+{{- $cup := .cup -}}
+<svg class="cobogo" viewBox="0 0 {{ $w }} {{ $h }}" preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false">
+    <defs>
+        <g id="block-{{ $n }}">
+            {{- with $block.turn }}{{ range slice 0 90 180 270 }}<g transform="rotate({{ . }} 50 50)">{{ $block.turn | safeHTML }}</g>{{ end }}{{ end -}}
+            {{- with $block.holes }}{{ . | safeHTML }}{{ end -}}
+        </g>
+        <linearGradient id="sky-{{ $n }}" x2="0" y2="1"><stop class="cobogo__sky-1"/><stop class="cobogo__sky-2" offset=".6"/><stop class="cobogo__sky-3" offset="1"/></linearGradient>
+        <mask id="wall-{{ $n }}">
+            <path fill="white" d="M0 0H{{ $w }}V{{ $h }}H0Z"/>
+            {{- range $y := seq 0 (sub .rows 1) }}{{ range $x := seq 0 (sub $.cols 1) }}
+                {{- if and $cup (eq $x $cup.col) (eq $y $cup.row) -}}
+                    {{- /* The openings of the mark, as scripts/brand/make.py draws them. */ -}}
+                    <g transform="translate({{ mul $x 100 }} {{ mul $y 100 }})"><path d="M41.5 36Q18 36 18 12Q41.5 12 41.5 36ZM45.5 36Q45.5 12 69 12Q69 36 45.5 36ZM74 42.5H75A14.2 14.2 0 0 1 75 71H74V62.5H75A5.8 5.8 0 0 0 75 51H74ZM19.5 75H67.5Q70 75 70 77.5 70 88 59 88H28Q17 88 17 77.5 17 75 19.5 75Z"/><rect x="17" y="42" width="53" height="12.5" rx="2.5"/><rect x="17" y="58.5" width="53" height="12.5" rx="2.5"/><g fill="white"><circle cx="25" cy="48.25" r="2.7"/><circle cx="25" cy="64.75" r="2.7"/><circle cx="25" cy="81.5" r="2.7"/></g></g>
+                {{- else -}}
+                    <use href="#block-{{ $n }}" x="{{ mul $x 100 }}" y="{{ mul $y 100 }}"/>
+                {{- end -}}
+            {{- end }}{{ end }}
+        </mask>
+    </defs>
+    <path fill="url(#sky-{{ $n }})" d="M0 0H{{ $w }}V{{ $h }}H0Z"/>
+    <g mask="url(#wall-{{ $n }})"><path class="cobogo__depth" transform="translate(5 5)" d="M0 0H{{ $w }}V{{ $h }}H0Z"/></g>
+    <g mask="url(#wall-{{ $n }})">
+        <path class="cobogo__face" d="M0 0H{{ $w }}V{{ $h }}H0Z"/>
+        <path class="cobogo__joints" d="{{ range $x := seq 1 (sub .cols 1) }}M{{ mul $x 100 }} 0V{{ $h }}{{ end }}{{ range $y := seq 1 (sub .rows 1) }}M0 {{ mul $y 100 }}H{{ $w }}{{ end }}"/>
+    </g>
+</svg>

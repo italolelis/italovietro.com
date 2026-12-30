@@ -14,33 +14,72 @@
 // screen of text, had a scrollbar and a footer you had to go looking for.
 //
 // So no height, and enough padding underneath that the last line has somewhere to sit.
-// Padding rather than margin: it belongs to the footer's own box, so the flex maths still
-// adds up and short pages stay exactly one screen.
-footer {
-    width: 100%;
-    padding: 2rem 0 2.5rem;
-    text-align: center;
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    @include blur;
+//
+// It is a band of clay, the heaviest thing on a page and the last (ADR-0008): the way to
+// reach Italo, then everything someone goes looking for in a footer.
+.footer {
+    background: var(--clay);
+    color: var(--on-clay);
+    padding: 4rem 0 2.5rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.footer-container {
+    @include wide;
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.footer a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.footer a:focus-visible {
+    outline-color: currentColor;
+}
+
+.footer-title {
+    @include title;
+    margin: 0;
+}
+
+.footer-invitation {
+    max-width: 34em;
+    margin: 0.875rem 0 2.75rem;
+    font-size: 1.25rem;
 }
 
 .footer-line + .footer-line {
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
 }
 
-// The social links.
-//
-// Text, not icons, and quiet: this is where someone goes deliberately to find you
-// elsewhere, so it does not need to compete with anything. The separator is a
-// middle dot rather than a border, because three links do not need furniture.
-.footer-social a {
-    color: var(--muted);
-    text-decoration: none;
-    border-bottom: 1px solid var(--hairline);
-    transition: color $transition-base;
+// Text, not icons: this is where someone goes deliberately to find you elsewhere.
+.footer-social {
+    padding-top: 1.125rem;
+    border-top: 1.5px solid var(--clay-line);
 }
 
-.footer-social a:hover {
-    color: var(--accent);
+.footer-line.footer-legal {
+    padding-top: 0;
+    border-top: 0;
+}
+
+// Paper has no clay behind it: a browser leaves backgrounds out, and the pale text of the
+// band printed as pale grey on white.
+@media print {
+    .footer {
+        padding-top: 2rem;
+        background: none;
+        color: var(--ink);
+    }
+
+    .footer-social {
+        border-color: var(--rule);
+    }
 }

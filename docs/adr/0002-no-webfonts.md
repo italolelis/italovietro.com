@@ -4,6 +4,8 @@
 
 Accepted — 2026-08-05
 
+> **Amended** by [ADR-0008](./0008-the-cobogo-look.md), 2026-12-30: two fonts are served from this site. No third-party font host, as before.
+
 ## Context
 
 The site's variable-override layer opened with a Google Fonts import pulling **Roboto 400/700 and Open Sans 400/700** — four font files — and then used them for exactly one thing:

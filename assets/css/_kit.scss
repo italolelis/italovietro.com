@@ -7,192 +7,187 @@
 // voice is the site's (ADR-0006): the bios are serif, because they are reading;
 // the labels, the facts' names and the download links are sans, because they are
 // furniture.
-//
-// The head sits outside `.content`, like every page title, so it takes the Measure
-// itself to keep the kicker and the dek on the title's left edge (ADR-0004).
 
-.kit__head {
-    @include measure;
-    padding-top: 2.5rem;
-    margin-bottom: 2.5rem;
-}
-
-.kit__kicker {
-    @include kicker;
-    margin: 0 0 0.875rem;
-}
-
-// The type module gives `.single-title` a top margin to clear the header;
-// here the head's padding does that, and the kicker sits right above the title, as
-// in the masthead (_masthead.scss).
-.kit__head .single-title {
-    margin: 0;
-}
-
-.kit__kicker a {
-    color: var(--muted);
-    text-decoration: none;
-}
-
-.kit__kicker a:hover {
-    color: var(--accent);
-}
-
-.kit__dek {
-    @include dek;
-    margin: 0.75rem 0 0;
+.kit .content {
+    max-width: none;
 }
 
 .kit__section + .kit__section {
-    margin-top: 3rem;
+    margin-top: 4rem;
+}
+
+.kit__section h2 {
+    @include title;
+    margin: 0 0 1.375rem;
 }
 
 // --- At a glance ---------------------------------------------------------
 //
-// A definition list in two columns: the names small and sans on the left, the
-// values in the reading face on the right. One column on a phone.
+// A definition list in two columns, the names muted on the left. One column on a phone.
 .kit__facts {
+    @include sans;
     display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 0.5rem 1.5rem;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 0.625rem 1.5rem;
+    max-width: $measure;
     margin: 0;
+    font-size: 1.125rem;
+    line-height: 1.45;
 }
 
 .kit__facts dt {
-    @include sans;
-    font-size: $text-ui;
     color: var(--muted);
-    padding-top: 0.2rem;
 }
 
 .kit__facts dd {
     margin: 0;
+    font-weight: 600;
 }
 
 // --- Bios ----------------------------------------------------------------
 //
-// Each bio under a label that says which it is and how many words it runs, ruled
-// off from the next so the two can be told apart at a glance and copied whole.
+// Each on a ground of its own, under a label that says which it is and how many words it
+// runs, so the two can be told apart at a glance and copied whole.
+.kit__bio {
+    padding: 2rem 2.25rem;
+    border-radius: 16px;
+    background: var(--blush);
+}
+
 .kit__bio + .kit__bio {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--hairline);
+    margin-top: 1.25rem;
+    background: var(--sage);
 }
 
-.kit__label {
-    @include kicker;
-    margin: 0 0 0.75rem;
-    color: var(--heading);
-}
-
-.kit__count {
-    font-weight: 400;
-    color: var(--muted);
-    margin-left: 0.5rem;
+.kit__bio p {
+    max-width: 44em;
 }
 
 .kit__bio p:last-child {
     margin-bottom: 0;
 }
 
-// --- Photos --------------------------------------------------------------
-//
-// Two to a row, tops aligned, each with its label and a download link under it; a
-// landscape photo takes a row of its own.
-// The download link says the format, the pixel size and the weight, read from the
-// file, so an organiser knows what they are getting before clicking.
-.kit__photos {
-    list-style: none;
-    padding: 0;
+.kit__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.kit__label {
+    @include sans;
+    flex: 1;
     margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
-    align-items: start;
-}
-
-// A landscape photo spans both columns (the layout marks it `--wide`).
-.kit__photo--wide {
-    grid-column: 1 / -1;
-}
-
-// The others are shown square, so two headshots of slightly different proportions
-// still put their labels on one line. Display only: the download is the whole photo.
-.kit__photo:not(.kit__photo--wide) img {
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: center top;
-}
-
-.kit__photo img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 2px;
-    background: var(--hairline);
-}
-
-.kit__photo-label {
-    @include sans;
-    font-size: $text-ui;
+    font-size: $text-subsection;
     font-weight: 600;
-    color: var(--heading);
-    margin: 0.5rem 0;
 }
 
-a.kit__download {
-    @include sans;
-    font-size: $text-caption;
+.kit__count {
+    margin-left: 0.5rem;
+    font-size: $text-entry;
+    font-weight: 400;
     color: var(--muted);
-    text-decoration: none;
-    border-bottom: 1px solid var(--hairline);
-    transition: color $transition-base;
-}
-
-a.kit__download:hover {
-    color: var(--accent);
+    white-space: nowrap;
 }
 
 // The copy button beside each bio's label, and the word that confirms it.
-.kit__row {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-}
-
-.kit__copy,
 .kit__copied {
     @include sans;
-    font-size: $text-caption;
+    font-size: $text-entry;
     color: var(--muted);
 }
 
 .kit__copy {
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
-    background: none;
+    @include sans;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--clay);
+    color: var(--on-clay);
+    font-size: $text-entry;
+    font-weight: 600;
     cursor: pointer;
-    transition: color $transition-base;
+    transition: background-color $transition-base;
 }
 
 .kit__copy:hover {
+    background: var(--wall-depth);
+}
+
+// --- Photos --------------------------------------------------------------
+//
+// In one row, each with its label and a download link under it. A landscape photo (the
+// layout marks it `--wide`) takes two of the four places.
+// The download link says the format, the pixel size and the weight, read from the
+// file, so an organiser knows what they are getting before clicking.
+.kit__photos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kit__photo--wide {
+    grid-column: span 2;
+}
+
+// Shown square, and the wide one as tall as its neighbours, so the labels share a line.
+// Display only: the download is the whole photo.
+.kit__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 14px;
+    background: var(--hairline);
+}
+
+.kit__photo--wide img {
+    aspect-ratio: 2.07 / 1;
+    object-position: center 12%;
+}
+
+.kit__photo-label {
+    @include sans;
+    margin: 0.625rem 0 0;
+    font-size: $text-entry;
+    font-weight: 600;
     color: var(--heading);
-    border-color: currentColor;
+}
+
+a.kit__download {
+    @include sans;
+    font-size: $text-note;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
 // --- Mobile --------------------------------------------------------------
+@media (max-width: 820px) {
+    .kit__photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 680px) {
     .kit__facts {
-        grid-template-columns: 1fr;
-        gap: 0.125rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
     }
 
     .kit__facts dd + dt {
         margin-top: 0.75rem;
     }
 
-    .kit__photos {
-        grid-template-columns: 1fr;
+    .kit__bio {
+        padding: 1.5rem;
     }
 }

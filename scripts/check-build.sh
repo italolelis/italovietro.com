@@ -419,7 +419,7 @@ for kit in "$EN_KIT" "$PT_KIT"; do
         case "$href" in *.jpg) ok "kit download is a JPEG: $href" ;; *) bad "kit download is a JPEG: $href" ;; esac
     done
 done
-absent_from "$EN_ARCHIVE" '/speaking/kit/' 'the kit is not in the writing archive'
+absent_from "$EN_ARCHIVE" '<h3 class=entry__title><a href=/speaking/kit/' 'the kit is not in the writing archive'
 absent_from "$PUBLIC/index.xml" '/speaking/kit/' 'nor in the site feed'
 
 echo 'Speaking page'
@@ -438,8 +438,8 @@ contains "$EN_SPEAKING" 'https://bvc.fm/2026/07/09/005.html' 'en episode links t
 contains "$PT_SPEAKING" 'https://bvc.fm/2026/07/09/005.html' 'pt-br episode links to the episode page'
 
 echo 'Accent'
-contains "$CSS" '#b45309' 'compiled css carries the light accent'
-contains "$CSS" '#f59e0b' 'compiled css carries the dark accent'
+contains "$CSS" '#9b4021' 'compiled css carries the light accent'
+contains "$CSS" '#eca183' 'compiled css carries the dark accent'
 absent_from "$CSS" '#2d96bd' 'superseded link colour is gone from the stylesheet'
 absent_from "$CSS" '#ef3982' 'theme default hover pink is gone from the stylesheet'
 
@@ -462,27 +462,19 @@ contains "$EN_HOME" '>Writing<' 'Writing appears in the en nav'
 contains "$PT_HOME" '>Artigos<' 'Artigos appears in the pt-br nav'
 contains "$EN_HOME" '>Reading<' 'nav uses the short parallel label, not the sentence fragment'
 
-# The four-row route list is gone -- it repeated the four nav labels one line
-# below the nav, in amber, which is a second navigation dressed as content. A
-# sentence routes instead. What still has to hold is the thing the list existed
-# for: every section reachable from the domain root, in both languages. That is
-# asserted on the links themselves rather than on any markup the sentence uses,
-# so rewording the copy cannot break it and deleting a link cannot pass.
-contains "$EN_HOME" 'home-signpost' 'the home page routes in prose'
-contains "$PT_HOME" 'home-signpost' 'and so does the pt-br home page'
+# Every section is reachable from the domain root, in both languages, on the links
+# themselves. A four-row route list did that once, then a sentence (the Signpost); the
+# header does it now that nothing hides it, on every page.
+#
 # The opening line greets and stops, and it is the page's h1. It was a div the theme
 # drew from config, which left the loudest text on the page with no heading meaning
-# at all: a screen reader's heading list opened on "Beyond the Code". It is front
-# matter now, in each language's own file, rendered by layouts/index.html.
-matches "$EN_HOME" '<h1 class=home-greeting>Hey' 'the en home page opens with the greeting, as its h1'
-matches "$PT_HOME" '<h1 class=home-greeting>Oi' 'the pt-br home page opens with the greeting, as its h1'
-# While the Greeting was LoveIt's `.home-subtitle` div a rule of ours could lose to it
-# silently, and it rendered at 1rem with 8px of padding while the stylesheet said 1.75rem
-# for two commits. Nothing else styles it now; what is asserted is that it is the headline
-# step, and that nothing pads it off the left edge.
-rule_sets '\.home-greeting' 'font-size:2\.75rem' 'the greeting is the headline step'
+# at all. It is front matter now, in each language's own file.
+matches "$EN_HOME" '<h1 class=home-greeting>Hey, I’m Italo\.</h1>' 'the en home page opens with the greeting, as its h1'
+matches "$PT_HOME" '<h1 class=home-greeting>Oi, eu sou o Italo\.</h1>' 'the pt-br home page opens with the greeting, as its h1'
+rule_sets '\.home-greeting' 'font-size:3\.75rem' 'the greeting is the display step, the largest on the site'
 rule_lacks '(.* )?\.home-greeting' 'padding-left' 'and keeps the one left edge, with no side padding of its own'
 absent_from "$EN_HOME" 'home-route__name' 'the route list that mirrored the nav is gone'
+absent_from "$EN_HOME" 'home-signpost' 'and so is the sentence that did'
 contains "$EN_HOME" 'href=/recommended-reading/' 'en home page reaches the reading list'
 contains "$EN_HOME" 'href=/speaking/' 'en home page reaches the speaking page'
 contains "$PT_HOME" 'href=/pt-br/leituras-recomendadas/' 'pt-br home page reaches the reading list'
@@ -512,63 +504,54 @@ absent_from "$EN_HOME" 'learned about people' 'the moved biography is not left b
 absent_from "$PT_HOME" 'aprendi sobre pessoas' 'the moved biography is not left behind on the pt-br home page'
 
 # The home page is a layout (layouts/index.html) that assembles named parts, in this
-# order: the Greeting, an intro, the Signpost, "Beyond the Code", the Plate. It was raw
-# HTML inside Markdown: a wrapper div, classed paragraphs, and a Signpost with every
-# URL typed out per language, repeating the menu that already holds them. Same order
-# and same words, by decision (Italo); only the structure changed, so what is asserted
-# here is the words, in order, and where each part's links come from.
+# order: the Greeting beside the wall, the light on the floor, the panels, the quotes, the
+# lists (ADR-0008). What is asserted is that order, the words, and where each part leads.
 echo 'Home page layout'
-in_order "$EN_HOME" '<h1 class=home-greeting>.*class=home-intro>.*<p class=home-signpost>.*<section class=home-beyond><h2[^>]*>Beyond the Code</h2>.*<figure class="plate plate--[a-z]+">' 'the en home page runs Greeting, intro, Signpost, Beyond the Code, Plate'
-in_order "$PT_HOME" '<h1 class=home-greeting>.*class=home-intro>.*<p class=home-signpost>.*<section class=home-beyond><h2[^>]*>Além do Código</h2>.*<figure class="plate plate--[a-z]+">' 'and so does the pt-br home page'
-# The home page renders no Entries, Upcoming included: it keeps the same order and the
-# same prose it had as a Markdown page, and Upcoming is on the speaking page. The
-# architecture notes and the Entry stylesheet said otherwise for a while.
-absent_from "$EN_HOME" 'class="entry ' 'the en home page renders no Entry, Upcoming included'
-absent_from "$PT_HOME" 'class="entry ' 'nor the pt-br one'
-# The Plate is last: nothing but closing tags between its figure and the end of the page's
-# content, so a new part cannot be added after the picture without this noticing.
-matches "$EN_HOME" '<figure class="plate plate--[a-z]+">.*</figure>(</section>|</div>)*</main>' 'the en Plate comes last'
-matches "$PT_HOME" '<figure class="plate plate--[a-z]+">.*</figure>(</section>|</div>)*</main>' 'the pt-br Plate comes last'
-# The words, whole, as a reader gets them. The typographer curls a quote or an apostrophe
-# the way it does anywhere else in Markdown, which is the one visible change from the
-# raw HTML these sentences used to sit in, so the needles are written curled (`&rsquo;`).
-text_has "$EN_HOME" 'I&rsquo;m VP of Engineering at Parloa, where we&rsquo;re figuring out how to make AI conversations actually work reliably at scale. The kind of problem where &ldquo;move fast and break things&rdquo; doesn&rsquo;t fly. I&rsquo;ve been in tech for 18+ years. Started fixing computers in João Pessoa, Brazil, eventually moved into software, and made my way across Europe building teams and systems.' 'the en intro, word for word'
-text_has "$PT_HOME" 'Sou VP of Engineering na Parloa, onde a gente tá descobrindo como fazer conversas com IA funcionarem de verdade em escala. O tipo de problema onde &ldquo;move fast and break things&rdquo; não cola. Estou na área de tecnologia há 18+ anos. Comecei consertando computadores em João Pessoa, migrei para software, e fui fazendo meu caminho pela Europa construindo times e sistemas.' 'the pt-br intro, word for word'
-text_has "$EN_HOME" 'I write from time to time, and those thoughts end up in writing. I read a good deal more than I write, and the books that stuck are in reading. I also like talking about what I have had to figure out the hard way, which is speaking. I’m also making an app of my own, and it lives in apps. If you want the longer version of all this, it is in about.' 'the en Signpost, word for word'
-text_has "$PT_HOME" 'Escrevo de vez em quando, e esses textos acabam em artigos. Leio bem mais do que escrevo, e os livros que ficaram estão em leituras. Também gosto de falar sobre o que tive que descobrir na marra, e isso está em palestras. Também estou fazendo um app meu, e ele está em apps. Se quiser a versão mais longa de tudo isso, está em sobre.' 'the pt-br Signpost, word for word'
-text_has "$EN_HOME" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
-text_has "$PT_HOME" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
-# The Invitation: how to book him to speak, with the address in the page's own column. It
-# was only in the footer, on the first page an organiser lands on (ADR-0005). Its own
-# paragraph, before the first section, so it is above the fold and not in the Signpost.
 for f in "$EN_HOME" "$PT_HOME"; do
-    in_order "$f" 'class=home-signpost>.*<p class=home-invitation>.*href=mailto:me@italovietro.com.*kit/[ >].*<section class=home-beyond>' "the invitation to book a talk comes before the first section (${f#"$PUBLIC"/})"
+    in_order "$f" '<h1 class=home-greeting>.*class=home-intro>.*class=home-wall>.*class=home-floor .*home-panel--work.*home-panel--homelab.*home-panel--coffee.*class=home-quotes .*class=home-lists>.*<footer' "${f#"$PUBLIC"/} runs Greeting, wall, floor, panels, quotes, lists"
+    matches "$f" '<svg class="cobogo" viewBox="0 0 400 600"[^>]*aria-hidden="true"' 'beside the tall wall, which a screen reader passes over'
+    contains "$f" 'M41.5 36Q18 36' 'with the cup block of the mark in it'
+    matches "$f" '<div class=home-floor aria-hidden=true>' 'and its light on the floor is hidden too'
+    # Four of each, no more: the home page says what is lately, the lists say the rest.
+    occurs "$f" 'class="entry entry--' 8 'eight Entries, four talks and four pieces of writing'
+    matches "$f" 'class=home-lists><section><h2><a href=[^>]*(speaking|palestras)/>.*entry__title.*<h2><a href=[^>]*posts/>' 'the talks first, under a heading that opens the whole list'
+    in_order "$f" '<footer.*href=mailto:me@italovietro.com.*kit/[ >]' 'and the way to book him closes the page'
+    if [ "$(grep -oE 'class="entry entry--[a-z]+' "$f" | head -5 | grep -c -- '--post')" -eq 1 ]; then ok 'four talks come before the writing'; else bad 'four talks come before the writing'; fi
 done
-rule_lacks '(.* )?\.home-(intro|signpost|invitation)( p)?' 'font-size' 'the home page is set in one size of prose'
-# About ends on the same way in.
+# The words, whole, as a reader gets them. The typographer curls a quote or an apostrophe
+# in Markdown, so the needles are written curled (`&rsquo;`); front matter is as typed.
+text_has "$EN_HOME" 'I&rsquo;m VP of Engineering at Parloa, where we&rsquo;re figuring out how to make AI conversations actually work reliably at scale. The kind of problem where &ldquo;move fast and break things&rdquo; doesn&rsquo;t fly.' 'the en intro, word for word'
+text_has "$PT_HOME" 'Sou VP of Engineering na Parloa, onde a gente tá descobrindo como fazer conversas com IA funcionarem de verdade em escala. O tipo de problema onde &ldquo;move fast and break things&rdquo; não cola.' 'the pt-br intro, word for word'
+matches "$EN_HOME" 'home-panel--work.*href=/episodes/shipping-more-not-faster/>Shipping more, not faster</a>' 'the work panel opens the episode'
+matches "$PT_HOME" 'home-panel--work.*href=/pt-br/episodes/shipping-more-not-faster/>Entregando mais, não mais rápido</a>' 'in Portuguese too'
+# A quote links to the section of About it is a sentence of. The template fails the build
+# if the section is not there; this checks the sentence is.
+while IFS='|' read -r home about quote; do
+    contains "$home" ">$quote</a></li>" "quoted on the home page: $quote"
+    text_has "$about" "$(sed "s/’/\\&rsquo;/g" <<<"$quote")" 'and said in About'
+done <<QUOTES
+$EN_HOME|$EN_ABOUT|Adding people doesn’t make you faster. Making people effective does.
+$EN_HOME|$EN_ABOUT|Your org chart is your architecture.
+$PT_HOME|$PT_ABOUT|Adicionar pessoas não te faz mais rápido. Tornar as pessoas eficazes, sim.
+$PT_HOME|$PT_ABOUT|Seu organograma é sua arquitetura.
+QUOTES
+contains "$EN_ABOUT" 'the best engineering cultures are built on trust, not process.' 'and the one that opens a sentence only on the home page'
+contains "$PT_ABOUT" 'as melhores culturas de engenharia são construídas com confiança, não com processo.' 'in Portuguese too'
+matches "$CSS" '\.home-floor__light\{[^}]*skewX\(var\(--lean,' 'the light on the floor turns with the hour'
+# "Beyond the Code" moved to About, whole, with its Plate.
+text_has "$EN_ABOUT" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
+text_has "$PT_ABOUT" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
+# The wall's story: at the foot of About, and one link to it in every footer (ADR-0008).
 for f in "$EN_ABOUT" "$PT_ABOUT"; do
-    in_order "$f" '<hr>.*href=mailto:me@italovietro.com.*speaking|<hr>.*href=mailto:me@italovietro.com.*palestras' "About ends on how to book him (${f#"$PUBLIC"/})"
+    in_order "$f" '<section class="band band--sand band--wall">.*<svg class="cobogo".*<h2 id=cobogo>.*<em>cobogó</em>.*1929.*</section></div></main>' "About ends on where the wall comes from (${f#"$PUBLIC"/})"
+    occurs "$f" 'class=band__head>' 5 'after the people, the teams, the systems and the rest of life'
+    absent_from "$f" 'class=content><h2' 'and every heading stands beside its text'
 done
-rule_sets ':where\(\.single \.content\) figure' 'margin:0' 'the portrait is on the left edge, with every other figure (ADR-0004)'
+contains "$EN_POST" '<a href=/about/#cobogo>Why the clay blocks?</a>' 'the footer links to it'
+contains "$PT_HOME" '<a href=/pt-br/sobre/#cobogo>Por que esses blocos?</a>' 'in Portuguese too'
+rule_sets ':where\(\.single \.content\) figure' 'margin:0' 'a figure is on the left edge, the portrait too (ADR-0004)'
 rule_lacks '.*\.portrait(__img)?' 'text-align:center|margin:[^;]*auto' 'and nothing centres it'
 
-# The Signpost's links are the menu's: the set of hrefs inside the sentence is exactly
-# the set in the navigation, in each language. Typing a URL into the sentence, or a menu
-# entry that the sentence forgets, makes the two sets differ. Compared as sets, so the
-# order the sentence mentions the sections in is the copy's business.
-links_in() { # links_in <file> <sed-expression picking the region> -- its hrefs, one a line, unique
-    tr -d '\n' < "$1" | sed -E "$2" | grep -oE 'href=[^ >]+' | sort -u
-}
-for lang in en pt; do
-    if [ "$lang" = en ]; then file=$EN_HOME; else file=$PT_HOME; fi
-    signpost=$(links_in "$file" 's#.*<p class=home-signpost>##; s#</p>.*##')
-    menu=$(links_in "$file" 's#.*<div class=menu>##; s#<span class="menu-item delimiter">.*##')
-    if [ -n "$signpost" ] && [ "$signpost" = "$menu" ]; then
-        ok "the $lang Signpost links to exactly the sections the menu lists"
-    else
-        bad "the $lang Signpost links to exactly the sections the menu lists (signpost: $(echo $signpost), menu: $(echo $menu))"
-    fi
-done
 # The one assertion in this script that reads source and not output, because the output
 # cannot say who wrote a <div>: the page's wrapper, its classed paragraphs and its typed
 # URLs were all authored in the content file, and what compiled from them looks the same
@@ -584,18 +567,6 @@ for f in "$(dirname "${BASH_SOURCE[0]}")"/../content/_index.*.md; do
     fi
 done
 
-# One measure, one left edge -- see docs/adr/0004. The profile block sits outside
-# the wrapper that carries the 800px cap, so without this rule the tagline drifts
-# 140px left of the prose on any screen wider than about 1690px. Invisible on a
-# laptop, which is exactly why it needs asserting rather than eyeballing.
-#
-# The route list is asserted as a grid because the alignment of the four
-# descriptions depends on it: under flex each description started wherever its own
-# label ended, and `max-content` is what sizes the label track to the longest label
-# in whichever language is rendering.
-rule_sets '\.home-greeting' 'max-width:800px' 'the greeting shares the 800px measure'
-absent_from "$EN_HOME" '<hr' 'no rule between the routes and the last section'
-absent_from "$PT_HOME" '<hr' 'nor on the pt-br home page'
 rule_sets '\.home-intro' 'color:var\(--ink\)' 'the intro paragraph is body colour, not muted'
 
 # Dark mode gave headings the same colour as the body text under them, so hierarchy
@@ -606,17 +577,15 @@ rule_sets '\.home-intro' 'color:var\(--ink\)' 'the intro paragraph is body colou
 # paragraph under it read identically. Two tokens, one visible colour, and no way
 # to tell from a screenshot which rule had won.
 absent_from "$CSS" '#a8a29e' 'the second dark grey is gone'
-rule_sets '\.portrait__sizes' 'color:var\(--muted\)' 'the headshot line is muted text, which in dark is the grey of the prose'
+rule_sets '\.portrait__sizes' 'color:var\(--muted\)' 'the headshot line is muted text, in both modes'
 
-echo 'Headings outrank body text in dark'
-rule_sets '\.single-title' 'color:var\(--heading\)' 'a title takes the heading colour, which dark makes the brighter one'
+# In dark a heading also had to be a brighter colour than the text under it, when both were
+# set in greys of one face. Both are the same warm white now, and a heading is told by its
+# size and its face (ADR-0008), so what is asserted is that it reads the token.
+echo 'Headings read one token'
+rule_sets '\.single-title' 'color:var\(--heading\)' 'a title takes the heading colour'
 rule_sets '\.single \.content h2' 'color:var\(--heading\)' 'and so does a section heading, wherever it sits in the column'
 rule_sets '\.home-greeting' 'color:var\(--heading\)' 'the greeting is treated as a heading, not body text'
-if awk -v h="$(contrast "$(token_value dark heading)" "$(token_value dark paper)")" -v i="$(contrast "$(token_value dark ink)" "$(token_value dark paper)")" 'BEGIN { exit !(h + 0 > i + 0) }'; then
-    ok 'in dark a heading is brighter than the body text under it'
-else
-    bad 'in dark a heading is brighter than the body text under it'
-fi
 
 # About is where the biography went, and it is the only page that carries the
 # photograph. The two sizes exist for event organisers, who ask by email today.
@@ -624,11 +593,11 @@ fi
 # Last and lazy, so the greeting stays the first thing painted; a still life, so
 # the no-portrait decision above still holds.
 echo 'Home page plate'
-contains "$EN_HOME" 'class="plate plate--inline"' 'the en home page carries its plate'
-contains "$PT_HOME" 'class="plate plate--inline"' 'and so does the pt-br home page'
-in_order "$EN_HOME" 'Beyond the Code.*class="plate plate--inline"' 'the plate closes the page, after the paragraph it illustrates'
-in_order "$PT_HOME" 'Além do Código.*class="plate plate--inline"' 'in pt-br too'
-matches "$EN_HOME" 'class="plate plate--inline"><img [^>]*loading=lazy' 'the plate is lazy-loaded, behind the text'
+contains "$EN_ABOUT" 'class="plate plate--inline"' 'the en About page carries its plate'
+contains "$PT_ABOUT" 'class="plate plate--inline"' 'and so does the pt-br one'
+in_order "$EN_ABOUT" 'Beyond the Code.*class="plate plate--inline"' 'after the paragraph it illustrates'
+in_order "$PT_ABOUT" 'Além do Código.*class="plate plate--inline"' 'in pt-br too'
+matches "$EN_ABOUT" 'class="plate plate--inline"><img [^>]*loading=lazy' 'the plate is lazy-loaded, behind the text'
 
 echo 'About page'
 exists "$EN_ABOUT" 'en About page is built'
@@ -696,7 +665,7 @@ nowhere 'archive-item__mark' 'no unexplained marker remains on any page'
 # regression would drop rows silently, and 2017 disappearing is the visible edge of
 # that.
 echo 'Writing archive'
-absent_from "$EN_ARCHIVE" 'archive-intro' 'the archive opens on the list, with no notice above it'
+absent_from "$EN_ARCHIVE" 'page-top__dek' 'the archive opens on the list, with no notice above it'
 matches "$EN_ARCHIVE" 'group-title>2017<' 'the oldest year is still on the page -- nothing truncated'
 matches "$PT_ARCHIVE" 'group-title>2017<' 'and in pt-br'
 missing "$PUBLIC/scaling-parloa-when-the-platform-becomes-the-product/index.html" 'a link post renders no page of its own'
@@ -717,10 +686,8 @@ echo 'Speaking page separates talks from podcasts'
 # When a group gets a newer Entry than the ones above it, move the group and this line.
 in_order "$EN_SPEAKING" '>Podcast Appearances<.*Roundtables<.*>Conference Talks<.*>The Critical Channel<' 'en groups are in order of their newest entry'
 in_order "$PT_SPEAKING" '>Participações em Podcasts<.*>Painéis e Mesas Redondas<.*>Palestras<.*>The Critical Channel<' 'and so are the pt-br ones'
-rule_sets '\.featured-image--stage img' 'aspect-ratio:5 / 2' 'the stage photo is cropped by ratio: a fixed height cut the top off his head'
-rule_sets '\.featured-image img' 'max-height:200px' 'and only there: the picture on a post keeps its strip'
-contains "$EN_SPEAKING" 'alt="Italo Vietro on stage' 'and its alt text says what it shows'
-contains "$PT_SPEAKING" 'alt="Italo Vietro no palco' 'in both languages'
+rule_sets '\.featured-image img' 'aspect-ratio:5 / 2' 'the picture on a post is a strip, cropped by ratio'
+absent_from "$EN_SPEAKING" '<img' 'the speaking page is a list: the stage photo is in the speaker kit'
 contains "$EN_SPEAKING" 'Conference Talks' 'en talks have their own heading'
 contains "$EN_SPEAKING" 'Podcast Appearances' 'en podcast appearances have their own heading'
 contains "$PT_SPEAKING" '>Palestras<' 'pt-br talks have their own heading'
@@ -866,7 +833,7 @@ plates_sized_by_role() {
         { if ($0 !~ /sizes="[^"]*800px/) n++ }
         END { print n + 0 }'
 }
-plate_pages=("$EN_HOME" "$PT_HOME")
+plate_pages=("$EN_ABOUT" "$PT_ABOUT")
 for entry in "${EPISODES[@]}"; do
     read -r slug _ <<< "$entry"
     plate_pages+=("$PUBLIC/episodes/$slug/index.html" "$PUBLIC/pt-br/episodes/$slug/index.html")
@@ -1177,20 +1144,19 @@ contains "$PUBLIC/do-job-titles-matter/index.html" '👨‍⚖️ Democratic dec
 # entry, the tag icon, the arrows -- is asserted gone.
 echo 'The masthead and a post: stylesheet'
 rule_sets '\.masthead' 'max-width:800px' 'the masthead is the 800px Measure, so the headline starts on the prose edge'
-rule_sets '\.masthead__kicker' 'text-transform:uppercase' 'a kicker is small caps'
+rule_lacks '.*' 'text-transform:uppercase' 'nothing is set in small capitals: a kicker is a short line a step under the text'
 rule_sets '\.masthead__kicker' 'color:var\(--muted\)' 'in the muted colour'
-rule_sets '\.masthead__kicker a' 'color:var\(--heading\)' 'a category, which is the lead of its kicker, a step darker'
-rule_sets '\.masthead__kicker a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
+rule_sets '\.masthead__kicker a' 'color:var\(--accent\)' 'a category, which is the lead of its kicker, is the Accent: it is a link'
+rule_sets '\.masthead__kicker a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
 rule_sets '\.masthead__meta' 'font-size:\.875rem' 'the meta line is the scale'"'"'s ui step'
 rule_sets '\.masthead__line' 'display:block' 'and each line of it is its own block'
 rule_sets '\.masthead__meta a' 'border-bottom:1px solid var\(--hairline\)' 'the byline is a link on a hairline'
 rule_sets '\.masthead__meta a:hover' 'color:var\(--accent\)' 'which takes the Accent when pointed at'
 rule_sets '\.masthead__title' 'margin:0 0 1\.1rem' 'a headline inside a masthead takes no top margin of its own'
 rule_sets '\.episode \.masthead__title' 'font-size:3\.75rem' 'an Episode page lifts the headline to the display step'
-rule_sets '\.episode \.masthead__title' 'font-weight:400' 'at the regular weight, as it was'
+rule_sets '\.episode \.masthead__title' 'font-weight:600' 'at the weight of every headline'
 rule_lacks '\.masthead.*' 'font-family:(Charter|Georgia)' 'no masthead rule spells out a stack'
 rule_lacks '.*toc.*::?before' 'content' 'a Contents entry has no amber mark before it'
-rule_sets '\.toc-title' 'text-transform:uppercase' 'the Contents title is a kicker'
 rule_sets '\.toc-content a' 'color:var\(--muted\)' 'its entries are muted'
 rule_sets '#toc-auto a\.active' 'color:var\(--accent\)' 'and the one you are reading, in the floating box, takes the Accent'
 rule_sets '#toc-auto' 'border-left:1px solid var\(--rule\)' 'the floating box has a hairline down its side'
@@ -1202,30 +1168,30 @@ rule_sets '\.post-tags li:not\(:last-child\)::after' 'content:"\\00B7"' 'tags ar
 rule_sets '\.post-tags a' 'color:var\(--muted\)' 'a tag is muted'
 rule_sets '\.post-tags a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
 rule_sets '\.post-share__links a' 'color:var\(--muted\)' 'a share link is muted'
-rule_sets '\.post-share__label' 'text-transform:uppercase' 'under a kicker label'
 rule_sets '\.post-nav a' 'color:var\(--heading\)' 'the neighbouring posts are titled in the heading colour'
 rule_sets '\.post-nav a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
 rule_lacks '.*\.post-nav::?(before|after)' 'content' 'nothing empty becomes a flex item beside them'
 
-# Two new jobs for amber: the nav item for the section you are in, and selected
-# text. Both were measured against the real backgrounds -- 4.73:1 for the
-# active item on the #f8f8f8 header, and 13.70:1 / 9.32:1 for text on the
+# Two new jobs for the Accent: the nav item for the section you are in, and selected
+# text. Both were measured against the real backgrounds -- 5.82:1 for the
+# active item on the header, and 9.22:1 / 11.83:1 for text on the
 # composited selection background.
 #
-# The last two assert what amber must NOT do. Section headings and year groups stay
-# uncoloured: entry titles are amber because they are links, and if the headings
+# The last two assert what the Accent must NOT do. Section headings and year groups stay
+# uncoloured: entry titles take the Accent because they are links, and if the headings
 # above them took the accent too, nothing on the page would read as more important
 # than anything else. That is the state this site had to undo once already.
 echo 'Accent in its new roles'
-contains "$CSS" 'rgba(180,83,9,0.22)' 'selected text takes the accent in light'
-contains "$CSS" 'rgba(180,83,9,0.45)' 'selected text takes the accent in dark'
+contains "$CSS" 'rgba(155,64,33,0.22)' 'selected text takes the accent in light'
+contains "$CSS" 'rgba(155,64,33,0.45)' 'selected text takes the accent in dark'
 absent_from "$CSS" 'rgba(53,166,247' 'and LoveIt'"'"'s selection blue is gone'
 rule_sets '::selection' 'background-color:var\(--selection\)' 'from the token, whichever mode it is in'
-rule_sets '#header-desktop \.menu-item\.active' 'color:var\(--accent\)' 'the active nav item takes the accent'
-rule_sets '#header-desktop \.menu-item\.active' 'font-weight:900' 'and keeps a weight cue'
-occurs "$EN_ABOUT" 'menu-item active' 2 'the current section is marked in both the desktop and mobile navs'
-occurs "$PT_ABOUT" 'menu-item active' 2 'and in pt-br too'
-rule_sets '\.group-title' 'color:var\(--muted\)' 'archive year headings stay muted rather than accented'
+rule_sets '\.menu-item\.active' 'color:var\(--accent\)' 'the active nav item takes the accent'
+rule_sets '\.menu-item\.active' 'text-decoration:underline' 'and an underline, for a reader who does not see the colour'
+occurs "$EN_ABOUT" '"menu-item active" href=/about/ aria-current=page' 1 'the current section is marked, for a screen reader too'
+occurs "$PT_ABOUT" '"menu-item active" href=/pt-br/sobre/ aria-current=page' 1 'and in pt-br too'
+rule_sets '\.group-title' 'color:var\(--accent\)' 'the heading beside a list takes the Accent, a year of the archive'
+rule_sets '\.single \.content>h2:has\(~\.entry\)' 'color:var\(--accent\)' 'and a kind of talk or a part of the reading list, found by the Entries after it, not by a page'
 rule_lacks '\.single \.content h2' 'color:var\(--accent' 'section headings stay uncoloured'
 
 # Four networks, and no fifth: LoveIt's bumps kept switching on others nobody chose
@@ -1240,15 +1206,25 @@ rule_sets '\.post-share__links a' 'min-height:2\.75rem' 'a share link is as tall
 
 # The icons are inline, and only the ones a page shows.
 echo 'Icons'
-fonts=$(find "$PUBLIC" -path '*fontawesome*' -o -name '*.woff*' -o -name '*.ttf' | head -1)
+fonts=$(find "$PUBLIC" -path '*fontawesome*' | head -1)
 if [ -z "$fonts" ]; then ok 'no icon font is published'; else bad "no icon font is published ($fonts)"; fi
 bare=$(grep -rlE --include='*.html' 'class="?[^">]*\bfa[srb]? fa-|<i class' "$PUBLIC" || true)
 if [ -z "$bare" ]; then ok 'no page asks for one'; else bad "no page asks for one: $(echo $bare)"; fi
-occurs "$EN_HOME" 'icon icon--theme' 2 'the theme switch has its icon, in both headers'
+occurs "$EN_HOME" 'icon icon--theme' 1 'the theme switch has its icon'
 contains "$PUBLIC/licenses.txt" 'Font Awesome Free' 'whoever drew them is credited'
 contains "$PUBLIC/licenses.txt" 'DILLONZQ.COM' 'and LoveIt, for the styles that began there'
 
 echo 'Reading list'
+# The Shelf: the featured books, spines out, each opening what is said about it below.
+for page in "$EN_READING" "$PT_READING"; do
+    name=${page#"$PUBLIC"/}
+    same_count "$page" 'class=shelf__book' 'entry--featured' "a spine for every featured book ($name)"
+    for id in $(grep -oE 'class=shelf__book href=#[^ >]+' "$page" | sed 's/.*#//'); do
+        contains "$page" "id=$id>" "the spine $id opens its Entry ($name)"
+    done
+done
+for ground in sage sky blush sand; do contrast_of ink "$ground" 4.5 "a title reads on a $ground spine"; done
+contrast_of on-clay wall-depth 4.5 'and on the dark clay one'
 nowhere '[Book Title]' 'the placeholder entry appears nowhere'
 absent_from "$EN_READING" 'icon--star' 'no star ratings remain'
 absent_from "$EN_READING" '<h4' 'entry titles are h3, leaving no gap in the heading outline'
@@ -1269,8 +1245,7 @@ absent_from "$CSS" '.single .content>ul:first-of-type' 'no rule styles the first
 rule_sets ':where\(\.single \.content\) ul' 'list-style-type:disc' 'top-level lists keep their bullets site-wide'
 rule_lacks '(\.single \.content|:where\(\.single \.content\))[ >]ul' 'list-style:none' 'and nothing takes them off again'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type' 'display:flex' 'the reading list keeps its nav strip, behind its own Entries'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'content:"\\00B7"' 'with the dots between its links'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a' 'color:var\(--muted\)' 'its links are muted text, in both modes, still scoped to the reading list'
+rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a' 'color:var\(--accent\)' 'its links are links, still scoped to the reading list'
 rule_sets '\.single \.content:has\(\.entry--book\) h2\+p' 'color:var\(--muted\)' 'and so are its section lines, which have one rule and so one guard'
 # What the CSS is aimed away from: the ladder is a plain list in the page, in both
 # languages, on a page that renders no Entry.
@@ -1304,9 +1279,9 @@ done
 # an h2, the defect the archive had already fixed (see layouts/_default/section.html),
 # and the Entries below it are h2s, not h3s, so the outline has no gap.
 for tag in "$EN_TAG" "$PT_TAG"; do
-    matches "$tag" '<h1 class="single-title' "a tag page opens on an h1 (${tag#"$PUBLIC"/})"
-    absent_from "$tag" '<h2 class="single-title' 'and not on an h2'
-    in_order "$tag" '<h1 class="single-title[^>]*>[^<]*</h1>.*<h2 class=entry__title>' 'its Entries are h2s below it, leaving no gap in the outline'
+    matches "$tag" '<h1 class=single-title>' "a tag page opens on an h1 (${tag#"$PUBLIC"/})"
+    absent_from "$tag" '<h2 class=single-title' 'and not on an h2'
+    in_order "$tag" '<h1 class=single-title>[^<]*</h1>.*<h2 class=entry__title>' 'its Entries are h2s below it, leaving no gap in the outline'
 done
 
 # The speaking page's Entries are the same shape: a title, a venue on the muted line,
@@ -1341,13 +1316,12 @@ absent_from "$PT_SPEAKING" '>Event<' 'pt-br has no English Event'
 # Upcoming is a list of Entries too, rendered through the same partial. It renders
 # nothing -- not even its heading -- while data/upcoming.yaml has no future date, which
 # is most of the time, so this asserts whichever half the data allows: with none, no
-# heading and no Entry; with one, the heading opens a list of Entries that carry a
-# calendar icon, a title and a date. (The general count matches above already require
+# heading and no Entry; with one, the heading opens a list of Entries that carry
+# a title and a date. (The general count matches above already require
 # each Upcoming Entry to have a title, a date and a venue.)
 for page in "$EN_SPEAKING" "$PT_SPEAKING"; do
     if grep -qF 'entry--upcoming' "$page"; then
         in_order "$page" '<h2 class=upcoming-title>[^<]+</h2><div class="entry entry--upcoming">' "an Upcoming heading opens its Entries (${page#"$PUBLIC"/})"
-        contains "$page" 'icon--calendar-day' 'and each carries the calendar icon'
     else
         absent_from "$page" 'upcoming-title' "with nothing upcoming there is no heading either (${page#"$PUBLIC"/})"
     fi
@@ -1371,7 +1345,7 @@ done
 # The two weights of a book, in the stylesheet: compact puts the author on the title's
 # line, featured gives it room. And neither has an edge of its own, in either mode.
 rule_sets '\.entry--book:not\(\.entry--featured\) \.entry__head' 'display:flex' "a compact book's author shares its title's line"
-rule_sets '\.entry--featured \.entry__title' 'font-size:1\.375rem' 'a featured title is a step up the scale'
+rule_sets '\.entry--book:not\(\.entry--featured\) \.entry__title' 'font-size:1\.1875rem' 'and is a step smaller than a featured one'
 rule_lacks '\.entry--featured.*' 'border-left' 'a featured Entry has no edge of its own: size and space say it is featured'
 
 # The stylesheet's half of "one": no per-page stylesheet restates an Entry's title, meta
@@ -1399,8 +1373,8 @@ rule_sets '\.entry__title' 'font-weight:600' 'and has one weight, so a title is 
 # The serif existed on the two Episode pages and nowhere else, declared in the last
 # stylesheet imported, so no other page could reach it; a post's title was the
 # theme's 1.6rem sans while the Episode title above a near-identical masthead was a
-# 60px serif. These assert the rule rather than any one page: every headline takes
-# the one stack, running text takes it, and what you navigate by does not.
+# 60px serif. These assert the rule rather than any one page: running text takes the
+# serif, and nothing else does, headlines included (ADR-0008).
 #
 # The stack is a custom property, written once, and every use is `var(--font-serif)`.
 # That is what makes "a post title, the archive title and an Episode title compile
@@ -1408,21 +1382,22 @@ rule_sets '\.entry__title' 'font-weight:600' 'and has one weight, so a title is 
 # one family name in one place, and look identical in a diff. The sans is
 # `--global-font-family`.
 echo 'One type voice: serif to read, sans to navigate'
-occurs "$CSS" 'Bitstream Charter' 1 'the serif stack is written once'
-rule_sets ':root' '--font-serif: ?Charter' 'and named as a custom property, for every use to read'
-absent_from "$CSS" 'font-family:system-ui,-apple-system,Segoe UI,Roboto,Emoji' 'no page stylesheet spells out the sans stack either'
-# Headlines: a post, the archive and an Episode page each say `var(--font-serif)`,
+occurs "$CSS" 'Literata,Reading Fallback' 1 'the serif stack is written once'
+rule_sets ':root' '--font-serif: ?Literata' 'and named as a custom property, for every use to read'
+occurs "$CSS" 'Display Fallback' 2 'the sans stack is written once too: its stand-in is named by its @font-face and by the stack'
+# Headlines: a post, the archive and an Episode page each say `var(--global-font-family)`,
 # and that is one stack, so the three cannot disagree.
-rule_sets '\.single-title' 'font-family:var\(--font-serif\)' 'a title is set in the serif, a post'"'"'s and the archive'"'"'s'
-rule_sets '\.episode \.masthead__title' 'font-family:var\(--font-serif\)' 'and so is an Episode page title, from the same stack'
-rule_sets '\.home-greeting' 'font-family:var\(--font-serif\)' 'the Greeting is a headline, so it is serif too'
-rule_sets '\.single \.content>h2' 'font-family:var\(--font-serif\)' 'article section headings are serif'
-rule_sets '\.single \.content>h3' 'font-family:var\(--font-serif\)' 'and so are its subheadings'
+rule_sets '\.single-title' 'font-family:var\(--global-font-family\)' 'a title is set in the sans, a post'"'"'s and the archive'"'"'s'
+rule_sets '\.episode \.masthead__title' 'font-family:var\(--global-font-family\)' 'and so is an Episode page title, from the same stack'
+rule_sets '\.home-greeting' 'font-family:var\(--global-font-family\)' 'the Greeting is a headline, so it is sans too'
+rule_sets '\.single \.content>h2' 'font-family:var\(--global-font-family\)' 'article section headings are sans'
+rule_sets '\.single \.content>h3' 'font-family:var\(--global-font-family\)' 'and so are its subheadings'
 # Not the headings inside a shortcode: an Entry title is an h3 too, and it is a title
 # in a list, not a subhead. An article rule that reached it would also outrank the
 # Entry's own, which is how the speaking page's titles once grew to 1.375rem.
-rule_lacks '\.single \.content h[1-6]' 'font-family:var\(--font-serif\)' 'no article heading rule reaches into the markup of an Entry'
-rule_sets '\.masthead__dek' 'font-family:var\(--font-serif\)' 'a dek is serif'
+rule_lacks '\.single \.content h[1-6]' 'font-family' 'no article heading rule reaches into the markup of an Entry'
+rule_sets '\.home-panel h2' 'font-family:var\(--global-font-family\)' 'and so is a heading on a panel'
+rule_sets '\.masthead__dek' 'font-family:var\(--global-font-family\)' 'a dek is sans, so it is not taken for the first paragraph'
 # Running text. The paragraph has no rule of its own: it inherits from the column,
 # so a post, About and an Episode page read in the same face.
 rule_sets '\.single \.content' 'font-family:var\(--font-serif\)' 'running text on posts, About and Episode pages is serif'
@@ -1440,12 +1415,11 @@ rule_sets ':where\(\.single \.content\) table' 'font-family:var\(--global-font-f
 rule_sets ':where\(\.single \.content\) figcaption' 'font-family:var\(--global-font-family\)' 'and so are figure captions'
 # What LoveIt decorated and this site does not. A blockquote was a blue box with a thick
 # blue bar -- a second accent unrelated to the palette (docs/adr/0001) -- and every heading
-# carried an amber "#" or "|" before it. A quote is set in italic behind a quiet rule;
-# a heading is just the words. An Episode page's quotes are its own, set upright.
-rule_lacks '.*blockquote' 'background' 'a blockquote is not a box, in either mode'
-rule_sets '\.single \.content blockquote' 'font-style:italic' 'it is italic, behind a rule'
-rule_sets '\.single \.content blockquote' 'border-left:2px solid var\(--rule\)' 'the bar is the rule colour, a grey and not an accent'
-rule_sets '\.episode \.content \.ep-moment blockquote' 'font-style:normal' 'an Episode quote stays upright'
+# carried an amber "#" or "|" before it. A quote is on one of the
+# site's own grounds; a heading is just the words. An Episode page's quotes are its own.
+rule_sets '\.single \.content blockquote' 'background:var\(--blush\)' 'a quotation is on the blush ground'
+rule_lacks '\.single \.content blockquote' 'border-left|font-style' 'with no bar beside it and no italic'
+rule_sets '\.episode \.content \.ep-moment blockquote' 'background:none' 'an Episode quote stays on the page'
 rule_lacks '.*[ >]h[1-6]::?before' 'content' 'headings carry no accent mark'
 nowhere 'header-mark' 'nor any markup for one'
 # What Markdown may write in the column is styled inside `:where()`, which weighs nothing,
@@ -1460,7 +1434,7 @@ rule_sets '\.single \.content' 'max-width:800px' 'the column is the 800px measur
 rule_sets '\.single-title' 'max-width:800px' 'and the title above it starts on the same edge'
 # The module comes first. With the headings' rules in it, and none of them
 # restated later, which file was imported last no longer decides a heading.
-for marker in 'home-signpost' 'portrait__img' 'entry__head' 'entry__meta' 'masthead__kicker'; do
+for marker in 'home-greeting' 'portrait__img' 'entry__head' 'entry__meta' 'masthead__kicker'; do
     in_order "$CSS" ":root\{--font-serif:.*\.$marker" "the type module is compiled before .$marker"
 done
 
@@ -1477,68 +1451,74 @@ done
 # the stylesheet were measured by hand, once; contrast_of measures them again from the
 # compiled values, so changing one cannot quietly take a pair under its threshold.
 echo 'Colour tokens: one value per mode'
-token paper '#fff' '#292a2d' 'the page'
-token header '#f8f8f8' '#252627' 'the header bar'
-token ink '#161209' '#a9a9b3' 'body text'
-token heading '#161209' '#e7e5e4' 'headlines'
-token muted '#57534e' '#a9a9b3' 'muted text'
-token hairline '#f0f0f0' '#363636' 'the faint divider'
-token rule '#d6d3d1' '#4b4d52' 'a visible rule'
-token accent '#b45309' '#f59e0b' 'the Accent'
-token accent-hover '#92400e' '#fbbf24' 'the Accent on hover'
-token accent-wash 'rgba(180,83,9,0.06)' 'rgba(245,158,11,0.1)' 'the tint under a hovered Entry'
-token selection 'rgba(180,83,9,0.22)' 'rgba(180,83,9,0.45)' 'the wash behind selected text'
-token selection-ink '#161209' '#fff' 'text over a selection'
-token entry-podcast '#9b59b6' '#bb8fce' 'the podcast icon'
-token entry-panel '#0f766e' '#5eead4' 'the panel icon'
+token paper '#f3efe9' '#211914' 'the page'
+token header '#f3efe9' '#211914' 'the timeline bar and the button to the top'
+token_constant on-clay '#fff' 'the text on the clay, the same in both modes'
+token clay '#a84826' '#873a1e' 'the clay of a filled area'
+token wall '#bd6546' '#8d4127' 'the face of a Block'
+token wall-joint '#9c4526' '#6b2c17' 'the joint between two'
+token wall-depth '#853618' '#4a1d0e' 'the thickness of one'
+token behind-top '#d3dfe2' '#f3cf96' 'what is behind the wall: a sky by day, a lit room by night'
+token behind-mid '#f0e6dc' '#eeb57c' 'halfway down'
+token behind-low '#eed9cd' '#dc8f62' 'and at the foot'
+token floor-light '#f8f2ea' '#5a3f2c' 'the light it throws on the floor'
+token ink '#33261f' '#f2e8de' 'body text'
+token heading '#33261f' '#f2e8de' 'headlines'
+token muted '#66554a' '#c4b2a3' 'muted text'
+token sand '#e9e0d5' '#2c221c' 'the sand ground'
+token blush '#eed9cd' '#46291f' 'the blush ground'
+token sage '#dbe0d3' '#2d362b' 'the sage ground'
+token sky '#d9e2e3' '#26343a' 'the sky ground'
+token hairline '#e3d9cd' '#3a2d25' 'the faint divider'
+token rule '#d3c6b8' '#4a3b31' 'a visible rule'
+token accent '#9b4021' '#eca183' 'the Accent'
+token accent-hover '#7a2f16' '#f7c3ad' 'the Accent on hover'
+token selection 'rgba(155,64,33,0.22)' 'rgba(155,64,33,0.45)' 'the wash behind selected text'
+token selection-ink '#33261f' '#fff' 'text over a selection'
 token ep-ink '#3d4f7a' '#9db0e0' 'the Episode ink'
 token on-ink '#fff' '#1c1d20' 'text on a filled ink'
-token ep-fill-1 '#e7e5e4' '#3a3b40' 'figure fill 1'
-token ep-fill-2 '#d6d3d1' '#44464b' 'figure fill 2'
-token ep-fill-3 '#cfcac4' '#4e5056' 'figure fill 3'
-token ep-fill-4 '#c4beb7' '#575a60' 'figure fill 4'
-token ep-lesson '#f7f2e7' 'rgba(255,255,255,0.045)' 'the lesson box'
-token ep-tip '#fffdf7' '#34353a' 'the timeline preview'
-token ep-bar '#78716c' '#8a8c93' 'the guess bar'
+token ep-fill-1 '#e9e0d5' '#33271f' 'figure fill 1'
+token ep-fill-2 '#ddd2c4' '#3e3027' 'figure fill 2'
+token ep-fill-3 '#d3c6b8' '#4a3b31' 'figure fill 3'
+token ep-fill-4 '#c9bbab' '#564539' 'figure fill 4'
+token ep-lesson '#eed9cd' '#46291f' 'the lesson box'
+token ep-tip '#fbf8f3' '#33271f' 'the timeline preview'
+token ep-bar '#7d6a5c' '#9a8575' 'the guess bar'
 token ep-paper '#efe7d4' '#cfc5ae' 'the timeline ruler'
 token app-earthmarks '#eadcc4' '#2b2620' 'the Earthmarks panel'
-token code-paper '#f5f5f5' '#272c34' 'the paper behind code'
-token code-ink '#161209' '#e5bf78' 'code'
-token code-bar '#ededed' '#20252b' 'the bar over a block of code'
-token code-bar-shut '#e1e1e1' '#1a1d23' 'and over a closed one'
-token code-label '#9c9c9c' '#b1b0b0' 'what is written on it'
-token code-mark '#dcdcdc' '#1c2025' 'a highlighted line'
-token table-paper '#fff' '#272c34' 'a table'
-token table-head '#ededed' '#20252b' 'its first row'
-token table-line '#e8e8e8' '#1c2025' 'its lines'
-token faint '#a9a9b3' '#5d5d5f' 'what is nearly decoration'
-token menu-divider '#161209' '#363636' 'the line in the menu'
-token page-number-on '#000' '#fff' 'the page of the archive you are on'
+token code-paper '#faf7f3' '#2c221c' 'the paper behind code'
+token code-ink '#33261f' '#e5bf78' 'code'
+token code-bar '#e9e0d5' '#372a22' 'the bar over a block of code'
+token code-bar-shut '#ddd2c4' '#1a130f' 'and over a closed one'
+token code-label '#66554a' '#c4b2a3' 'what is written on it'
+token code-mark '#eee7de' '#3a2d25' 'a highlighted line'
+token table-paper '#faf7f3' '#2c221c' 'a table'
+token table-head '#e9e0d5' '#372a22' 'its first row'
+token table-line '#ddd2c4' '#3a2d25' 'its lines'
+token faint '#a8988a' '#6b5a4d' 'what is nearly decoration'
+token page-number-on '#33261f' '#fff' 'the page of the archive you are on'
 token plate-filter 'none' 'brightness(0.9)' 'plate dimming'
 # The ruler is a printed object, in both themes: the ink on it does not follow the mode.
 token_constant ep-ruler-ink '#3d4f7a' 'the ink printed on the ruler'
 # So is a phone.
 token_constant app-bezel '#1c1916' 'the bezel round an app screen'
-token_constant page-number '#bfbfbf' 'a page of the archive'
-token_constant scrollbar '#87878d' 'a scrollbar'
-token_constant scrollbar-on '#a9a9b3' 'and one under the pointer'
-# Dark carries one grey for text. It was #a8a29e against body text at #a9a9b3, 1% apart,
-# so a caption meant to read quieter than a paragraph read identically.
-if [ "$(token_value dark muted)" = "$(token_value dark ink)" ]; then
-    ok 'in dark, muted text is the body grey: the tier is carried by size and weight'
-else
-    bad 'in dark, muted text is the body grey: the tier is carried by size and weight'
-fi
-
+token_constant page-number '#b3a496' 'a page of the archive'
+token_constant scrollbar '#9a8878' 'a scrollbar'
+token_constant scrollbar-on '#b3a496' 'and one under the pointer'
 echo 'Colour tokens: every pair clears its threshold in both modes'
 contrast_of ink paper 4.5 'body text on the page'
 contrast_of heading paper 4.5 'headlines on the page'
 contrast_of muted paper 4.5 'muted text on the page'
-contrast_of accent paper 4.5 'the Accent on the page (ADR-0001)'
+contrast_of accent paper 4.5 'the Accent on the page (ADR-0008)'
 contrast_of accent-hover paper 4.5 'the Accent on hover'
 contrast_of accent header 4.5 'the Accent on the header, for the active nav item'
-contrast_of entry-podcast paper 3 'the podcast icon, which is not text'
-contrast_of entry-panel paper 3 'the panel icon'
+# The pastel grounds carry links and small text, and the clay the wall is drawn in fails on
+# them as text (4.27:1 on blush): the Accent is the darker shade that does not.
+for ground in sand blush sage sky; do
+    contrast_of ink "$ground" 4.5 "body text on the $ground ground"
+    contrast_of muted "$ground" 4.5 "muted text on the $ground ground"
+    contrast_of accent "$ground" 4.5 "the Accent on the $ground ground"
+done
 contrast_of ep-ink paper 4.5 'the Episode ink on the page'
 contrast_of on-ink ep-ink 4.5 'text on a filled Episode ink'
 contrast_of ep-bar paper 3 'the guess bar, which is not text'
@@ -1550,6 +1530,10 @@ contrast_of heading ep-tip 4.5 'text on the timeline preview'
 contrast_of heading app-earthmarks 4.5 'text on the Earthmarks panel'
 contrast_of muted app-earthmarks 4.5 'the status line on it'
 contrast_of code-ink code-paper 4.5 'code on its paper'
+contrast_of code-label code-bar 4.5 'the label on a block of code'
+contrast_of code-label code-bar-shut 4.5 'and on a closed one'
+contrast_of ink ep-lesson 4.5 'text in the lesson box'
+contrast_of ep-ink ep-lesson 4.5 'and its kicker'
 contrast_of ink table-paper 4.5 'text in a table'
 contrast_of ink table-head 4.5 'and in its first row'
 contrast_of ep-ruler-ink ep-paper 4.5 'the ink printed on the ruler'
@@ -1557,15 +1541,14 @@ contrast_of ep-ruler-ink ep-paper 4.5 'the ink printed on the ruler'
 # A component takes a token and says nothing about dark. Each rule below is the one rule
 # for its element, in both modes; the checks under 'no dark copies' assert there is no second.
 echo 'Colour tokens: components read them'
-rule_sets '\.footer-social a' 'color:var\(--muted\)' 'footer links are muted text'
-rule_sets '\.footer-social a' 'border-bottom:1px solid var\(--hairline\)' 'on a hairline'
-rule_sets '\.footer-social a:hover' 'color:var\(--accent\)' 'that takes the Accent when pointed at'
+rule_sets '\.footer' 'background:var\(--clay\)' 'the footer is a band of clay'
+rule_sets '\.footer' 'color:var\(--on-clay\)' 'with the text that goes on it'
+rule_sets '\.footer a' 'text-decoration:underline' 'and its links are told by an underline, having the same colour'
 rule_sets '\.masthead__dek' 'color:var\(--heading\)' 'a dek is set in the heading colour'
 rule_sets '\.single \.content hr' 'border-top:1px solid var\(--hairline\)' 'a rule across the column is the hairline, solid in both modes'
 rule_sets 'body' 'background-color:var\(--paper\)' 'the page is the paper'
 rule_sets 'body' '(^|;)color:var\(--ink\)' 'and its text the ink'
 rule_sets ':where\(\.single \.content\) a' 'color:var\(--accent\)' 'a link in the text is the Accent'
-rule_sets 'header' 'background-color:var\(--header\)' 'the header is its own bar'
 rule_sets '\.plate img' 'filter:var\(--plate-filter\)' 'a Plate, wherever it is, is dimmed by the token, not by a dark rule'
 occurs "$CSS" 'filter:var(--plate-filter)' 1 'and that is the one rule that dims a Plate, the home page'"'"'s and the Episode pages'"'"' alike'
 absent_from "$CSS" 'ep-plate' 'no Episode-page Plate rules: one stylesheet frames every Plate'
@@ -1575,41 +1558,28 @@ rule_sets '\.plate--hero' 'margin-top:0' 'a hero Plate sits straight under the m
 rule_sets '\.plate--spot' 'grid-template-columns:3fr 2fr' 'a spot Plate is three fifths of the Measure, its caption beside it'
 rule_sets '\.portrait__sizes a' 'border-bottom:1px solid var\(--hairline\)' 'the headshot links are underlined in the hairline'
 rule_sets '\.portrait__sizes a:hover' 'color:var\(--accent\)' 'and take the Accent when pointed at'
-rule_sets '\.entry \.entry__title a' 'color:var\(--accent\)' 'an Entry title, in the archive and on every list, is a link, so the Accent'
+rule_sets '\.entry \.entry__title a' 'text-decoration:underline' 'an Entry title that goes somewhere is underlined, on every list'
 rule_sets '\.entry \.entry__title a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
 rule_sets '\.entry \.entry__date' 'color:var\(--muted\)' 'Entry dates are muted'
-rule_sets '\.archive-intro p' 'color:var\(--muted\)' 'and so is the line under the archive title'
-rule_sets '\.group-title' 'border-bottom:1px solid var\(--hairline\)' 'year headings sit on a hairline'
-rule_sets '\.single \.content>h2:has\(~\.entry\)' 'border-bottom:1px solid var\(--hairline\)' 'a heading above a list of Entries sits on a hairline, on the reading list and the speaking page alike: found by the Entries after it, not by a page'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'color:var\(--muted\)' 'the dots in the reading-list nav are muted'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a:hover' 'color:var\(--accent\)' 'and its links take the Accent when pointed at'
+rule_sets '\.entry' 'border-top:1\.5px solid var\(--rule\)' 'a rule parts one Entry from the next'
 rule_sets '\.entry \.entry__note' 'color:var\(--ink\)' 'a note is body text'
-rule_sets '\.entry \.entry__icon' 'color:var\(--muted\)' 'an Entry icon is muted until its kind says otherwise'
 rule_sets '\.entry \.entry__meta' 'color:var\(--muted\)' 'the venue and the author are muted'
 rule_sets '\.entry \.entry__links a' 'color:var\(--accent\)' 'links on the meta line are links, so the Accent'
 rule_sets '\.entry \.entry__links a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
-rule_sets '\.entry--talk \.entry__icon' 'color:var\(--accent\)' 'a talk is the Accent'
-rule_sets '\.entry--host \.entry__icon' 'color:var\(--accent\)' 'so is a hosted show'
-rule_sets '\.entry--upcoming \.entry__icon' 'color:var\(--accent\)' 'and so is what is next, in both modes'
-rule_sets '\.entry--panel \.entry__icon' 'color:var\(--entry-panel\)' 'a panel is teal'
-rule_sets '\.entry--podcast \.entry__icon' 'color:var\(--entry-podcast\)' 'a podcast is purple'
-rule_sets '\.entry:hover' 'background-color:var\(--accent-wash\)' 'a hovered Entry is washed with the Accent, on every list'
-rule_sets '\.entry:hover' 'border-left-color:var\(--accent\)' 'and gains an Accent edge'
-rule_sets '\.entry:focus-within' 'background-color:var\(--accent-wash\)' 'a focused one gets the same'
+nowhere 'entry__icon' 'no kind of Entry has a colour or an icon of its own: terracotta is the one strong colour (ADR-0008)'
 rule_sets 'a:focus-visible' 'outline:2px solid var\(--accent\)' 'the focus ring is the Accent'
 rule_lacks '.*fixed-button.*' 'outline' 'and the button to the top does not take it off'
 rule_sets '::selection' 'color:var\(--selection-ink\)' 'selected text takes its colour from the token'
-rule_sets '#header-mobile \.menu-item\.active' 'color:var\(--accent\)' 'the active mobile nav item takes the Accent'
-rule_sets '#header-mobile \.menu-item\.active' 'border-left:3px solid var\(--accent\)' 'and its edge'
 
 # The Episode pages, the largest single user of colour. Each is one rule for both modes.
 # The ruler is printed paper in both, so its ink is a constant, and its ticks are that
 # ink at an alpha.
-rule_sets '\.masthead__lead' 'color:var\(--heading\)' 'the lead of a kicker, a show or a category, is a heading colour'
+rule_sets '\.masthead__lead' 'color:var\(--accent\)' 'the lead of a kicker, a show or a category, is the Accent'
 rule_sets '\.masthead__meta' 'color:var\(--muted\)' 'the meta line is muted'
 rule_sets '\.masthead__meta strong' 'color:var\(--heading\)' 'with its figures a step up'
 rule_sets '\.episode \.ep-disclaimer' 'color:var\(--ink\)' 'the disclaimer is body text, not fine print'
-rule_sets '\.episode \.ep-disclaimer' 'border:1px solid var\(--rule\)' 'outlined in the rule colour'
+rule_sets '\.episode \.ep-disclaimer' 'background:var\(--sky\)' 'on a ground of its own'
+contrast_of ep-ink sky 4.5 'where the Episode ink reads too'
 rule_sets '\.episode \.ep-disclaimer strong' 'color:var\(--ep-ink\)' 'its emphasis in the Episode ink'
 rule_sets '\.episode \.ep-disclaimer a' 'color:var\(--accent\)' 'and its link, being a link, in the Accent'
 rule_sets '\.episode \.content \.ep-chapter' 'border-bottom:1px solid var\(--hairline\)' 'a chapter sits on a hairline'
@@ -1636,7 +1606,7 @@ rule_lacks '\.episode \.ep-timeline__moment(\.is-hot)?' 'var\(--ep-ink\)' 'and n
 contrast_of ep-ruler-ink ep-paper 3 'so the dot under the pointer stands out from the ruler it is printed on, in both modes'
 contains "$CSS" 'rgba(61,79,122,0.55)' 'its ticks are that ink at an alpha, computed from the one value'
 rule_sets '\.episode \.content \.ep-hl__lesson' 'background:var\(--ep-lesson\)' 'the lesson box is the lesson token'
-rule_sets '\.episode \.content \.ep-hl__lesson' 'border-left:3px solid var\(--ep-ink\)' 'with an ink edge'
+rule_lacks '\.episode \.content \.ep-hl__lesson' 'border-left' 'with no bar beside it'
 rule_sets '\.episode \.content \.ep-hl__lesson-kicker' 'color:var\(--ep-ink\)' 'and an ink kicker'
 rule_sets '\.episode \.content \.ep-viz' 'border-top:2px solid var\(--heading\)' 'a figure opens on a heavy rule'
 rule_sets '\.episode \.content \.ep-viz' 'border-bottom:1px solid var\(--rule\)' 'and closes on a hairline'
@@ -1689,7 +1659,7 @@ dark_copy 'the footer, the logo and the home intro' '\.footer-social|\.logo-mark
 dark_copy 'the Greeting, a title or a heading' '\.home-greeting|\.single-title|\.single \.content h[1-6]'
 dark_copy 'a Plate' '\.plate'
 dark_copy 'the headshot line' '\.portrait'
-dark_copy 'the archive' '\.archive-intro|\.group-title'
+dark_copy 'the archive' '\.group-title'
 dark_copy 'the reading list nav' ':has\(\.entry--book\)'
 # The Entry has no dark rule at all. It had one: the featured Entry's edge, shown in dark
 # and not in light by an accident of specificity. It is gone (see _entry.scss).
@@ -1734,8 +1704,8 @@ else
 fi
 # And a value only this site uses is written once. These were each written in the light
 # stylesheet and again for dark, and again for the dead [theme=auto] copy, up to 36 times.
-for value in '#9db0e0' '#bb8fce' '#5eead4' '#8a8c93' '#34353a' '#1c1d20' '#cfc5ae' '#4b4d52' '#3a3b40' '#44464b' '#4e5056' '#575a60' \
-             '#57534e' '#9b59b6' '#0f766e' '#f7f2e7' '#fffdf7' '#78716c' '#efe7d4' '#cfcac4' '#c4beb7'; do
+for value in '#9db0e0' '#9a8575' '#1c1d20' '#cfc5ae' '#3e3027' '#564539' '#26343a' '#2d362b' \
+             '#fbf8f3' '#7d6a5c' '#efe7d4' '#c9bbab' '#d9e2e3' '#dbe0d3' '#9b4021' '#eca183'; do
     occurs "$CSS" "$value" 1 "$value is written once"
 done
 
@@ -1800,7 +1770,6 @@ contains "$EN_ARCHIVE" 'Parloa Labs' 'off-site rows name their source'
 contains "$PT_ARCHIVE" 'Parloa Labs' 'in both languages -- the source is a name, not prose'
 contains "$EN_ARCHIVE" 'Scaling Parloa' 'the Parloa Labs piece is listed'
 contains "$EN_ARCHIVE" 'parloa.com/labs' 'and links to it'
-contains "$EN_HOME" 'I write from time to time' 'the en home page routes in first person, not in a status report'
 absent_from "$EN_SPEAKING" 'Encourage Heroism' 'the written interview is off the podcast list'
 
 # Portuguese with its diacritics intact. Asserted on the words that were wrong,
@@ -1824,11 +1793,17 @@ in_order "$PUBLIC/pt-br/404.html" 'id=content>.*href=/pt-br/palestras/' 'in pt-b
 
 echo 'Logo'
 LOGO="$PUBLIC/images/logo.svg"
-contains "$LOGO" '#c2680a' 'the standalone favicon copy carries a literal colour'
+contains "$LOGO" '#a84826' 'the favicon carries its own clay, having no document to inherit it from'
 # The header mark is inlined SVG so it can take the accent per theme -- no single
-# colour clears 3:1 on both headers (#f59e0b measures 2.02:1 on the light one).
+# colour clears 3:1 on both headers.
 contains "$EN_HOME" 'logo-mark' 'the header mark is inlined, not an <img>'
 rule_sets '\.header-title \.logo-mark' 'color:var\(--accent\)' 'the mark takes the Accent, whichever mode it is in'
+matches "$EN_HOME" 'logo-mark"?><svg[^>]*aria-hidden="?true"?[^>]*><path fill="?currentColor"? fill-rule="?evenodd"?' 'and it is the cup block, one path cut out of the clay'
+# An icon is a file nobody opens, so nobody saw that the largest was 375 KB, or that the
+# manifest installed the site on a phone under the name LoveIt.
+contains "$PUBLIC/site.webmanifest" '"name": "Italo Vietro"' 'the site is installed under its own name'
+heavy=$(find "$PUBLIC" -maxdepth 1 \( -name '*.png' -o -name '*.ico' \) -size +32k | head -1)
+if [ -z "$heavy" ]; then ok 'no icon is over 32 KB'; else bad "no icon is over 32 KB ($heavy)"; fi
 # The mark was a 247KB traced bitmap masquerading as a vector. A hand-authored
 # version of it is well under 2KB, so this ceiling fails loudly if a traced
 # export ever replaces it again.
@@ -1859,8 +1834,8 @@ absent_from "$EN_HOME" '#1aa3ff' 'theme default banner blue is gone'
 # The overflow pushed the document past 100vh and made a half-screen home page scroll -- a
 # defect that only shows on the shortest page, which is the one least likely to be checked
 # for scrolling.
-rule_sets 'footer' 'padding:2rem 0 2\.5rem' 'the footer has room under its last line'
-rule_lacks 'footer' '(^|;)(max-)?height' 'the footer sizes to its contents, not to a fixed 2rem'
+rule_sets '\.footer' 'padding:4rem 0 2\.5rem' 'the footer has room under its last line'
+rule_lacks '\.footer' '(^|;)(max-)?height' 'the footer sizes to its contents, not to a fixed 2rem'
 
 # Nothing of LoveIt's that the site does not use comes back with its styles: it shipped
 # rules for search, comments, maps, music and code gists to every visitor.
@@ -1888,7 +1863,6 @@ occurs "$EN_CODE" 'class=code-title aria-expanded=false' 5 'long code starts clo
 occurs "$PUBLIC/do-job-titles-matter/index.html" 'class=code-title aria-expanded=true' 2 'and short code open'
 matches "$EN_CODE" '<button type=button class=copy title="Copy to clipboard" aria-label="Copy to clipboard">' 'code is copied with a button too'
 matches "$EN_POST" '<button type=button class="details-summary toc-title" aria-expanded=false' 'the Contents box on a phone opens from a button too'
-rule_sets '#header-mobile\.is-away:not\(:has\(:focus-visible\)\)' 'opacity:0' 'the header that slid away comes back to a keyboard'
 
 echo 'Analytics'
 contains "$EN_HOME" '/_vercel/insights/script.js' 'Vercel Web Analytics script is present'
@@ -1900,6 +1874,29 @@ nowhere 'G-KYX115R541' 'the retired Google measurement id appears nowhere'
 echo 'Fonts'
 nowhere 'fonts.googleapis.com' 'no reference to the external font host'
 nowhere 'fonts.gstatic.com' 'no reference to the external font CDN'
+# Two faces, served from here (ADR-0008), and what they weigh is part of the decision. A
+# font file is published only from static/fonts; the two every page is set in are preloaded
+# and stay under 45 KB together; and each has a stand-in of the same size, or the page
+# jumps when it arrives.
+strays=$(find "$PUBLIC" \( -name '*.woff*' -o -name '*.ttf' -o -name '*.otf' \) ! -path "$PUBLIC/fonts/*" | head -1)
+if [ -z "$strays" ]; then ok 'every font is in /fonts/'; else bad "every font is in /fonts/ ($strays)"; fi
+occurs "$EN_HOME" 'rel=preload href=/fonts/' 2 'two fonts are preloaded, and no more'
+weight=0
+for font in $(grep -oE '/fonts/[a-z0-9-]+\.woff2' "$EN_HOME" | sort -u); do
+    exists "$PUBLIC$font" "the preloaded $font is published"
+    contains "$CSS" "$font" 'and it is the one the stylesheet asks for'
+    weight=$((weight + $(wc -c < "$PUBLIC$font")))
+done
+if [ "$weight" -gt 0 ] && [ "$weight" -le 46080 ]; then ok "they weigh $weight bytes together, under 45 KB"; else bad "they weigh $weight bytes together, over 45 KB or nothing"; fi
+occurs "$CSS" 'font-display:swap' 4 'text is readable before any of them arrives'
+occurs "$CSS" '{font-family:"Display Fallback";src:local("Arial");size-adjust:' 1 'the sans has a stand-in cut to its size'
+occurs "$CSS" '{font-family:"Reading Fallback";src:local("Georgia");size-adjust:' 1 'and so has the serif'
+# What every page downloads besides its own HTML and pictures, compressed as it travels.
+# The limits leave room for the redesign, and none for a library.
+css_weight=$(gzip -9c "$CSS" | wc -c); js_weight=$(cat "$PUBLIC"/js/site.*.js | gzip -9c | wc -c)
+if [ "$css_weight" -le 16384 ]; then ok "the stylesheet travels as $css_weight bytes, under 16 KB"; else bad "the stylesheet travels as $css_weight bytes, over 16 KB"; fi
+if [ "$js_weight" -le 3072 ]; then ok "the script on every page travels as $js_weight bytes, under 3 KB"; else bad "the script on every page travels as $js_weight bytes, over 3 KB"; fi
+contains "$PUBLIC/licenses.txt" 'The Literata Project Authors' 'and whoever drew them is credited'
 
 # Every asset is served from this origin. Outbound <a href> links in content are
 # untouched by these -- they are destinations a visitor chooses, not resources
@@ -2003,21 +2000,113 @@ matches "$FIVE_WAYS" '<figure><a href=[^ >]*/books\.jpg><img [^>]*alt="A stack o
 # they say nothing about whether the result looks right, which is why the
 # interaction work is signed off by review in both themes rather than by CI.
 echo 'Interaction rules present'
-# The header's controls are controls. The theme's menu button was a <div>, so a phone's
-# navigation could not be opened from a keyboard or found by a screen reader, and its
-# language switch an invisible <select> inside a link to nowhere.
+# The header's controls are controls, and there is one header. The theme had two, and on a
+# phone hid the sections behind a <div> that no keyboard could open; its language switch was
+# an invisible <select> inside a link to nowhere. Now the sections are always in view.
 for page in "$EN_HOME" "$PT_HOME"; do
     name=${page#"$PUBLIC"/}
-    matches "$page" '<button type=button class=menu-toggle id=menu-toggle-mobile aria-label=Menu aria-expanded=false aria-controls=menu-mobile>' "the phone menu opens from a named button ($name)"
-    occurs "$page" 'class="menu-item theme-switch"' 2 "both headers have the theme switch ($name)"
+    occurs "$page" '<header' 1 "one header ($name)"
+    matches "$page" '<nav class=menu aria-label=[^>]+>(<a class="?menu-item[^>]*>[^<]+</a>){5}</nav>' "with the five sections in it, behind nothing ($name)"
+    absent_from "$page" 'menu-toggle' "so no button to open them ($name)"
+    occurs "$page" '<button type=button class="menu-item theme-switch"' 1 "one theme switch ($name)"
     absent_from "$page" '<select' "the language switch is a link, not an invisible select ($name)"
-    matches "$page" '/js/site\.[0-9a-f]+\.js' "the script that keeps the menu state is loaded ($name)"
+    matches "$page" '/js/site\.[0-9a-f]+\.js' "the script that keeps the theme is loaded ($name)"
 done
-matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hreflang=pt-BR>Português</a>' 'the en page links to the Portuguese one, by name'
-matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en>English</a>' 'and back'
+rule_sets '\.menu-item' 'min-height:2\.75rem' 'each is as tall as a thumb'
+matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hreflang=pt-BR title=Português aria-label="PT, Português">PT</a>' 'the en page links to the Portuguese one, by name'
+matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en title=English aria-label="EN, English">EN</a>' 'and back'
+
+# The homelab and the coffee (ADR-0008): in both languages, reached from the home page and
+# from About, not from the menu. The homelab page is written for the public, so what is
+# checked is what a page like it gives away by accident: an address, an internal host name,
+# a version. The names themselves are not listed here, where they would be published too.
+# On paper a browser leaves backgrounds out, so the footer cannot keep the pale text that
+# sits on its clay, and a grid cut by the end of a sheet printed one heading over a line.
+echo 'On paper'
+prints() { # <rule-regex> <description> -- a rule inside @media print
+    if grep -qE "@media print\{([^{}]*\{[^{}]*\})*$1" "$CSS"; then ok "$2"; else bad "$2"; fi
+}
+prints '\.footer\{[^}]*color:var\(--ink\)' 'the footer prints in ink'
+prints '\.runs\{display:block' 'and what runs on the rack prints as a plain column'
+
+echo 'Homelab and Coffee'
+EN_LAB="$PUBLIC/homelab/index.html"; PT_LAB="$PUBLIC/pt-br/homelab/index.html"
+EN_COFFEE="$PUBLIC/coffee/index.html"; PT_COFFEE="$PUBLIC/pt-br/cafe/index.html"
+wall "$EN_LAB" 'fill-rule="evenodd" d="M14 12' 'Homelab'
+wall "$PT_LAB" 'fill-rule="evenodd" d="M14 12' 'Homelab, in Portuguese,'
+wall "$EN_COFFEE" '<ellipse cx="50" cy="50" rx="30"' 'Coffee'
+wall "$PT_COFFEE" '<ellipse cx="50" cy="50" rx="30"' 'Coffee, in Portuguese,'
+for page in "$EN_HOME" "$EN_ABOUT"; do
+    contains "$page" 'href=/homelab/' "${page#"$PUBLIC"/} leads to the homelab"
+    contains "$page" 'href=/coffee/' 'and to the coffee'
+done
+for page in "$PT_HOME" "$PT_ABOUT"; do
+    contains "$page" 'href=/pt-br/homelab/' "${page#"$PUBLIC"/} leads to the homelab"
+    contains "$page" 'href=/pt-br/cafe/' 'and to the coffee'
+done
+for page in "$EN_LAB" "$PT_LAB"; do
+    name=${page#"$PUBLIC"/}
+    # What a reader gets: the page's own part, without its tags, scripts and drawings.
+    words=$(tr -d '\n' < "$page" | sed -E 's#.*<main[^>]*>##; s#</main>.*##; s#<svg.*</svg>##; s#<[^>]*># #g')
+    if [ "${#words}" -lt 1000 ]; then
+        bad "$name: found its words to check (${#words} characters)"
+    else
+        leak=$(grep -oiE '\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b|\b[a-z0-9-]+\.(local|lan|home|internal|arpa)\b|\bv?[0-9]+\.[0-9]+\.[0-9]+\b|\bport [0-9]+|([0-9a-f]{2}:){5}[0-9a-f]{2}' <<<"$words" | sort -u || true)
+        if [ -z "$leak" ]; then ok "$name: no address, internal name, port or version"; else bad "$name gives away: $(echo $leak)"; fi
+    fi
+    far=$(tr -d '\n' < "$page" | sed -E 's#.*<main[^>]*>##; s#</main>.*##' | grep -oE 'href="?https?://[^/" >]+' | sed -E 's#.*//##' | sort -u | grep -vxF 'github.com' || true)
+    if [ -z "$far" ]; then ok "$name: links out to GitHub and nowhere else"; else bad "$name: links out to $(echo $far)"; fi
+    occurs "$page" 'style=--at:' 4 "$name: four machines named beside the photo"
+done
+for page in "$EN_LAB" "$PT_LAB" "$EN_COFFEE" "$PT_COFFEE"; do
+    matches "$page" '<img src=[^ ]+\.webp srcset="[^"]+ 560w, [^"]+" sizes=[^>]*alt="[^"]{40,}"' "${page#"$PUBLIC"/}: its photo is sized, and described"
+done
+for page in "$EN_COFFEE" "$PT_COFFEE"; do
+    for shop in thebarn.de lacabra.com arabica.com www.fiveelephant.com fathercarpenter.com; do
+        contains "$page" "href=https://$shop/" "${page#"$PUBLIC"/} links to $shop"
+    done
+done
+for page in "$EN_COFFEE" "$PT_COFFEE"; do
+    contains "$page" 'href=https://thebarn.de/blogs/the-barn-blog/v60-drip' "${page#"$PUBLIC"/} says whose V60 recipe it is"
+    matches "$page" '<ol class=brew__steps>(<li>[^<]+</li>){5}</ol>' 'and draws its bloom and four pours'
+done
+# A photo of a home says where it was taken, if it is let: no EXIF or XMP in these.
+for photo in "$PUBLIC"/homelab/*.webp "$PUBLIC"/coffee/*.webp; do
+    if grep -qaE 'EXIF|XMP |<x:xmpmeta' "$photo"; then bad "${photo##*/} carries metadata"; else ok "${photo##*/} carries no metadata"; fi
+done
+
+# The frame (ADR-0008): the header, the top of a page and the footer line up on one
+# container, a section opens beside a wall of its own Block, and every page ends on how to
+# reach Italo.
+echo 'The frame'
+for part in '\.site-header' '\.page' '\.footer-container'; do
+    rule_sets "$part" 'max-width:75rem' "$part is the 1200px container"
+done
+rule_sets '\.opens-on-wall\.single \.content' 'margin-left:0' 'and under a wall the text starts on its edge, with the title'
+# wall <page> <shape> <description>: the page has one wall, hidden from a screen reader,
+# made of the Block with this shape in it.
+wall() {
+    occurs "$1" '<svg class="cobogo"' 1 "$3 opens beside one wall"
+    matches "$1" '<svg class="cobogo" [^>]*aria-hidden="true"' 'which a screen reader passes over'
+    contains "$1" "$2" 'of its own Block'
+}
+wall "$EN_ARCHIVE" '<rect x="12" y="42" width="54"' 'Writing'
+wall "$PUBLIC/recommended-reading/index.html" '<rect x="32" y="24" width="14"' 'Reading'
+wall "$PUBLIC/speaking/index.html" '<circle cx="50" cy="50" r="13"' 'Speaking'
+wall "$EN_KIT" '<circle cx="50" cy="50" r="13"' 'the speaker kit'
+wall "$EN_APPS" 'width="34" height="34" rx="10"' 'Apps'
+contains "$EN_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About opens beside its own Block'
+contains "$PT_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About opens beside its own Block'
+absent_from "$EN_POST" 'class="cobogo"' 'a post opens on its words, with no wall'
+for page in "$EN_POST" "$EN_ARCHIVE" "$EN_APPS"; do
+    in_order "$page" '<footer class=footer>.*<h2 class=footer-title>Come and talk</h2>.*href=mailto:me@italovietro.com.*href=/speaking/kit/' "${page#"$PUBLIC"/}: the footer says how to book a talk"
+done
+in_order "$PT_ARCHIVE" '<footer class=footer>.*<h2 class=footer-title>Vamos conversar</h2>.*href=mailto:me@italovietro.com.*href=/pt-br/palestras/kit/' 'in Portuguese too'
+for ground in blush sage sand; do contrast_of ink "$ground" 4.5 "text reads on a $ground band"; done
+contrast_of on-clay clay 4.5 'white reads on the clay of the footer'
 rule_sets '\.single \.content>p a' 'text-decoration:underline' 'a link in a sentence is underlined, not told by hue alone (1.09:1 in dark)'
 absent_from "$CSS" '#e74c3c' 'code is not the red of the theme, 3.50:1 on its own background'
-rule_sets 'body:has\(#header-mobile\.is-away\) \.episode \.ep-timeline' 'top:0' 'on a phone the timeline takes the top only when the header is away'
+rule_sets '\.episode \.ep-timeline' 'top:0' 'the timeline takes the top of the window: the header scrolls away'
 occurs "$EN_KIT" 'class=kit__copy ' 2 'each bio in the kit has a copy button'
 matches "$EN_KIT" '(©|&copy;)&nbsp;.*2021&ndash;[0-9]{4}<' 'the footer names the copyright in text, not with an icon a screen reader skips'
 contains "$CSS" ':focus-visible' 'keyboard focus styling is present'

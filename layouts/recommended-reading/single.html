@@ -1,0 +1,22 @@
+{{- /* The reading list: a plain page with a Shelf over it. The Shelf is the books marked
+       `featured` in the content, standing side by side, each a link to what Italo says about
+       it. The `book` shortcode writes them down as it renders, so the content is rendered
+       before the Shelf is drawn. */ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- $content := .Content -}}
+    {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
+    <div class="page single special opens-on-wall">
+        {{- with .Store.GetSortedMapValues "shelf" }}
+        <nav class="shelf" aria-label="{{ T "reading.shelf" }}">
+            {{- range . }}
+            <a class="shelf__book" href="#{{ .id }}">{{ .title }} <span>{{ index (split .author ",") 0 }}</span></a>
+            {{- end }}
+        </nav>
+        {{- end }}
+        <div class="content" id="content">
+            {{- $content -}}
+        </div>
+    </div>
+{{- end -}}

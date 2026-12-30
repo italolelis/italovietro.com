@@ -1,18 +1,10 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    <div class="page archive">
-        {{- /* Title. An h1, as the archive's is (layouts/_default/section.html): the
-               theme had an h2 here and so no h1 on the page at all. */ -}}
-        <h1 class="single-title title-arrives">
-            {{- .Title -}}
-        </h1>
-
-        {{- /* Subtitle */ -}}
-        {{- with .Params.subtitle -}}
-            <h2 class="single-subtitle">{{ . }}</h2>
-        {{- end -}}
-
+    {{- /* The title is an h1, as the archive's is: LoveIt had an h2 here and so no h1 on
+           the page at all. */ -}}
+    {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
+    <div class="page archive opens-on-wall">
         {{- /* Content */ -}}
         <div class="content">
             {{- with .Content }}{{ . }}{{ end -}}

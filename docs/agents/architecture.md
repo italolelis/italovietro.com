@@ -24,7 +24,7 @@ italovietro.com/
 ├── assets/
 │   ├── css/                     # 10 SCSS partials, see below
 │   ├── images/                  # logo.svg, the Plates; the portrait is the speaker kit's headshot
-│   ├── js/site.js               # every page: the theme switch, the phone menu, what moves on scroll
+│   ├── js/site.js               # every page: the theme switch, the light on the home page's floor, the button to the top
 │   ├── js/post.js               # a post: the Contents box, and code that opens and copies
 │   ├── js/kit.js                # the speaker kit's copy buttons
 │   ├── js/episode.js            # the episode page's timeline; no dependencies
@@ -40,7 +40,8 @@ italovietro.com/
 ├── scripts/
 │   ├── check-build.sh           # THE BUILD GATE (~670 lines)
 │   └── watercolour/             # paints the Plates, one script each, each naming its own DEST; not run in CI
-├── static/                      # favicons, manifest, og-card.jpg
+├── scripts/brand/make.py        # draws the mark, every icon and the preview card
+├── static/                      # favicons, manifest, og-card.jpg, the two fonts
 ├── CONTEXT.md                   # domain glossary — read before naming things
 ├── config.toml
 └── vercel.json
@@ -87,7 +88,7 @@ Five routes, same order in both languages, asserted by name in the build gate:
 | Apps | Apps | `/apps/` |
 | About | Sobre | `/about/` ・ `/sobre/` |
 
-The home page routes to all five in prose — the **Signpost**, not a list of cards. That distinction is deliberate and defined in `CONTEXT.md`; a labelled route list was tried and removed because it repeated the navigation one line below it.
+The header links all five on every page, at every width; the home page adds what is in them: three panels, three quotes from About, the latest talks and writing.
 
 ## Layouts
 
@@ -101,9 +102,13 @@ layouts/
 │   └── _markup/                  # render hooks: a picture, a link, a block of code
 ├── _default/baseof.html          # the shell of every page
 ├── 404.html                      # what happened, and the sections as ways back in
-├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
+├── index.html                    # the home page: Greeting, wall, panels, quotes, lists (see The home page)
 ├── index.rss.xml, posts/rss.xml  # the feeds; a tag's or a category's is Hugo's own
 ├── robots.txt, sitemap.xml
+├── about/single.html             # About: the hello, then bands
+├── homelab/single.html           # the homelab: the rack with its machines named, what runs on it, then bands
+├── coffee/single.html            # the coffee: the espresso, the V60 and its recipe, the gear, then bands
+├── recommended-reading/single.html # the reading list: the Shelf over a plain page
 ├── apps/single.html              # the Apps page: one App panel per app
 ├── impressum/single.html         # the Impressum, three languages on one page
 ├── episodes/single.html          # episode pages
@@ -121,16 +126,20 @@ layouts/
 │   ├── paginator.html            # the archive's page numbers, once it has two pages
 │   ├── picture.html              # the <img> of a picture in a post, sized for the Measure
 │   ├── head/seo.html             # structured data (JSON-LD), built as data
-│   ├── header.html               # both headers; header-title.html is the mark and name in each
-│   ├── language-link.html        # the link to this page in the other language, for both headers
-│   ├── footer.html               # the contact address and the legal pages, on every page
+│   ├── header.html               # the header, one for every width; header-title.html is the mark and name in it
+│   ├── language-link.html        # the link to this page in the other language
+│   ├── page-top.html             # the top of a section: title and dek beside a wall of its Block
+│   ├── bands.html                # a page's Markdown as bands: each h2 beside its text, on a ground
+│   ├── photo.html                # a photo from a page's bundle, in two widths
+│   ├── cobogo.html               # the wall, and every Block: inline SVG, no script
+│   ├── footer.html               # the invitation, the links and the legal pages, on every page
 │   ├── assets.html               # the scripts at the foot of every page
 │   ├── rss/item.html
 │   └── plugin/
 │       └── analytics.html        # Vercel Analytics + Speed Insights
 ├── shortcodes/
 │   ├── talk.html                 # speaking Entries, through partials/entry.html
-│   ├── plate.html                # a Plate in Markdown: the home page's desk, or one in a post
+│   ├── plate.html                # a Plate in Markdown: About's desk, or one in a post
 │   ├── upcoming.html             # future appearances from data/upcoming.yaml, as Entries
 │   ├── book.html                 # reading list Entries, through partials/entry.html
 │   ├── portrait.html             # About page headshot + downloads
@@ -140,21 +149,20 @@ layouts/
 
 ## The home page
 
-The home page is a layout, `layouts/index.html`, that assembles named parts (`CONTEXT.md`) from front matter, the menu and the Markdown body, in this order. It replaced LoveIt's `index.html`, which drew a profile block from config; none of that is wanted here.
+`layouts/index.html` assembles named parts (`CONTEXT.md`), in this order. The words are in `content/_index.*.md`: the introduction is the Markdown body, the rest is front matter, so there is no layout HTML in a content file (the gate checks).
 
-| Part | Where it comes from |
+| Part | From |
 | --- | --- |
-| **Greeting** | `greeting` in front matter, as the page's `<h1>` (`.home-greeting`) |
-| intro | the body above its first heading (`.home-intro`) |
-| **Signpost** | `signpost` in front matter: a sentence with a `{identifier}` where a link goes. The layout swaps each one for a link to the menu entry with that identifier, with that entry's URL and its label lower-cased (`.home-signpost`) |
-| **Invitation** | `invitation` in front matter: how to book Italo to speak, with the address and the speaker kit (`.home-invitation`) |
-| section | the body from its first heading on, "Beyond the Code" (`.home-beyond`) |
-| **Plate** | `{{< plate >}}` in the body, so it comes last; framed by `_plate.scss` like every Plate (see *Plates*) |
+| **Greeting** and introduction | `greeting`, the h1, and the body |
+| The wall | `partials/cobogo.html`, 4 × 6 Blocks with the cup block in one place. On a wide screen the header stands beside it: `.is-home .wrapper` is a grid, and `main` is `display: contents` |
+| The light on the floor | the wall's own Blocks, leaned by CSS. `assets/js/site.js` sets `--lean` from the hour; without it there is a default |
+| **Panels** | `panels`: `id` (picks the ground), `drawing` (`assets/drawings/`), `heading`, `text`, `page`, `label`. No link if the page does not exist |
+| Quotes | `quotes`: a sentence from About and the `section` it is in. The build fails if About has no such section |
+| Lists | four talks and four pieces of writing, as Entries. Upcoming appearances come first. The talks are the speaking page's: its `talk` shortcode writes each one down in the page's Store, and the home page reads them after rendering it |
 
-- **`content/_index.*.md` hold prose and a shortcode call, no layout HTML.** Raw HTML in Markdown is refused (`unsafe = false` in `config.toml`), and the build fails on it; the gate also reads those two files and fails on a tag. The order is the layout's, not each language file's.
-- **The Signpost's URLs are the menu's.** A renamed path changes it by itself. Menu identifiers are the same in both languages (`writing`, `reading-list`, `speaking`, `apps`, `about`) because the sentence names them; an identifier with no menu entry fails the build instead of printing `{writing}`. The sentence reads in whatever order the copy wants: the gate compares the *set* of its links to the set in the navigation.
-- **A new part is a change to the layout, then to the gate's order assertion.** The wrapper `.home-content` stays, for a reason in `_home.scss`: it keeps the page's paragraphs and heading out of the article rules, which are set on the column's direct children.
-- **The Greeting is not config any more.** `[params.home.profile]` was the theme's slot for it; the decisions recorded there (no portrait, no typing animation, no social icons, no post list) are comments under `[languages.en.params.home]` in `config.toml`.
+The `invitation` in the same front matter is printed by the footer, on every page.
+
+The home page keeps a face off it, by Italo's choice.
 
 ## The masthead
 
@@ -201,10 +209,10 @@ A **Plate** (`CONTEXT.md`) is a watercolour on a page. Placing one anywhere is *
 {{ partial "plate.html" (dict "page" . "src" "kitchen.webp" "alt" "…" "role" "hero" "caption" "…") }}
 ```
 
-`src` is a file in the page's own bundle, or else one in `assets/` (the home page's content is `content/_index.*.md` with no bundle to hold an image, so its desk is `assets/images/plates/desk.webp`). A `src` found in neither, or a role that is not one of the three, stops the build. A Plate does not quietly render as nothing.
+`src` is a file in the page's own bundle, or else one in `assets/` (the desk on About was the home page's, which has no bundle to hold an image, so it is `assets/images/plates/desk.webp`). A `src` found in neither, or a role that is not one of the three, stops the build. A Plate does not quietly render as nothing.
 
 - **From front matter**, an Episode page does it for you: `episode.hero` is the hero, and a chapter's `plate: { src, alt, caption, role }` is a spot or inline one (no `role` is inline). See *Episode pages*.
-- **From Markdown**, the `plate` shortcode takes the same: `{{< plate src="desk.webp" alt="…" role="inline" caption="…" >}}`. The home page ends on one. A post could place one the same way, from its own bundle.
+- **From Markdown**, the `plate` shortcode takes the same: `{{< plate src="desk.webp" alt="…" role="inline" caption="…" >}}`. About has one. A post could place one the same way, from its own bundle.
 - **From a layout**, call the partial, as `layouts/episodes/single.html` does.
 
 **What the markup is** is `<figure class="plate plate--<role>"><img … sizes loading|fetchpriority …><figcaption>…`, with the master's width and height on the image so nothing jumps when it loads, and Hugo's own 640, 960 and 1280 widths in the `srcset`. The role decides the `sizes` and whether the image is lazy; the page decides neither.
@@ -233,24 +241,25 @@ The partials:
 | File | Scope |
 | --- | --- |
 | `_tokens.scss` | **The site's colour** (see *Colour is tokens* below), imported first of all. Every colour as a custom property, set on `:root` and overridden once on `[theme=dark]`, with its measured contrast beside it. Components read `var(--ink)` and never say which mode they are in |
-| `_values.scss` | What a rule needs when it is compiled: the sans and code stacks, the header's height, the timings, the names of the code languages, the syntax colours |
-| `base/` | The ground every page stands on: `mixins`, `normalize`, `page` (the document, links), `layout` (the column and its widths), `controls` (what is laid over a page), `lists` (the indexes of tags and categories), `pagination` |
+| `_values.scss` | What a rule needs when it is compiled: the sans and code stacks, the timings, the names of the code languages, the syntax colours |
+| `base/` | The ground every page stands on: `mixins` (the 1200px container, `wide`), `normalize`, `page` (the document, links), `layout` (the container, and the text of a page that opens on a wall), `controls` (what is laid over a page), `lists` (the indexes of tags and categories), `pagination` |
 | `_typography.scss` | **The site's voice** (ADR-0006), imported after the values and `base/`. The serif stack (`--font-serif`) and the `serif`/`sans` mixins, the size scale, the Measure (`$measure`, `measure`), the masthead mixins (`headline`, `display`, `dek`, `kicker`), and what holds for every `.single` page: the column, the title above it, an article's headings, lists, quotations, tables, pictures, the rule. Page stylesheets read from it and set no `font-family` of their own |
 | `_masthead.scss` | The masthead of a post and of an Episode page (see *The masthead*): kicker, headline, dek, meta line, built from the type module's mixins. Imported after the type module, before the page stylesheets |
-| `_post.scss` | What sits around a post's text: the Contents box (both the floating one and the one inside the article) and the foot (tags, share row, previous and next). The Episode page's share row takes the same rules |
-| `_header.scss` | Both headers: the bar, the title and the mark, the menu, the phone's menu |
+| `_post.scss` | What sits around a post's text: the Contents box (both the floating one and the one inside the article) and the foot (tags, share row, previous and next), and the picture at the top. The Episode page's share row takes the same rules |
+| `_header.scss` | The header: the title and the mark, the menu, the controls. It is not fixed |
 | `_footer.scss` | The footer and its links |
-| `_icon.scss`, `_motion.scss` | An inline icon; what moves (the phone's header, the button to the top, a list page's title) |
+| `_cobogo.scss` | The wall of Blocks, and the top of a page that has one |
+| `_icon.scss`, `_motion.scss` | An inline icon; what moves (the button to the top) |
 | `_code.scss` | Code in a sentence, a block of code and its bar, the syntax colours |
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
-| `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
-| `_about.scss` | About page + portrait |
-| `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the icon colour per kind, the one hover, and the hairline under an h2 that heads a list of Entries. No page stylesheet restates any of it |
-| `_speaking.scss` | The picture at the top of a page (a post's too), and the Speaking page's own crop of the stage photo. Its Entries are `_entry.scss`'s |
+| `_home.scss` | Home page, all of it: the Greeting beside the wall, the light on the floor, the Panels, the quotes, the lists |
+| `_band.scss` | A band: a part of a page the width of the window, on a ground. About, Homelab and Coffee are made of them |
+| `_about.scss` | About's hello and portrait |
+| `_homelab.scss`, `_coffee.scss` | The rack with its machines named beside the photo, and what runs on it; the words beside a photo, and the V60's recipe and bar |
+| `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the one hover, and the grid that stands a heading (a year, a kind of talk) beside its Entries. No page stylesheet restates any of it |
 | `_kit.scss` | The speaker kit: the facts as a two-column list, the two bios, the photos two to a row with their downloads |
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |
-| `_reading-list.scss` | The reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
-| `_archive.scss` | The writing archive and tag pages, around their Entries: the Measure, the line under the title, the year headings |
+| `_reading-list.scss` | The Shelf (the featured books, spines out: `layouts/recommended-reading/single.html`), the reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
 | `_interactions.scss` | Focus rings, selected text, reduced motion. (The Entry's hover is `_entry.scss`'s) |
 
 **A page stylesheet styles only its own page**, through markup the page declares: a class on its wrapper, or a kind of Entry (`.entry--book`, the reading list's own). A selector that names no page (`.single .content > ul:first-of-type`) matches every page that renders through `.single`; that is how a post's job ladder once rendered as the reading list's nav strip. Rules that are true of every page belong in `_typography.scss`.
@@ -268,26 +277,27 @@ There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing 
 | Token | What it is | Token | What it is |
 | --- | --- | --- | --- |
 | `--paper` | the page | `--accent` | **the Accent** (ADR-0001): one token, so its roles are countable with `grep -o 'var(--accent)'` |
-| `--header` | the header's own bar | `--accent-hover` | the Accent, hovered |
-| `--ink` | body text | `--accent-wash` | the tint under a hovered Entry |
+| `--header` | the timeline's bar | `--accent-hover` | the Accent, hovered |
+| `--ink` | body text | `--selection` | the wash behind selected text |
 | `--heading` | headlines, brighter than `--ink` in dark | `--selection-ink` | text over a selection |
-| `--muted` | dates, labels, captions | `--entry-podcast`, `--entry-panel` | the two Entry types that are not the Accent |
+| `--muted` | dates, labels, captions | | |
 | `--hairline` | the faint divider under a heading | `--ep-ink`, `--on-ink` | the Episode ink, and text on a fill of it |
-| `--rule` | a visible rule: a quote's bar, a box | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
+| `--rule`, `--ground-line` | a visible rule: a quote's bar, a box; the same on one of the grounds | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
 | `--code-paper`, `--code-ink`, `--code-bar`, `--code-bar-shut`, `--code-label`, `--code-mark` | code, the bar over a block of it, and a highlighted line | `--table-paper`, `--table-head`, `--table-line` | a table |
-| `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--menu-divider`, `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the header's divider, the archive's page numbers, scrollbars |
-| `--selection` | the wash behind selected text | | |
-| `--plate-filter` | how a Plate is dimmed (the one rule that reads it is in `_plate.scss`) | `--ep-paper`, `--ep-ruler-ink` | the timeline's ruler: paper, and the ink on it, which is the same in both modes |
+| `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the archive's page numbers, scrollbars |
+| `--wall`, `--wall-joint`, `--wall-depth` | a Block of the wall | `--clay`, `--on-clay`, `--clay-line` | a filled area of clay (the footer), and what goes on it |
+| `--plate-filter` | how a Plate is dimmed (the one rule that reads it is in `_plate.scss`) | `--behind-top`, `--behind-mid`, `--behind-low` | what is seen through the wall: sky by day, a lit room by night |
+| | | `--ep-paper`, `--ep-ruler-ink` | the timeline's ruler: paper, and the ink on it, which is the same in both modes |
 
 Adding or changing a colour:
 
 1. **A new colour is a new token** in both blocks of `_tokens.scss`, light and dark, with its **measured contrast** in a comment beside it (4.5:1 for text, 3:1 for anything that is not). Do not write a literal in a component. Not even a one-off: a literal is how a colour ends up written three times.
 2. **Assert it**: a `token` line (its value in each mode) and, if it is text or an icon, a `contrast_of` line in `scripts/check-build.sh`. The gate measures every pair again from the compiled values, in both modes, so editing a value cannot quietly take one under its threshold.
 3. **Do not add a `[theme=dark]` rule** to switch a colour: change the token. The only dark rules besides the token block are the syntax colours of a block of code, two lists of 75 in `_values.scss` that a loop runs over; the gate fails on any other, and on any other rule that spells a hex colour instead of reading a token.
-4. A token that is the same in both modes (`--ep-ruler-ink`, `--app-bezel`, `--page-number`, the scrollbar's) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
+4. A token that is the same in both modes (`--on-clay`, `--ep-ruler-ink`, `--app-bezel`, `--page-number`, the scrollbar's) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
 5. A colour is written in `_tokens.scss` and nowhere else. The Accent and the Episode ink are Sass variables at the top of that file as well, because other tokens and the timeline's ticks are those colours at an alpha.
 
-Mobile breakpoint is 680px, where the phone's header takes over; each rule carries its own media query.
+Two breakpoints: at 820px the header takes a second line and the wall goes under the title; at 680px type and lists take their phone sizes. Each rule carries its own media query.
 
 ## Shortcode contracts
 
@@ -307,13 +317,14 @@ One partial renders every Entry (CONTEXT.md): a book, a talk, an Upcoming appear
 | `links` | A list of `{ label, url }` on the meta line after `meta`: a talk's Watch, Slides, Event. Absolute ones open in a new tab |
 | `date` | The right-hand column, in tabular figures, on the title's row. Text, because `2020–2023` is a date here. A source goes in front (`Parloa Labs · June 4`): that is how a row tells Elsewhere from a post written here |
 | `note` | HTML under the rest. Only the reading list passes one |
-| `kind` | `book`, `post`, `talk`, `panel`, `podcast`, `host`, `upcoming`; default `post`. Becomes `entry--<kind>` and, for the last five, picks the icon |
+| `kind` | `book`, `post`, `talk`, `panel`, `podcast`, `host`, `upcoming`; default `post`. Becomes `entry--<kind>` |
+| `id` | an anchor. A featured book has one, for its spine on the Shelf |
 | `featured` | bool. The reading list's heavier "Start Here" weight |
 | `level` | Heading level of the title, default 3. The tag page passes 2: its title is the h1 and no year heading comes between |
 
 The shape is title, then date on the same row, then the muted line, then the note; on a phone it is one column, with the date under the meta. A book's author shares the title's line unless it is featured. Rules that hold for it, each asserted by the gate: the title is `600` weight and `margin: 0` on every list (a heading rule meant for prose once made a talk's title 700 with 19px of margin on one page and 600 on another); the date is the only rule that sets tabular figures; there is one hover, a tint and an Accent edge, on every list; and no `[theme=dark]` rule touches an Entry.
 
-A new list of Entries is a new call to this partial, not new markup and not new CSS. An h2 above Entries gets its hairline from them (`.single .content > h2:has(~ .entry)`), so a page declares nothing. The home page renders no Entries: it keeps the same order and the same prose as before it became a layout, and Upcoming appears on the speaking page only (`{{< upcoming >}}`, below), not on the home page.
+A new list of Entries is a new call to this partial, not new markup and not new CSS. A heading above Entries takes its place beside them from the Entries themselves (`.single .content:has(> .entry)`), so a page declares nothing. The home page renders eight, four talks and four pieces of writing, Upcoming first.
 
 ### `talk` — speaking page Entries
 
@@ -339,7 +350,7 @@ Renders an Entry through `layouts/partials/entry.html` (contract below): the tit
 
 The words of Watch, Slides, Event and Highlights are i18n keys (`entry.watch`, `entry.slides`, `entry.event`, `entry.highlights` in `i18n/`), not template strings: the Portuguese page said all three in English until they were. A recording's own label is written per language in the content.
 
-Type drives icon and accent: `talk` → `fa-microphone` (amber), `panel` → `fa-users` (teal), `podcast` → `fa-podcast` (purple), `host` → `fa-headphones` (amber).
+Type drives icon and accent: `talk` → `fa-microphone` (the Accent), `panel` → `fa-users` (teal), `podcast` → `fa-podcast` (purple), `host` → `fa-headphones` (the Accent).
 
 **A `date` written `2026-08` is printed in the page's language** ("August 2026", "agosto de 2026", from `entry.monthYear` in `i18n/`). Anything else ("2025", "2020–2023") prints as written. Never type a month name.
 
@@ -365,7 +376,7 @@ Because they are not his writing, they are kept out of everything that presents 
 
 Everything below the masthead is built from front matter; the Markdown body is only the short intro. A new episode is a transcript turned into a few hundred words per language. A full long-read format was built for the first episode and dropped in its favour: ten times the words to maintain in two languages, for a page most readers skim for the lessons.
 
-The page carries a masthead (the same partial a post calls; see *The masthead*), the chapter list, a colophon, and a timeline pinned under the header: the episode as a ruler, with the clock showing the last real timestamp the reader has passed and a playhead that follows the scroll.
+The page carries a masthead (the same partial a post calls; see *The masthead*), the chapter list, a colophon, and a timeline pinned to the top of the window: the episode as a ruler, with the clock showing the last real timestamp the reader has passed and a playhead that follows the scroll.
 
 Front matter:
 
@@ -394,7 +405,7 @@ Front matter:
 
 Every `ask` also takes `question`, `verdict` and `t`, the moment in the recording that answers it; the verdict links there. Without JavaScript each figure renders in its final state (answered, at its starting point, both branches) with its controls hidden. Partials: `layouts/partials/episode/ask.html`, `figure.html`; behaviour in `assets/js/episode.js`.
 
-The timeline previews a quote on hover (pointer devices only) and goes to it on click. It sits in the article's column, pinned under the header; its full-width background is a clipped box-shadow, never a positioned element, which once made every episode page scroll sideways -- the gate checks for that.
+The timeline previews a quote on hover (pointer devices only) and goes to it on click. It sits in the article's column, pinned to the top of the window; its full-width background is a clipped box-shadow, never a positioned element, which once made every episode page scroll sideways -- the gate checks for that.
 
 The recording is **linked, not embedded**: a player is a third-party host loading on every visit, which the asset-host rule exists to prevent. Without JavaScript the timeline is a static ruler; nothing else depends on the script. Interface strings live in `i18n/en.toml` and `i18n/pt-br.toml`; the masthead's are `masthead.*`, the rest `episode.*`.
 
@@ -411,6 +422,12 @@ A photo is a file in the bundle. The kit offers it as a JPEG, converting it if i
 ### `book` — reading list Entries
 
 Renders an Entry (contract below) with the shortcode's body as its **note**: the reading list is the one list whose Entries carry one. Params: `title`, `author`, `link` (required), `featured` (optional), and `type` (`book`\|`newsletter`\|`podcast`), which is read and no longer rendered: it was a modifier class no style used, and a `podcast` one would collide with the speaking page's. The content still sets it. **There is no rating param** — it was removed because every entry scored 4 or 5 out of 5, and a scale whose values all sit in the top 40% is decoration. Read the comment before reintroducing one.
+
+### Homelab and Coffee
+
+`content/homelab/` and `content/coffee/`, at `/homelab/`, `/pt-br/homelab/`, `/coffee/` and `/pt-br/cafe/`. Not in the menu: the home page's Panels and About lead there. What has a shape (the rack, what runs on it, the recipe) is front matter; the rest is the Markdown body. They are in Italo's first person, edited from Italo's own answers, and Italo approves every word (ADR-0008).
+
+**The homelab page must not say** an address, a machine's name, a domain, a version, or how the network is secured or reached. The gate looks for the shape of an address, an internal host name, a port and a version; it does not list the real names, because this repository is public. The photos are cropped and carry no metadata.
 
 ### `portrait` — About page
 

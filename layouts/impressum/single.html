@@ -10,8 +10,8 @@
 
 {{- define "content" -}}
     {{- $i := hugo.Data.imprint -}}
-    <div class="page single special">
-        <h1 class="single-title">{{ .Title }}</h1>
+    {{- partial "page-top.html" (dict "page" .) -}}
+    <div class="page single special opens-on-wall">
         <div class="content" id="content">
             {{- range $i.languages }}
                 <section class="imprint" lang="{{ .lang }}">

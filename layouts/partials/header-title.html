@@ -1,11 +1,9 @@
-{{- /* The mark and the name, the link home at the left of both headers. */ -}}
+{{- /* The mark and the name, the link home at the left of the header. */ -}}
 <div class="header-title">
     <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
-        {{- /* Inlined rather than served through <img>, so the mark can take the
-               site accent per theme. It cannot do that as a file: the light accent
-               measures 2.02:1 on the light header and the dark accent 3.02:1 on the
-               dark one, so no single colour matches the site in both. Inline, CSS
-               picks #b45309 or #f59e0b and both clear 3:1. See docs/adr/0003. */ -}}
+        {{- /* The cup block (ADR-0008), drawn by scripts/brand/make.py. Inlined rather than
+               served through <img>, so it takes the Accent of the mode it is in: a file has
+               one colour, and the light Accent is 2.59:1 on the dark header. */ -}}
         {{- with resources.Get .Site.Params.header.logo -}}
             <span class="logo logo-mark">{{ .Content | safeHTML }}</span>
         {{- end -}}

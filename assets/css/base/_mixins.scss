@@ -1,10 +1,14 @@
 // From LoveIt (MIT, static/licenses.txt).
 
-// What is behind the open menu on a phone (assets/js/site.js puts `blur` on the body).
-@mixin blur {
-    .blur & {
-        filter: blur(1.5px);
-    }
+// The container: 1200px, or the window less a margin on each side (ADR-0008).
+$wide: 75rem;
+$gutter: 1.25rem;
+
+@mixin wide {
+    width: calc(100% - #{$gutter * 2}); // not min(): Hugo's Sass takes that for its own
+    max-width: $wide;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 // Something that opens to a height nobody knows: the way open, and the way closed.

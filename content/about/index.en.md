@@ -33,6 +33,14 @@ Your org chart is your architecture. That's [Conway's Law](https://martinfowler.
 
 At **Babbel** as VP of Platform, I led 120+ people across Core Platform, Infrastructure, Reliability, and Enterprise Ops. Reading [Team Topologies](https://teamtopologies.com/) gave me the language, but the real lesson came from seeing it play out: platform teams fail when they operate as a service desk and succeed when they enable product teams to be autonomous. We pushed FinOps so teams owned their own cloud costs and introduced Shift-Left Testing to catch problems before they reached production.
 
----
+## Beyond the Code
 
-If you'd like me at your event or on your podcast, write to [me@italovietro.com](mailto:me@italovietro.com). What I've done so far is in [Speaking](/speaking/), and a bio and photos are in the [speaker kit](/speaking/kit/).
+When I'm not thinking about distributed systems, you'll find me managing [my homelab](/homelab/) (Kubernetes clusters, self-hosted everything), [brewing coffee](/coffee/) with an amount of precision that my family finds unreasonable, strategizing over D&D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&D is where I accept that even the best-laid plans fall apart.
+
+{{< plate src="images/plates/desk.webp" alt="A watercolour of a desk in Berlin at dusk: a small homelab with blinking lights, a kettle and a pour-over on a scale, a twenty-sided die and a notebook. On the wall, a child’s drawing of a family of three and a postcard from a tropical beach; through the window, the Fernsehturm against an orange sky." >}}
+
+## About that wall {#cobogo}
+
+The pierced wall on every page is a *cobogó*. It's a Brazilian block, invented in Recife in 1929, and the name comes from the three engineers behind it: Coimbra, Boeckmann and Góis. It lets the light and the breeze through, which matters a lot in the heat of the Northeast, where I started.
+
+Every section here has its own block. And yes, one of them is a coffee cup made of servers.

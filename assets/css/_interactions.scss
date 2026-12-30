@@ -34,9 +34,9 @@ button:focus-visible,
 // --- Selected text ------------------------------------------------------
 //
 // One colour for the text on it, whatever it was. Without that, selection inherits the
-// colour the text already had, and an amber link inside a selected paragraph lands on an
-// amber background at 3.68:1 -- legible until you highlight it, then not. It fixes links,
-// headings and muted metadata in a single rule: 13.70:1 in light, 9.32:1 in dark, both
+// colour the text already had, and a link inside a selected paragraph would land on a
+// wash of its own colour -- legible until you highlight it, then not. It fixes links,
+// headings and muted metadata in a single rule: 9.22:1 in light, 11.83:1 in dark, both
 // measured against the composited background rather than the page beneath it.
 ::selection {
     background-color: var(--selection);

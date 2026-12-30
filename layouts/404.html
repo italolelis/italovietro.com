@@ -5,8 +5,8 @@
 {{- define "title" }}{{ T "site.notFound" }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    <div class="page single special">
-        <h1 class="single-title">{{ T "site.notFound" }}</h1>
+    {{- partial "page-top.html" (dict "page" . "title" (T "site.notFound")) -}}
+    <div class="page single special opens-on-wall">
         <div class="content" id="content">
             <p>{{ T "site.notFoundText" }}</p>
             <ul>

@@ -25,18 +25,8 @@
         Each row is an Entry, rendered by layouts/partials/entry.html like the
         reading list's and the speaking page's.
     */ -}}
-    <div class="page archive">
-        {{- /* Same classes the theme puts on every other page title, so this one
-               arrives the same way. The reduced-motion guard in _interactions.scss
-               suppresses it for anyone who asks. */ -}}
-        <h1 class="single-title title-arrives">
-            {{- .Title | emojify -}}
-        </h1>
-
-        {{- with .Content -}}
-            <div class="archive-intro">{{ . }}</div>
-        {{- end -}}
-
+    {{- partial "page-top.html" (dict "page" . "dek" (.Content | plainify)) -}}
+    <div class="page archive opens-on-wall">
         {{- /*
             One archive, in one order: posts written here and pieces published
             elsewhere, sorted together and grouped by year.
@@ -54,7 +44,9 @@
         {{- $pages := .Pages.GroupByDate "2006" -}}
         {{- $pages = .Paginate $pages .Site.Params.section.paginate -}}
         {{- range $pages.PageGroups -}}
+            <section class="group">
             <h2 class="group-title">{{ .Key }}</h2>
+            <div class="group__list">
             {{- range .Pages -}}
                 {{- /* The Entry (layouts/partials/entry.html). An off-site piece links
                        to where it ran and opens there; a post written here links to its
@@ -67,6 +59,8 @@
                 {{- with .Params.host }}{{ $date = printf "%s · %s" . $date }}{{ end -}}
                 {{- partial "entry.html" (dict "title" (.Title | emojify) "link" (.Params.externalUrl | default .RelPermalink) "date" $date) -}}
             {{- end -}}
+            </div>
+            </section>
         {{- end -}}
         {{- partial "paginator.html" . -}}
     </div>

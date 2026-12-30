@@ -2,13 +2,12 @@
 // Typography: one voice for the whole site
 // ==============================
 //
-// Serif to read, sans to navigate (docs/adr/0006).
+// Serif to read, sans for everything else (docs/adr/0006, as docs/adr/0008 amends it).
 //
-// A headline, a dek and the running text of an article are set in a serif. Everything
-// you use to get around, or to scan -- the header, the footer, a kicker, a meta line,
-// a list of Entries, a table, a caption -- stays in the system sans. It is how a
-// newspaper feature sets a page: the reading is in one face and the furniture around
-// it is in another, so you can tell at a glance which is which.
+// The running text of an article is set in Literata, a serif made for reading on a screen.
+// A headline and everything you use to get around, or to scan -- the header, the footer, a
+// kicker, a meta line, a list of Entries, a table, a caption -- is in Wix Madefor Display.
+// So the serif means one thing: this is the part to read.
 //
 // This file owns the voice, and every page stylesheet reads from it:
 //
@@ -26,13 +25,11 @@
 // other files; the heading rules are all in here now and none are restated, so which
 // file comes last no longer decides one.
 //
-// No webfont is loaded (ADR-0002). Charter ships with macOS and iOS, Sitka and
-// Cambria with Windows, Bitstream Charter with most Linux desktops, and Georgia is
-// everywhere else. Typography stays at the mercy of the visitor's OS, which is the
-// trade that ADR already made for the sans.
+// Both faces are served from this site; the files, and what stands in for them until they
+// arrive, are in _values.scss.
 
 // --- The two stacks ------------------------------------------------------
-$serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+$serif: Literata, "Reading Fallback", Georgia, serif;
 
 // A custom property because the stack is long and every headline names it: pasted
 // into each rule it can drift by one family in one place and look identical in a
@@ -68,7 +65,6 @@ $text-body: 1.1875rem; // running text
 $text-body-small: 1.125rem;
 $text-ui: 0.875rem; // meta lines, and the nav inside a page
 $text-caption: 0.8125rem; // captions, an Entry's second line
-$text-kicker: 0.75rem;
 // Taken up by the Entry (_entry.scss): its title, and the note under it. The title is
 // the one size in a list that is neither running text nor furniture, and a note is a
 // sentence set a step under the prose it sits beside.
@@ -93,14 +89,14 @@ $measure: 800px;
 // --- Masthead pieces -----------------------------------------------------
 
 // The headline of a page or a post, and of the Greeting, which is the home page's.
-// Bold, tightly set, balanced: a title wraps into two even lines instead of one
+// Semibold, tightly set, balanced: a title wraps into two even lines instead of one
 // long one and a stranded word.
 @mixin headline($size: $text-headline, $small: $text-headline-small) {
-    @include serif;
+    @include sans;
     font-size: $size;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
 
     @media (max-width: 680px) {
@@ -109,14 +105,13 @@ $measure: 800px;
 }
 
 // The step above it, for a page that is the feature and not an entry in a list --
-// an Episode page. Larger, and at the regular weight: past about 3rem a serif at
-// bold shouts, and at regular it reads as set.
+// an Episode page. The same face and weight, larger and set a little tighter.
 @mixin display {
-    @include serif;
+    @include sans;
     font-size: $text-display;
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     text-wrap: balance;
 
     @media (max-width: 680px) {
@@ -124,12 +119,11 @@ $measure: 800px;
     }
 }
 
-// The line under a headline that says what the piece is. Italic, so it cannot be
-// taken for the first paragraph.
+// The line under a headline that says what the piece is. In the headline's face, so it
+// cannot be taken for the first paragraph, which is in the serif.
 @mixin dek {
-    @include serif;
+    @include sans;
     font-size: $text-subsection;
-    font-style: italic;
     line-height: 1.45;
     color: var(--heading);
     text-wrap: pretty;
@@ -139,14 +133,23 @@ $measure: 800px;
     }
 }
 
-// The small-caps line above a headline: where the piece sits, not what it says.
-// Sans, because it labels.
+// A heading that opens a part of a page, wherever it stands.
+@mixin title {
+    @include sans;
+    font-size: clamp(1.6875rem, 3.1vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.13;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
+// The short line above a headline: where the piece sits, not what it says. Sans, because it
+// labels. It was small caps, spaced out, and at that size the hardest thing on a page to read.
 @mixin kicker {
     @include sans;
-    font-size: $text-kicker;
+    font-size: $text-note;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    line-height: 1.4;
     color: var(--muted);
 }
 
@@ -176,16 +179,6 @@ $measure: 800px;
     @include measure;
     margin-top: 2.5rem;
     margin-bottom: 1rem;
-}
-
-// Under it, on a page whose front matter sets a `subtitle`. (A post's is its dek.)
-.single-subtitle {
-    @include measure;
-    margin-top: .5rem;
-    margin-bottom: .5rem;
-    font-size: 1.2rem;
-    font-weight: normal;
-    line-height: 100%;
 }
 
 // --- The column ----------------------------------------------------------
@@ -314,16 +307,17 @@ $measure: 800px;
     }
 }
 
-// A quotation, set as a newspaper does: italic, behind a quiet rule, in the colour of the
-// text around it. (LoveIt drew a blue box with a thick blue bar, a second accent that
-// belongs to nothing else here: docs/adr/0001 counts the accent's roles, and this is not
-// one of them.) The rule is decoration, not information, so it has no contrast to meet; it
-// is the same grey the Episode page rules its quotes with (`--rule`).
+// A quotation, on the blush ground and a step larger than the text around it (ADR-0008).
+// It was italic behind a grey rule while the site had no grounds of its own, and before that
+// LoveIt's blue box with a thick blue bar: a ground is not that box, being one of the site's
+// own four pastels and no accent.
 .single .content blockquote {
-    margin: 1.75rem 0;
-    padding: 0 0 0 1.25rem;
-    border-left: 2px solid var(--rule);
-    font-style: italic;
+    margin: 2rem 0;
+    padding: 1.625rem 1.875rem;
+    border-radius: 14px;
+    background: var(--blush);
+    font-size: $text-subsection;
+    line-height: 1.45;
 }
 
 .single .content blockquote p {
@@ -342,7 +336,7 @@ $measure: 800px;
 // in from here is what made a page's rules lose to the site's on specificity, one
 // heading at a time.
 //
-// Serif, bold, no ornament. LoveIt prefixed every heading with a "#" or "|" in the
+// Sans, semibold, no ornament. LoveIt prefixed every heading with a "#" or "|" in the
 // accent; the "#" read as markdown that failed to render and was one of amber's four
 // jobs (docs/adr/0001), and the "|" is the same job again.
 //
@@ -355,8 +349,9 @@ $measure: 800px;
 .single .content > h4,
 .single .content > h5,
 .single .content > h6 {
-    @include serif;
-    font-weight: 700;
+    @include sans;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
@@ -407,15 +402,15 @@ $measure: 800px;
 // --- Links in running text -----------------------------------------------
 //
 // Underlined, thin and in the link's own colour. The Accent alone told a link from the
-// sentence around it by hue: in dark the two measure 1.09:1 against each other, so to a
-// reader who does not see the amber there was no link. (Light is 3.7:1.) Only where a
+// sentence around it by hue: the two measure 2.19:1 against each other in light and
+// 1.74:1 in dark, so to a reader who does not see the hue there was no link. Only where a
 // link sits inside a sentence: an Entry's title, a list of links and the furniture
 // say what they are by where they are, and keep no line.
 .single .content > p a,
+.single .brew__text p a,
 .single .content > ul li a,
 .single .content > ol li a,
 .single .content blockquote a,
-.single .content .home-content p a,
 .single .content .entry__note a,
 .single .content .imprint p a,
 .single .content .kit__facts dd a,
@@ -428,18 +423,15 @@ $measure: 800px;
 
 .single .content > p a:hover,
 .single .content > ul li a:hover,
-.single .content > ol li a:hover,
-.single .content .home-content p a:hover {
+.single .content > ol li a:hover {
     text-decoration-thickness: 2px;
 }
 
 // --- Heading colour ------------------------------------------------------
 //
 // One token, `--heading`, for every headline: a title, an article's headings, and the
-// headings inside what a shortcode renders. Dark mode gives it a brighter value than
-// the body text under it. It used to share the body colour there, so hierarchy rested
-// on size alone and every page read flat; light never had the problem, its body text
-// being a near-black that is already the strongest thing on the page.
+// headings inside what a shortcode renders. It has the value of
+// the body text in both modes: a headline is told by its size and its face.
 //
 // Every heading in the column, not only the column's direct children: an Entry's title is
 // an h3 inside its header and the home page's section heading is inside a wrapper. Colour

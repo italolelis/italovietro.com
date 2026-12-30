@@ -8,6 +8,19 @@ https://fontawesome.com
 Copyright 2024 Fonticons, Inc.
 Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
+Fonts
+-----
+Wix Madefor Display
+https://github.com/wix-incubator/wixmadefor
+Copyright 2021 The Wix Madefor Project Authors
+
+Literata
+https://github.com/googlefonts/literata
+Copyright 2017 The Literata Project Authors
+
+Both cut to Latin and served from /fonts/. Licensed under the SIL Open Font License,
+Version 1.1: https://openfontlicense.org
+
 LoveIt
 ------
 Parts of the stylesheets and page templates began in LoveIt, a theme for Hugo

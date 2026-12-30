@@ -9,19 +9,26 @@ The single 800px column every page is laid out in. One number, one left edge, si
 _Avoid_: Container, wrapper, content width, column width
 
 **Signpost**:
-The sentence on the home page that links to each section and says which ones are still moving. It replaced a four-row list of labelled routes, which repeated the navigation one line below it. Routing is its job; the navigation's job is getting there from anywhere. Its links are the menu's: the sentence is copy, and the URLs are not.
-_Avoid_: Route list, section cards, links block, secondary nav
+Retired. The sentence on the home page that linked to each section, while the phone's header hid them behind a button. The header shows all five on every screen now, and the home page shows what is in them.
 
 **Invitation**:
-The sentence on the home page, after the Signpost, that says how to book Italo to speak: the address and the speaker kit. Its own paragraph, because the Signpost's links are the menu's and nothing else. About closes on the same thing in its own words.
+The sentence that says how to book Italo to speak: the address and the speaker kit. Held in the home page's front matter and printed in the footer of every page, so there is one copy.
 _Avoid_: Call to action, CTA, contact block, contact form
 
 **Greeting**:
-The line opening the home page — "Hey 👋", "Oi 👋". It is the loudest text on the page and is the page's `<h1>`, styled as a heading, not as body text. It greets and nothing else; the paragraph beneath it does the introducing. It is not the site title, which lives in the header, and it is not a tagline — the aphorism that used to sit here read as a claim made before anything had been said.
+The line opening the home page: "Hey, I’m Italo.", "Oi, eu sou o Italo." It is the loudest text on the page and is the page's `<h1>`, styled as a heading, not as body text. It greets and nothing else; the paragraph beneath it does the introducing. It is not a tagline: the aphorism that used to sit here read as a claim made before anything had been said.
 _Avoid_: Tagline, subtitle, headline, strapline, hero text
 
+**Panel**:
+One of the three painted blocks on the home page: the work, the homelab, the coffee. A drawing, a sentence as its heading, and one link to the page it is about.
+_Avoid_: Card, tile, feature
+
+**Shelf**:
+The books Italo hands over first, standing spines out at the top of the reading list. Each spine opens what is said about the book below. Made from the books marked `featured`.
+_Avoid_: Carousel, gallery, bookcase
+
 **Upcoming**:
-A confirmed future appearance, held in `data/upcoming.yaml` and rendered above the past ones on the speaking page. It disappears by itself once its date passes; nothing has to remember to remove it. Rendered as an Entry like the ones below it; what tells it apart is its heading and its calendar icon, and that the others already happened.
+A confirmed future appearance, held in `data/upcoming.yaml` and rendered above the past ones on the speaking page. It disappears by itself once its date passes; nothing has to remember to remove it. Rendered as an Entry like the ones below it; what tells it apart is its heading, and that the others already happened.
 _Avoid_: Events, calendar, schedule, next
 
 **Elsewhere**:
@@ -33,7 +40,7 @@ One item in one of the lists: a book, newsletter or podcast on the reading list;
 _Avoid_: Item, card, row, listing, description (the optional part is the note)
 
 **Accent**:
-The amber that marks links, link hover, pagination, the active navigation item and selected text. Five roles, deliberately counted — see [ADR-0001](./docs/adr/0001-amber-accent-colour.md). It does not mark section headings.
+The terracotta that marks links, link hover, pagination, the active navigation item and selected text. Five roles, deliberately counted — see [ADR-0008](./docs/adr/0008-the-cobogo-look.md). It does not mark section headings.
 _Avoid_: Brand colour, primary colour, highlight
 
 **Featured**:
@@ -45,7 +52,7 @@ A podcast appearance on its own page under `/episodes/`: the episode chapter by 
 _Avoid_: Recap, write-up, episode notes, retold episode, post
 
 **Masthead**:
-The top of a post or an Episode page: a kicker (where the piece sits), the headline, the dek (the italic line that says what it is) and one quiet meta line, in that order. One partial renders it for both, so Italo's writing opens like the pages he did not write. It is not the site header, which is the bar above every page, and not the Greeting, which opens the home page.
+The top of a post or an Episode page: a kicker (where the piece sits), the headline, the dek (the line that says what it is) and one quiet meta line, in that order. One partial renders it for both, so Italo's writing opens like the pages he did not write. It is not the site header, which is the bar above every page, and not the Greeting, which opens the home page.
 _Avoid_: Hero, page header, title block, byline block, post meta
 
 **Moment**:
@@ -71,6 +78,18 @@ _Avoid_: Imprint, legal notice, legal page, about the publisher
 **Theme**:
 The reader's choice of light or dark. It follows the system until they press the switch in the header, and is remembered in their browser. The word does not mean a Hugo theme: the one this site was built on is called LoveIt, by name -- see [ADR-0007](./docs/adr/0007-the-site-owns-its-templates.md). Older comments say "the theme" for LoveIt; they change as its code goes.
 _Avoid_: Mode, colour scheme, skin; "the theme" for LoveIt
+
+**Band**:
+A part of a page as wide as the window, on one of the pastel grounds or on the page itself, its heading at the left and its text beside it. About, Homelab and Coffee are made of them.
+_Avoid_: Row, strip, hero, block
+
+**Cobogó**:
+The wall of pierced clay Blocks beside the top of a page, and the look named after it. A cobogó is a Brazilian building block, invented in Recife in 1929, that lets light and air through a wall. Decoration, hidden from assistive technology. See [ADR-0008](./docs/adr/0008-the-cobogo-look.md).
+_Avoid_: Pattern, hero image, tiles, banner
+
+**Block**:
+One unit of the Cobogó. Each section has its own, told by the shape of its opening: a leaf flower for home, a network port for the homelab, a coffee bean for coffee.
+_Avoid_: Tile, icon, brick
 
 **Post-build assertion**:
 A check in `scripts/check-build.sh` run against the generated HTML and compiled CSS, not against source. It asserts what a browser receives, so it survives reorganisation of content and stylesheets.

@@ -33,6 +33,7 @@
 // On every page.
 @import "header";
 @import "footer";
+@import "cobogo";
 @import "icon";
 @import "motion";
 @import "code";
@@ -49,10 +50,11 @@
 // The Entry, one stylesheet for every list; the pages below style what is around it.
 @import "entry";
 @import "home";
+@import "band";
 @import "about";
-@import "archive";
+@import "homelab";
+@import "coffee";
 @import "reading-list";
-@import "speaking";
 @import "kit";
 @import "apps";
 @import "impressum";

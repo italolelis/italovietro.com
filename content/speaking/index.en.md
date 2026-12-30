@@ -1,10 +1,9 @@
 ---
 title: "Speaking"
 description: "Talks, panels and podcasts by Italo Vietro on platform engineering, growing teams without slowing them down, and leadership and culture."
+subtitle: "Mostly about platform engineering, growing teams without slowing them down, and leadership and culture."
 date: 2019-08-02T11:04:49+08:00
 draft: false
-featuredimage: "/images/speaking.webp"
-featuredimagealt: "Italo Vietro on stage, in a flat cap and a headset microphone, mid-sentence."
 slug: "speaking"
 aliases: ["/talks/"]
 
@@ -13,11 +12,7 @@ math:
   enable: false
 ---
 
-Happy to talk at your event or on your podcast — [me@italovietro.com](mailto:me@italovietro.com).
-
-Mostly about platform engineering, growing teams without slowing them down, and leadership and culture.
-
-Organising an event? A bio and photos are in the [speaker kit](/speaking/kit/).
+Happy to talk at your event or on your podcast: [me@italovietro.com](mailto:me@italovietro.com). A bio and photos are in the [speaker kit](/speaking/kit/).
 
 {{< upcoming heading="Upcoming" >}}
 

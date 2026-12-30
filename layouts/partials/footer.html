@@ -1,5 +1,5 @@
 {{- /*
-    The social links, the legal pages and the copyright line.
+    The invitation, the social links, the legal pages and the copyright line.
 
     The links used to be an icon row on the home page, directly under the tagline --
     the first interactive thing a visitor met, before anything the site is
@@ -16,6 +16,13 @@
 */ -}}
 <footer class="footer">
     <div class="footer-container">
+        {{- /* The way in, on every page, in the words the home page writes it in
+               (`invitation` in content/_index.*.md), so there is one copy of it.
+               ADR-0005: contact is first-class. */ -}}
+        {{- with site.Home.Params.invitation -}}
+            <h2 class="footer-title">{{ T "site.talk" }}</h2>
+            <p class="footer-invitation">{{ site.Home.RenderString (dict "display" "inline") . }}</p>
+        {{- end -}}
         {{- /* Elsewhere */ -}}
         {{- $social := .Site.Params.social | default dict -}}
         {{- $links := slice -}}
@@ -51,6 +58,10 @@
             {{- with site.GetPage . -}}
                 {{- $legal = $legal | append (printf `<a href="%v">%v</a>` .RelPermalink .Title) -}}
             {{- end -}}
+        {{- end -}}
+        {{- /* And where the clay comes from (ADR-0008): the one link to it on the site. */ -}}
+        {{- with site.GetPage "/about" -}}
+            {{- $legal = $legal | append (printf `<a href="%v#cobogo">%v</a>` .RelPermalink (T "site.wall")) -}}
         {{- end -}}
         {{- with $legal -}}
             <div class="footer-line footer-social footer-legal">

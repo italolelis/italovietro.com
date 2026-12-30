@@ -1,24 +1,8 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    <div class="page single special">
-        {{- /* Title */ -}}
-        <h1 class="single-title title-arrives">
-            {{- .Title -}}
-        </h1>
-
-        {{- /* Subtitle */ -}}
-        {{- with .Params.subtitle -}}
-            <h2 class="single-subtitle">{{ . }}</h2>
-        {{- end -}}
-
-        {{- /* Featured image */ -}}
-        {{- with .Params.featuredimage -}}
-            <div class="featured-image featured-image--stage">
-                <img src="{{ . }}" alt="{{ $.Params.featuredimagealt | default $.Title }}">
-            </div>
-        {{- end -}}
-
+    {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
+    <div class="page single special opens-on-wall">
         {{- /* Content */ -}}
         <div class="content" id="content">
             {{- .Content | safeHTML -}}

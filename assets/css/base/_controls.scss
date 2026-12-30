@@ -1,23 +1,6 @@
 // What is laid over a page: the sheet behind the phone's menu, a box that opens, the button
 // to the top. From LoveIt (MIT, static/licenses.txt).
 
-#mask {
-    background-repeat: no-repeat;
-    background-position: center;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background-color: rgba(0, 0, 0, 0);
-
-    .blur & {
-        z-index: 100;
-        background-color: rgba(0, 0, 0, .25);
-    }
-}
-
 .details {
     .details-summary:hover {
         cursor: pointer;
@@ -48,7 +31,6 @@
     color: var(--faint);
     background: var(--header);
     border-radius: 2rem;
-    @include blur;
 
     &:hover, &:active {
         color: var(--ink);

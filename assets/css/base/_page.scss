@@ -13,7 +13,7 @@ html {
 
 // A heading jumped to stops under the header, not behind it.
 main [id] {
-    scroll-margin-top: calc(var(--header-height) + .5rem);
+    scroll-margin-top: 1.5rem;
 }
 
 h1 {
@@ -39,12 +39,6 @@ body {
     overflow-wrap: break-word;
 }
 
-// The page behind the phone's open menu does not scroll.
-@media only screen and (max-width: 680px) {
-    body.blur {
-        overflow: hidden;
-    }
-}
 
 // A link anywhere but in running text is the colour of the text, and takes the Accent when
 // pointed at. In running text it is the Accent at rest (_typography.scss).

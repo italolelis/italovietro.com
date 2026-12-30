@@ -1,0 +1,16 @@
+{{- /* About. The words are one Markdown file. What is above the first heading is the hello: the
+       portrait and who Italo is. The rest is bands (partials/bands.html), the last of them
+       where the wall comes from, which the footer of every page links to.
+
+       It ended on how to book Italo. The footer says that now, right under it. */ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- partial "page-top.html" (dict "page" .) -}}
+    <div class="single banded">
+        <div class="about__hello">
+            <div class="content">{{ index (split (.Content | string) "<h2") 0 | safeHTML }}</div>
+        </div>
+        {{- partial "bands.html" (dict "page" . "html" .Content "grounds" (slice "blush" "" "sage" "" "sand")) }}
+    </div>
+{{- end -}}
