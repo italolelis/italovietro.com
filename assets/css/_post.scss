@@ -62,9 +62,8 @@
     padding: 0 .8rem;
     border-left: 1px solid var(--rule);
     visibility: hidden;
-    @include blur;
 
-    @media only screen and (max-width: 960px) {
+    @media only screen and (max-width: 1240px) {
         display: none;
     }
 
@@ -99,7 +98,7 @@
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
 
-    @media only screen and (max-width: 960px) {
+    @media only screen and (max-width: 1240px) {
         display: block;
     }
 

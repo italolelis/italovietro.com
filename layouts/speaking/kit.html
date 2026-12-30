@@ -21,17 +21,10 @@
 
 {{- define "content" -}}
     {{- $speaking := site.GetPage "/speaking" -}}
-    <div class="page single special kit">
-        <div class="kit__head">
-            {{- with $speaking -}}
-                <p class="kit__kicker"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
-            {{- end -}}
-            <h1 class="single-title">{{ .Title }}</h1>
-            {{- with .Description -}}
-                <p class="kit__dek">{{ . }}</p>
-            {{- end -}}
-        </div>
-
+    {{- $back := "" -}}
+    {{- with $speaking }}{{ $back = printf `<a href="%s">%s</a>` .RelPermalink .Title | safeHTML }}{{ end -}}
+    {{- partial "page-top.html" (dict "page" . "kicker" $back "dek" .Description) -}}
+    <div class="page single special kit opens-on-wall">
         <div class="content" id="content">
             <section class="kit__section" aria-labelledby="kit-facts">
                 <h2 id="kit-facts">{{ T "kit.facts" }}</h2>

@@ -2,24 +2,11 @@
 // Archive (the writing list)
 // ==============================
 //
-// What is around the Entries on the writing archive and on a tag page: the Measure, the
-// line under the title, and the year headings. The Entries are the site's (_entry.scss),
+// What is around the Entries on the writing archive and on a tag page: the
+// year headings. The Entries are the site's (_entry.scss),
 // the same as on the reading list and the speaking page. Before that this file carried
 // its own title, date column and hover for them, and the archive was the one list with
 // no hover at all.
-
-// The Measure, taken explicitly: the archive does not render through `.single`, so it
-// gets none of the column rules in _typography.scss for free. Its title is a
-// `.single-title` and takes the headline from there too.
-.archive {
-    @include measure;
-}
-
-.archive-intro p {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    margin: 0.5rem 0 0;
-}
 
 // --- Year groups ---------------------------------------------------------
 .group-title {

@@ -136,6 +136,16 @@ $measure: 800px;
 
 // The small-caps line above a headline: where the piece sits, not what it says.
 // Sans, because it labels.
+// A heading that opens a part of a page, wherever it stands.
+@mixin title {
+    @include sans;
+    font-size: clamp(1.6875rem, 3.1vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.13;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+
 @mixin kicker {
     @include sans;
     font-size: $text-kicker;
@@ -171,16 +181,6 @@ $measure: 800px;
     @include measure;
     margin-top: 2.5rem;
     margin-bottom: 1rem;
-}
-
-// Under it, on a page whose front matter sets a `subtitle`. (A post's is its dek.)
-.single-subtitle {
-    @include measure;
-    margin-top: .5rem;
-    margin-bottom: .5rem;
-    font-size: 1.2rem;
-    font-weight: normal;
-    line-height: 100%;
 }
 
 // --- The column ----------------------------------------------------------

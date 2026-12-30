@@ -149,6 +149,8 @@ other = "Copied"
 # The site header and the 404 page.
 ["site.menu"]
 other = "Menu"
+["site.talk"]
+other = "Come and talk"
 ["site.home"]
 other = "Home"
 ["site.notFound"]

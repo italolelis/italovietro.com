@@ -1,50 +1,30 @@
-// The column, and a footer that stays at the bottom of a short page. From LoveIt (MIT,
-// static/licenses.txt).
+// The width of a page, and a footer that stays at the bottom of a short one.
 
 .wrapper {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    width: 100%;
 
     main {
         flex: 1 0 auto;
-
-        .container {
-            padding: 0 1rem;
-        }
     }
 }
 
+// Everything lines up on this: the header, the top of a page, what is under it, the
+// footer. Running text inside it keeps to the Measure (_typography.scss, ADR-0004 as
+// ADR-0008 amends it).
 .page {
-    position: relative;
-    max-width: 1080px;
-    width: 64%;
-    margin: 0 auto;
-    @include blur;
+    @include wide;
+    padding-bottom: 4rem;
+}
 
-    [data-header-desktop] & {
-        padding-top: var(--header-height);
-    }
+// A page that opens on a wall has its title on the container's edge, so its text starts
+// there too: one left edge. A post has no wall, and keeps its column in the middle.
+.opens-on-wall {
+    padding-top: 2.5rem;
 
-    @media only screen and (max-width: 1440px) {
-        width: 56%;
-    }
-
-    @media only screen and (max-width: 1280px) {
-        width: 52%;
-    }
-
-    @media only screen and (max-width: 960px) {
-        width: 80%;
-    }
-
-    // 680px is where the phone's header takes over.
-    @media only screen and (max-width: 680px) {
-        width: 100%;
-
-        [data-header-mobile] & {
-            padding-top: var(--header-height);
-        }
+    &.single .content,
+    .featured-image {
+        margin-left: 0;
     }
 }

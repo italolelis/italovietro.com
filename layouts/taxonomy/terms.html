@@ -9,12 +9,8 @@
     {{- $terms := .Data.Terms.ByCount -}}
     {{- $type := .Type -}}
 
-    <div class="page archive">
-        {{- /* Title */ -}}
-        <h2 class="single-title title-arrives">
-            {{- T "taxonomy.all" (T (printf "taxonomy.%s" $taxonomies)) -}}
-        </h2>
-
+    {{- partial "page-top.html" (dict "page" . "title" (T "taxonomy.all" (T (printf "taxonomy.%s" $taxonomies)))) -}}
+    <div class="page archive opens-on-wall">
         {{- /* Categories Page */ -}}
         {{- if eq $taxonomies "categories" -}}
             <div class="categories-card">

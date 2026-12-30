@@ -419,7 +419,7 @@ for kit in "$EN_KIT" "$PT_KIT"; do
         case "$href" in *.jpg) ok "kit download is a JPEG: $href" ;; *) bad "kit download is a JPEG: $href" ;; esac
     done
 done
-absent_from "$EN_ARCHIVE" '/speaking/kit/' 'the kit is not in the writing archive'
+absent_from "$EN_ARCHIVE" '<h3 class=entry__title><a href=/speaking/kit/' 'the kit is not in the writing archive'
 absent_from "$PUBLIC/index.xml" '/speaking/kit/' 'nor in the site feed'
 
 echo 'Speaking page'
@@ -562,7 +562,7 @@ links_in() { # links_in <file> <sed-expression picking the region> -- its hrefs,
 for lang in en pt; do
     if [ "$lang" = en ]; then file=$EN_HOME; else file=$PT_HOME; fi
     signpost=$(links_in "$file" 's#.*<p class=home-signpost>##; s#</p>.*##')
-    menu=$(links_in "$file" 's#.*<div class=menu>##; s#<span class="menu-item delimiter">.*##')
+    menu=$(links_in "$file" 's#.*<nav class=menu[^>]*>##; s#</nav>.*##')
     if [ -n "$signpost" ] && [ "$signpost" = "$menu" ]; then
         ok "the $lang Signpost links to exactly the sections the menu lists"
     else
@@ -694,7 +694,7 @@ nowhere 'archive-item__mark' 'no unexplained marker remains on any page'
 # regression would drop rows silently, and 2017 disappearing is the visible edge of
 # that.
 echo 'Writing archive'
-absent_from "$EN_ARCHIVE" 'archive-intro' 'the archive opens on the list, with no notice above it'
+absent_from "$EN_ARCHIVE" 'page-top__dek' 'the archive opens on the list, with no notice above it'
 matches "$EN_ARCHIVE" 'group-title>2017<' 'the oldest year is still on the page -- nothing truncated'
 matches "$PT_ARCHIVE" 'group-title>2017<' 'and in pt-br'
 missing "$PUBLIC/scaling-parloa-when-the-platform-becomes-the-product/index.html" 'a link post renders no page of its own'
@@ -1219,10 +1219,10 @@ contains "$CSS" 'rgba(155,64,33,0.22)' 'selected text takes the accent in light'
 contains "$CSS" 'rgba(155,64,33,0.45)' 'selected text takes the accent in dark'
 absent_from "$CSS" 'rgba(53,166,247' 'and LoveIt'"'"'s selection blue is gone'
 rule_sets '::selection' 'background-color:var\(--selection\)' 'from the token, whichever mode it is in'
-rule_sets '#header-desktop \.menu-item\.active' 'color:var\(--accent\)' 'the active nav item takes the accent'
-rule_sets '#header-desktop \.menu-item\.active' 'font-weight:900' 'and keeps a weight cue'
-occurs "$EN_ABOUT" 'menu-item active' 2 'the current section is marked in both the desktop and mobile navs'
-occurs "$PT_ABOUT" 'menu-item active' 2 'and in pt-br too'
+rule_sets '\.menu-item\.active' 'color:var\(--accent\)' 'the active nav item takes the accent'
+rule_sets '\.menu-item\.active' 'text-decoration:underline' 'and an underline, for a reader who does not see the colour'
+occurs "$EN_ABOUT" '"menu-item active" href=/about/ aria-current=page' 1 'the current section is marked, for a screen reader too'
+occurs "$PT_ABOUT" '"menu-item active" href=/pt-br/sobre/ aria-current=page' 1 'and in pt-br too'
 rule_sets '\.group-title' 'color:var\(--muted\)' 'archive year headings stay muted rather than accented'
 rule_lacks '\.single \.content h2' 'color:var\(--accent' 'section headings stay uncoloured'
 
@@ -1242,7 +1242,7 @@ fonts=$(find "$PUBLIC" -path '*fontawesome*' | head -1)
 if [ -z "$fonts" ]; then ok 'no icon font is published'; else bad "no icon font is published ($fonts)"; fi
 bare=$(grep -rlE --include='*.html' 'class="?[^">]*\bfa[srb]? fa-|<i class' "$PUBLIC" || true)
 if [ -z "$bare" ]; then ok 'no page asks for one'; else bad "no page asks for one: $(echo $bare)"; fi
-occurs "$EN_HOME" 'icon icon--theme' 2 'the theme switch has its icon, in both headers'
+occurs "$EN_HOME" 'icon icon--theme' 1 'the theme switch has its icon'
 contains "$PUBLIC/licenses.txt" 'Font Awesome Free' 'whoever drew them is credited'
 contains "$PUBLIC/licenses.txt" 'DILLONZQ.COM' 'and LoveIt, for the styles that began there'
 
@@ -1302,9 +1302,9 @@ done
 # an h2, the defect the archive had already fixed (see layouts/_default/section.html),
 # and the Entries below it are h2s, not h3s, so the outline has no gap.
 for tag in "$EN_TAG" "$PT_TAG"; do
-    matches "$tag" '<h1 class="single-title' "a tag page opens on an h1 (${tag#"$PUBLIC"/})"
-    absent_from "$tag" '<h2 class="single-title' 'and not on an h2'
-    in_order "$tag" '<h1 class="single-title[^>]*>[^<]*</h1>.*<h2 class=entry__title>' 'its Entries are h2s below it, leaving no gap in the outline'
+    matches "$tag" '<h1 class=single-title>' "a tag page opens on an h1 (${tag#"$PUBLIC"/})"
+    absent_from "$tag" '<h2 class=single-title' 'and not on an h2'
+    in_order "$tag" '<h1 class=single-title>[^<]*</h1>.*<h2 class=entry__title>' 'its Entries are h2s below it, leaving no gap in the outline'
 done
 
 # The speaking page's Entries are the same shape: a title, a venue on the muted line,
@@ -1477,7 +1477,15 @@ done
 # compiled values, so changing one cannot quietly take a pair under its threshold.
 echo 'Colour tokens: one value per mode'
 token paper '#f3efe9' '#211914' 'the page'
-token header '#f3efe9' '#211914' 'the header bar'
+token header '#f3efe9' '#211914' 'the timeline bar and the button to the top'
+token_constant on-clay '#fff' 'the text on the clay, the same in both modes'
+token clay '#a84826' '#873a1e' 'the clay of a filled area'
+token wall '#bd6546' '#8d4127' 'the face of a Block'
+token wall-joint '#9c4526' '#6b2c17' 'the joint between two'
+token wall-depth '#853618' '#4a1d0e' 'the thickness of one'
+token behind-top '#d3dfe2' '#f3cf96' 'what is behind the wall: a sky by day, a lit room by night'
+token behind-mid '#f0e6dc' '#eeb57c' 'halfway down'
+token behind-low '#eed9cd' '#dc8f62' 'and at the foot'
 token ink '#33261f' '#f2e8de' 'body text'
 token heading '#33261f' '#f2e8de' 'headlines'
 token muted '#66554a' '#c4b2a3' 'muted text'
@@ -1515,7 +1523,6 @@ token table-paper '#faf7f3' '#2c221c' 'a table'
 token table-head '#e9e0d5' '#372a22' 'its first row'
 token table-line '#ddd2c4' '#3a2d25' 'its lines'
 token faint '#a8988a' '#6b5a4d' 'what is nearly decoration'
-token menu-divider '#d3c6b8' '#4a3b31' 'the line in the menu'
 token page-number-on '#33261f' '#fff' 'the page of the archive you are on'
 token plate-filter 'none' 'brightness(0.9)' 'plate dimming'
 # The ruler is a printed object, in both themes: the ink on it does not follow the mode.
@@ -1563,15 +1570,14 @@ contrast_of ep-ruler-ink ep-paper 4.5 'the ink printed on the ruler'
 # A component takes a token and says nothing about dark. Each rule below is the one rule
 # for its element, in both modes; the checks under 'no dark copies' assert there is no second.
 echo 'Colour tokens: components read them'
-rule_sets '\.footer-social a' 'color:var\(--muted\)' 'footer links are muted text'
-rule_sets '\.footer-social a' 'border-bottom:1px solid var\(--hairline\)' 'on a hairline'
-rule_sets '\.footer-social a:hover' 'color:var\(--accent\)' 'that takes the Accent when pointed at'
+rule_sets '\.footer' 'background:var\(--clay\)' 'the footer is a band of clay'
+rule_sets '\.footer' 'color:var\(--on-clay\)' 'with the text that goes on it'
+rule_sets '\.footer a' 'text-decoration:underline' 'and its links are told by an underline, having the same colour'
 rule_sets '\.masthead__dek' 'color:var\(--heading\)' 'a dek is set in the heading colour'
 rule_sets '\.single \.content hr' 'border-top:1px solid var\(--hairline\)' 'a rule across the column is the hairline, solid in both modes'
 rule_sets 'body' 'background-color:var\(--paper\)' 'the page is the paper'
 rule_sets 'body' '(^|;)color:var\(--ink\)' 'and its text the ink'
 rule_sets ':where\(\.single \.content\) a' 'color:var\(--accent\)' 'a link in the text is the Accent'
-rule_sets 'header' 'background-color:var\(--header\)' 'the header is its own bar'
 rule_sets '\.plate img' 'filter:var\(--plate-filter\)' 'a Plate, wherever it is, is dimmed by the token, not by a dark rule'
 occurs "$CSS" 'filter:var(--plate-filter)' 1 'and that is the one rule that dims a Plate, the home page'"'"'s and the Episode pages'"'"' alike'
 absent_from "$CSS" 'ep-plate' 'no Episode-page Plate rules: one stylesheet frames every Plate'
@@ -1584,7 +1590,6 @@ rule_sets '\.portrait__sizes a:hover' 'color:var\(--accent\)' 'and take the Acce
 rule_sets '\.entry \.entry__title a' 'color:var\(--accent\)' 'an Entry title, in the archive and on every list, is a link, so the Accent'
 rule_sets '\.entry \.entry__title a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
 rule_sets '\.entry \.entry__date' 'color:var\(--muted\)' 'Entry dates are muted'
-rule_sets '\.archive-intro p' 'color:var\(--muted\)' 'and so is the line under the archive title'
 rule_sets '\.group-title' 'border-bottom:1px solid var\(--hairline\)' 'year headings sit on a hairline'
 rule_sets '\.single \.content>h2:has\(~\.entry\)' 'border-bottom:1px solid var\(--hairline\)' 'a heading above a list of Entries sits on a hairline, on the reading list and the speaking page alike: found by the Entries after it, not by a page'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'color:var\(--muted\)' 'the dots in the reading-list nav are muted'
@@ -1605,8 +1610,6 @@ rule_sets '\.entry:focus-within' 'background-color:var\(--accent-wash\)' 'a focu
 rule_sets 'a:focus-visible' 'outline:2px solid var\(--accent\)' 'the focus ring is the Accent'
 rule_lacks '.*fixed-button.*' 'outline' 'and the button to the top does not take it off'
 rule_sets '::selection' 'color:var\(--selection-ink\)' 'selected text takes its colour from the token'
-rule_sets '#header-mobile \.menu-item\.active' 'color:var\(--accent\)' 'the active mobile nav item takes the Accent'
-rule_sets '#header-mobile \.menu-item\.active' 'border-left:3px solid var\(--accent\)' 'and its edge'
 
 # The Episode pages, the largest single user of colour. Each is one rule for both modes.
 # The ruler is printed paper in both, so its ink is a constant, and its ticks are that
@@ -1695,7 +1698,7 @@ dark_copy 'the footer, the logo and the home intro' '\.footer-social|\.logo-mark
 dark_copy 'the Greeting, a title or a heading' '\.home-greeting|\.single-title|\.single \.content h[1-6]'
 dark_copy 'a Plate' '\.plate'
 dark_copy 'the headshot line' '\.portrait'
-dark_copy 'the archive' '\.archive-intro|\.group-title'
+dark_copy 'the archive' '\.group-title'
 dark_copy 'the reading list nav' ':has\(\.entry--book\)'
 # The Entry has no dark rule at all. It had one: the featured Entry's edge, shown in dark
 # and not in light by an accident of specificity. It is gone (see _entry.scss).
@@ -1871,8 +1874,8 @@ absent_from "$EN_HOME" '#1aa3ff' 'theme default banner blue is gone'
 # The overflow pushed the document past 100vh and made a half-screen home page scroll -- a
 # defect that only shows on the shortest page, which is the one least likely to be checked
 # for scrolling.
-rule_sets 'footer' 'padding:2rem 0 2\.5rem' 'the footer has room under its last line'
-rule_lacks 'footer' '(^|;)(max-)?height' 'the footer sizes to its contents, not to a fixed 2rem'
+rule_sets '\.footer' 'padding:4rem 0 2\.5rem' 'the footer has room under its last line'
+rule_lacks '\.footer' '(^|;)(max-)?height' 'the footer sizes to its contents, not to a fixed 2rem'
 
 # Nothing of LoveIt's that the site does not use comes back with its styles: it shipped
 # rules for search, comments, maps, music and code gists to every visitor.
@@ -1900,7 +1903,6 @@ occurs "$EN_CODE" 'class=code-title aria-expanded=false' 5 'long code starts clo
 occurs "$PUBLIC/do-job-titles-matter/index.html" 'class=code-title aria-expanded=true' 2 'and short code open'
 matches "$EN_CODE" '<button type=button class=copy title="Copy to clipboard" aria-label="Copy to clipboard">' 'code is copied with a button too'
 matches "$EN_POST" '<button type=button class="details-summary toc-title" aria-expanded=false' 'the Contents box on a phone opens from a button too'
-rule_sets '#header-mobile\.is-away:not\(:has\(:focus-visible\)\)' 'opacity:0' 'the header that slid away comes back to a keyboard'
 
 echo 'Analytics'
 contains "$EN_HOME" '/_vercel/insights/script.js' 'Vercel Web Analytics script is present'
@@ -2038,21 +2040,53 @@ matches "$FIVE_WAYS" '<figure><a href=[^ >]*/books\.jpg><img [^>]*alt="A stack o
 # they say nothing about whether the result looks right, which is why the
 # interaction work is signed off by review in both themes rather than by CI.
 echo 'Interaction rules present'
-# The header's controls are controls. The theme's menu button was a <div>, so a phone's
-# navigation could not be opened from a keyboard or found by a screen reader, and its
-# language switch an invisible <select> inside a link to nowhere.
+# The header's controls are controls, and there is one header. The theme had two, and on a
+# phone hid the sections behind a <div> that no keyboard could open; its language switch was
+# an invisible <select> inside a link to nowhere. Now the sections are always in view.
 for page in "$EN_HOME" "$PT_HOME"; do
     name=${page#"$PUBLIC"/}
-    matches "$page" '<button type=button class=menu-toggle id=menu-toggle-mobile aria-label=Menu aria-expanded=false aria-controls=menu-mobile>' "the phone menu opens from a named button ($name)"
-    occurs "$page" 'class="menu-item theme-switch"' 2 "both headers have the theme switch ($name)"
+    occurs "$page" '<header' 1 "one header ($name)"
+    matches "$page" '<nav class=menu aria-label=[^>]+>(<a class="?menu-item[^>]*>[^<]+</a>){5}</nav>' "with the five sections in it, behind nothing ($name)"
+    absent_from "$page" 'menu-toggle' "so no button to open them ($name)"
+    occurs "$page" '<button type=button class="menu-item theme-switch"' 1 "one theme switch ($name)"
     absent_from "$page" '<select' "the language switch is a link, not an invisible select ($name)"
-    matches "$page" '/js/site\.[0-9a-f]+\.js' "the script that keeps the menu state is loaded ($name)"
+    matches "$page" '/js/site\.[0-9a-f]+\.js' "the script that keeps the theme is loaded ($name)"
 done
-matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hreflang=pt-BR>Português</a>' 'the en page links to the Portuguese one, by name'
-matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en>English</a>' 'and back'
+rule_sets '\.menu-item' 'min-height:2\.75rem' 'each is as tall as a thumb'
+matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hreflang=pt-BR title=Português aria-label="PT, Português">PT</a>' 'the en page links to the Portuguese one, by name'
+matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en title=English aria-label="EN, English">EN</a>' 'and back'
+
+# The frame (ADR-0008): the header, the top of a page and the footer line up on one
+# container, a section opens beside a wall of its own Block, and every page ends on how to
+# reach Italo.
+echo 'The frame'
+for part in '\.site-header' '\.page' '\.footer-container'; do
+    rule_sets "$part" 'max-width:75rem' "$part is the 1200px container"
+done
+rule_sets '\.opens-on-wall\.single \.content' 'margin-left:0' 'and under a wall the text starts on its edge, with the title'
+# wall <page> <shape> <description>: the page has one wall, hidden from a screen reader,
+# made of the Block with this shape in it.
+wall() {
+    occurs "$1" '<svg class="cobogo"' 1 "$3 opens beside one wall"
+    matches "$1" '<svg class="cobogo" [^>]*aria-hidden="true"' 'which a screen reader passes over'
+    contains "$1" "$2" 'of its own Block'
+}
+wall "$EN_ARCHIVE" '<rect x="12" y="42" width="54"' 'Writing'
+wall "$PUBLIC/recommended-reading/index.html" '<rect x="32" y="24" width="14"' 'Reading'
+wall "$PUBLIC/speaking/index.html" '<circle cx="50" cy="50" r="13"' 'Speaking'
+wall "$EN_KIT" '<circle cx="50" cy="50" r="13"' 'the speaker kit'
+wall "$EN_APPS" 'width="34" height="34" rx="10"' 'Apps'
+wall "$EN_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About'
+wall "$PT_ABOUT" 'M12 88V48a17 17 0 0134 0V88z' 'About, in Portuguese,'
+absent_from "$EN_POST" 'class="cobogo"' 'a post opens on its words, with no wall'
+for page in "$EN_POST" "$EN_ARCHIVE" "$EN_APPS"; do
+    in_order "$page" '<footer class=footer>.*<h2 class=footer-title>Come and talk</h2>.*href=mailto:me@italovietro.com.*href=/speaking/kit/' "${page#"$PUBLIC"/}: the footer says how to book a talk"
+done
+in_order "$PT_ARCHIVE" '<footer class=footer>.*<h2 class=footer-title>Vamos conversar</h2>.*href=mailto:me@italovietro.com.*href=/pt-br/palestras/kit/' 'in Portuguese too'
+contrast_of on-clay clay 4.5 'white reads on the clay of the footer'
 rule_sets '\.single \.content>p a' 'text-decoration:underline' 'a link in a sentence is underlined, not told by hue alone (1.09:1 in dark)'
 absent_from "$CSS" '#e74c3c' 'code is not the red of the theme, 3.50:1 on its own background'
-rule_sets 'body:has\(#header-mobile\.is-away\) \.episode \.ep-timeline' 'top:0' 'on a phone the timeline takes the top only when the header is away'
+rule_sets '\.episode \.ep-timeline' 'top:0' 'the timeline takes the top of the window: the header scrolls away'
 occurs "$EN_KIT" 'class=kit__copy ' 2 'each bio in the kit has a copy button'
 matches "$EN_KIT" '(©|&copy;)&nbsp;.*2021&ndash;[0-9]{4}<' 'the footer names the copyright in text, not with an icon a screen reader skips'
 contains "$CSS" ':focus-visible' 'keyboard focus styling is present'

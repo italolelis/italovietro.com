@@ -17,8 +17,8 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    <div class="page single special apps">
-        <h1 class="single-title">{{ .Title }}</h1>
+    {{- partial "page-top.html" (dict "page" .) -}}
+    <div class="page single special apps opens-on-wall">
         <div class="content" id="content">
             <ul class="apps__list">
                 {{- range .Params.apps }}

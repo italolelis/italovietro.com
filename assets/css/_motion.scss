@@ -1,18 +1,5 @@
-// What moves: the phone's header, the button to the top, and the title of a list page as
-// it arrives. assets/js/site.js sets the classes. These were animate.css, a library of
-// every animation there is, loaded on every page for five. Reduced motion is handled for
-// the whole site in _interactions.scss.
-
-#header-mobile {
-    transition: transform 0.5s ease, opacity 0.5s ease, box-shadow 0.3s ease;
-}
-
-// Someone on a keyboard who tabs into the header brings it back: focus must never be on
-// something that cannot be seen. So it stays in the tab order while it is away.
-#header-mobile.is-away:not(:has(:focus-visible)) {
-    opacity: 0;
-    transform: translateY(-100%);
-}
+// What moves: the button to the top. assets/js/site.js sets the class. Reduced motion is
+// handled for the whole site in _interactions.scss.
 
 #back-to-top {
     visibility: hidden;
@@ -23,14 +10,4 @@
 #back-to-top.is-shown {
     visibility: visible;
     opacity: 1;
-}
-
-.title-arrives {
-    animation: title-arrives 0.5s ease-in-out;
-}
-
-@keyframes title-arrives {
-    50% {
-        transform: scale(1.05);
-    }
 }

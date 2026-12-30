@@ -122,9 +122,11 @@ layouts/
 │   ├── paginator.html            # the archive's page numbers, once it has two pages
 │   ├── picture.html              # the <img> of a picture in a post, sized for the Measure
 │   ├── head/seo.html             # structured data (JSON-LD), built as data
-│   ├── header.html               # both headers; header-title.html is the mark and name in each
-│   ├── language-link.html        # the link to this page in the other language, for both headers
-│   ├── footer.html               # the contact address and the legal pages, on every page
+│   ├── header.html               # the header, one for every width; header-title.html is the mark and name in it
+│   ├── language-link.html        # the link to this page in the other language
+│   ├── page-top.html             # the top of a section: title and dek beside a wall of its Block
+│   ├── cobogo.html               # the wall, and every Block: inline SVG, no script
+│   ├── footer.html               # the invitation, the links and the legal pages, on every page
 │   ├── assets.html               # the scripts at the foot of every page
 │   ├── rss/item.html
 │   └── plugin/
@@ -234,14 +236,15 @@ The partials:
 | File | Scope |
 | --- | --- |
 | `_tokens.scss` | **The site's colour** (see *Colour is tokens* below), imported first of all. Every colour as a custom property, set on `:root` and overridden once on `[theme=dark]`, with its measured contrast beside it. Components read `var(--ink)` and never say which mode they are in |
-| `_values.scss` | What a rule needs when it is compiled: the sans and code stacks, the header's height, the timings, the names of the code languages, the syntax colours |
-| `base/` | The ground every page stands on: `mixins`, `normalize`, `page` (the document, links), `layout` (the column and its widths), `controls` (what is laid over a page), `lists` (the indexes of tags and categories), `pagination` |
+| `_values.scss` | What a rule needs when it is compiled: the sans and code stacks, the timings, the names of the code languages, the syntax colours |
+| `base/` | The ground every page stands on: `mixins` (the 1200px container, `wide`), `normalize`, `page` (the document, links), `layout` (the container, and the text of a page that opens on a wall), `controls` (what is laid over a page), `lists` (the indexes of tags and categories), `pagination` |
 | `_typography.scss` | **The site's voice** (ADR-0006), imported after the values and `base/`. The serif stack (`--font-serif`) and the `serif`/`sans` mixins, the size scale, the Measure (`$measure`, `measure`), the masthead mixins (`headline`, `display`, `dek`, `kicker`), and what holds for every `.single` page: the column, the title above it, an article's headings, lists, quotations, tables, pictures, the rule. Page stylesheets read from it and set no `font-family` of their own |
 | `_masthead.scss` | The masthead of a post and of an Episode page (see *The masthead*): kicker, headline, dek, meta line, built from the type module's mixins. Imported after the type module, before the page stylesheets |
 | `_post.scss` | What sits around a post's text: the Contents box (both the floating one and the one inside the article) and the foot (tags, share row, previous and next). The Episode page's share row takes the same rules |
-| `_header.scss` | Both headers: the bar, the title and the mark, the menu, the phone's menu |
+| `_header.scss` | The header: the title and the mark, the menu, the controls. It is not fixed |
 | `_footer.scss` | The footer and its links |
-| `_icon.scss`, `_motion.scss` | An inline icon; what moves (the phone's header, the button to the top, a list page's title) |
+| `_cobogo.scss` | The wall of Blocks, and the top of a page that has one |
+| `_icon.scss`, `_motion.scss` | An inline icon; what moves (the button to the top) |
 | `_code.scss` | Code in a sentence, a block of code and its bar, the syntax colours |
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
 | `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
@@ -251,7 +254,7 @@ The partials:
 | `_kit.scss` | The speaker kit: the facts as a two-column list, the two bios, the photos two to a row with their downloads |
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |
 | `_reading-list.scss` | The reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
-| `_archive.scss` | The writing archive and tag pages, around their Entries: the Measure, the line under the title, the year headings |
+| `_archive.scss` | The writing archive and tag pages, around their Entries: the year headings |
 | `_interactions.scss` | Focus rings, selected text, reduced motion. (The Entry's hover is `_entry.scss`'s) |
 
 **A page stylesheet styles only its own page**, through markup the page declares: a class on its wrapper, or a kind of Entry (`.entry--book`, the reading list's own). A selector that names no page (`.single .content > ul:first-of-type`) matches every page that renders through `.single`; that is how a post's job ladder once rendered as the reading list's nav strip. Rules that are true of every page belong in `_typography.scss`.
@@ -269,15 +272,16 @@ There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing 
 | Token | What it is | Token | What it is |
 | --- | --- | --- | --- |
 | `--paper` | the page | `--accent` | **the Accent** (ADR-0001): one token, so its roles are countable with `grep -o 'var(--accent)'` |
-| `--header` | the header's own bar | `--accent-hover` | the Accent, hovered |
+| `--header` | the timeline's bar | `--accent-hover` | the Accent, hovered |
 | `--ink` | body text | `--accent-wash` | the tint under a hovered Entry |
 | `--heading` | headlines, brighter than `--ink` in dark | `--selection-ink` | text over a selection |
 | `--muted` | dates, labels, captions | `--entry-podcast`, `--entry-panel` | the two Entry types that are not the Accent |
 | `--hairline` | the faint divider under a heading | `--ep-ink`, `--on-ink` | the Episode ink, and text on a fill of it |
 | `--rule` | a visible rule: a quote's bar, a box | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
 | `--code-paper`, `--code-ink`, `--code-bar`, `--code-bar-shut`, `--code-label`, `--code-mark` | code, the bar over a block of it, and a highlighted line | `--table-paper`, `--table-head`, `--table-line` | a table |
-| `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--menu-divider`, `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the header's divider, the archive's page numbers, scrollbars |
-| `--selection` | the wash behind selected text | | |
+| `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the archive's page numbers, scrollbars |
+| `--selection` | the wash behind selected text | `--clay`, `--on-clay`, `--clay-line` | a filled area of clay (the footer), and what goes on it |
+| `--wall`, `--wall-joint`, `--wall-depth` | a Block of the wall | `--behind-top`, `--behind-mid`, `--behind-low` | what is seen through it: sky by day, a lit room by night |
 | `--plate-filter` | how a Plate is dimmed (the one rule that reads it is in `_plate.scss`) | `--ep-paper`, `--ep-ruler-ink` | the timeline's ruler: paper, and the ink on it, which is the same in both modes |
 
 Adding or changing a colour:
@@ -285,10 +289,10 @@ Adding or changing a colour:
 1. **A new colour is a new token** in both blocks of `_tokens.scss`, light and dark, with its **measured contrast** in a comment beside it (4.5:1 for text, 3:1 for anything that is not). Do not write a literal in a component. Not even a one-off: a literal is how a colour ends up written three times.
 2. **Assert it**: a `token` line (its value in each mode) and, if it is text or an icon, a `contrast_of` line in `scripts/check-build.sh`. The gate measures every pair again from the compiled values, in both modes, so editing a value cannot quietly take one under its threshold.
 3. **Do not add a `[theme=dark]` rule** to switch a colour: change the token. The only dark rules besides the token block are the syntax colours of a block of code, two lists of 75 in `_values.scss` that a loop runs over; the gate fails on any other, and on any other rule that spells a hex colour instead of reading a token.
-4. A token that is the same in both modes (`--ep-ruler-ink`, `--app-bezel`, `--page-number`, the scrollbar's) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
+4. A token that is the same in both modes (`--on-clay`, `--ep-ruler-ink`, `--app-bezel`, `--page-number`, the scrollbar's) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
 5. A colour is written in `_tokens.scss` and nowhere else. The Accent and the Episode ink are Sass variables at the top of that file as well, because other tokens and the timeline's ticks are those colours at an alpha.
 
-Mobile breakpoint is 680px, where the phone's header takes over; each rule carries its own media query.
+Two breakpoints: at 820px the header takes a second line and the wall goes under the title; at 680px type and lists take their phone sizes. Each rule carries its own media query.
 
 ## Shortcode contracts
 
@@ -366,7 +370,7 @@ Because they are not his writing, they are kept out of everything that presents 
 
 Everything below the masthead is built from front matter; the Markdown body is only the short intro. A new episode is a transcript turned into a few hundred words per language. A full long-read format was built for the first episode and dropped in its favour: ten times the words to maintain in two languages, for a page most readers skim for the lessons.
 
-The page carries a masthead (the same partial a post calls; see *The masthead*), the chapter list, a colophon, and a timeline pinned under the header: the episode as a ruler, with the clock showing the last real timestamp the reader has passed and a playhead that follows the scroll.
+The page carries a masthead (the same partial a post calls; see *The masthead*), the chapter list, a colophon, and a timeline pinned to the top of the window: the episode as a ruler, with the clock showing the last real timestamp the reader has passed and a playhead that follows the scroll.
 
 Front matter:
 
@@ -395,7 +399,7 @@ Front matter:
 
 Every `ask` also takes `question`, `verdict` and `t`, the moment in the recording that answers it; the verdict links there. Without JavaScript each figure renders in its final state (answered, at its starting point, both branches) with its controls hidden. Partials: `layouts/partials/episode/ask.html`, `figure.html`; behaviour in `assets/js/episode.js`.
 
-The timeline previews a quote on hover (pointer devices only) and goes to it on click. It sits in the article's column, pinned under the header; its full-width background is a clipped box-shadow, never a positioned element, which once made every episode page scroll sideways -- the gate checks for that.
+The timeline previews a quote on hover (pointer devices only) and goes to it on click. It sits in the article's column, pinned to the top of the window; its full-width background is a clipped box-shadow, never a positioned element, which once made every episode page scroll sideways -- the gate checks for that.
 
 The recording is **linked, not embedded**: a player is a third-party host loading on every visit, which the asset-host rule exists to prevent. Without JavaScript the timeline is a static ruler; nothing else depends on the script. Interface strings live in `i18n/en.toml` and `i18n/pt-br.toml`; the masthead's are `masthead.*`, the rest `episode.*`.
 

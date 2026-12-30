@@ -261,7 +261,7 @@
 
 // ---- Timeline ------------------------------------------------------------------
 //
-// The episode as a ruler, pinned under the site header for the whole page
+// The episode as a ruler, pinned to the top of the window for the whole page
 // (partials/episode/timeline.html). It sits in the article's own column, so its
 // contents share the one left edge at every width the percentage-based
 // column takes (ADR-0004), and its background runs the width of the window like
@@ -282,7 +282,7 @@
 
 .episode .ep-timeline {
     position: sticky;
-    top: $header-height;
+    top: 0;
     z-index: 90;
     background: var(--header);
     box-shadow: 0 0 0 100vmax var(--header);
@@ -968,19 +968,6 @@
 // ---- Small screens -----------------------------------------------------------------
 
 @media (max-width: 680px) {
-    // The mobile header slides away on scroll down and back on scroll up. The timeline
-    // sits under it when it is there and takes the top of the window when it is not.
-    // Pinned to the top always, it lost its clock and chapter name under the header
-    // every time a reader scrolled back. The class is set on the header by
-    // assets/js/site.js, and stays until the next change of direction.
-    .episode .ep-timeline {
-        transition: top $transition-base;
-    }
-
-    body:has(#header-mobile.is-away) .episode .ep-timeline {
-        top: 0;
-    }
-
     .episode .ep-timeline__inner {
         flex-wrap: wrap;
         gap: 0.3rem 0.75rem;

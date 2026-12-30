@@ -31,11 +31,15 @@
 //
 //   token            what it is                            light      dark
 //   --paper          the page                              #f3efe9    #211914
-//   --header         the header's own bar                  #f3efe9    #211914
+//   --header         the timeline's bar                    #f3efe9    #211914
 //   --ink            body text                             #33261f    #f2e8de
 //   --heading        headlines                             #33261f    #f2e8de
 //   --muted          dates, labels, captions               #66554a    #c4b2a3
 //   --sand, --blush, --sage, --sky: the pastel grounds a panel is painted in
+//   --clay           a filled area: the footer             #a84826    #873a1e
+//   --on-clay        text on it, and --clay-line a rule    #fff       #fff
+//   --wall, --wall-joint, --wall-depth: the clay of a Block, its joints, its thickness
+//   --behind-top, --behind-mid, --behind-low: what is seen through the wall
 //   --hairline       the faint divider under a heading     #e3d9cd    #3a2d25
 //   --rule           a visible rule: a quote's bar         #d3c6b8    #4a3b31
 //   --accent         the Accent (ADR-0008)                 #9b4021    #eca183
@@ -66,13 +70,12 @@
 //   --table-head     its first row                         #e9e0d5    #372a22
 //   --table-line     the lines of it                       #ddd2c4    #3a2d25
 //   --faint          the button to the top, a tag's count  #a8988a    #6b5a4d
-//   --menu-divider   the line before the theme switch      #d3c6b8    #4a3b31
 //   --page-number    a page of the archive                 #b3a496    #b3a496
 //   --page-number-on the one you are on, or point at       #33261f    #fff
 //   --scrollbar      a scrollbar, and under the pointer    #9a8878    #9a8878
 //   --scrollbar-on                                         #b3a496    #b3a496
 //
-// A token that does not change with the mode (--ep-ruler-ink, --app-bezel, --page-number, the
+// A token that does not change with the mode (--on-clay, --ep-ruler-ink, --app-bezel, --page-number, the
 // scrollbar's) is set on :root only,
 // and the gate asserts [theme=dark] does not set it.
 
@@ -114,6 +117,24 @@ $accent-dark: #eca183;
     --blush: #eed9cd;
     --sage: #dbe0d3;
     --sky: #d9e2e3;
+
+    // --- Clay ----------------------------------------------------------------
+    //
+    // The solid terracotta of a filled area: the footer's band. It is not --accent, which is
+    // text and a shade darker for it. White on it is 5.80:1 in light and 7.91:1 in dark.
+    --clay: #a84826;
+    --on-clay: #fff;
+    --clay-line: #{rgba(#fff, 0.3)};
+
+    // The wall of Blocks: the face of the clay, the joints between two Blocks, and the
+    // thickness you see inside an opening. Then what is behind it, top to bottom: a pale
+    // sky by day, a lit room by night. All decoration.
+    --wall: #bd6546;
+    --wall-joint: #9c4526;
+    --wall-depth: #853618;
+    --behind-top: #d3dfe2;
+    --behind-mid: #f0e6dc;
+    --behind-low: #eed9cd;
 
     // --- Lines --------------------------------------------------------------
     //
@@ -227,7 +248,6 @@ $accent-dark: #eca183;
     // --faint is 2.44:1 on the page in light and 2.63:1 in dark, and a page number is no
     // stronger, so neither is for anything that has to be read.
     --faint: #a8988a;
-    --menu-divider: #d3c6b8;
     --page-number: #b3a496;
     --page-number-on: #33261f;
     --scrollbar: #9a8878;
@@ -250,6 +270,14 @@ $accent-dark: #eca183;
     --blush: #46291f;
     --sage: #2d362b;
     --sky: #26343a;
+
+    --clay: #873a1e;
+    --wall: #8d4127;
+    --wall-joint: #6b2c17;
+    --wall-depth: #4a1d0e;
+    --behind-top: #f3cf96;
+    --behind-mid: #eeb57c;
+    --behind-low: #dc8f62;
 
     --hairline: #3a2d25;
     --rule: #4a3b31;
@@ -287,7 +315,6 @@ $accent-dark: #eca183;
     --table-line: #3a2d25;
 
     --faint: #6b5a4d;
-    --menu-divider: #4a3b31;
     --page-number-on: #fff;
 
     --plate-filter: brightness(0.9);
