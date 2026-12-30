@@ -4,6 +4,8 @@
 
 Accepted — 2026-10-08
 
+> **Amended** by [ADR-0008](./0008-the-cobogo-look.md), 2026-12-30: headlines move to the sans, so the serif is for running text.
+
 ## Context
 
 The site has one serif voice and, until now, it lived on two pages. The Episode pages set their headline, dek and running text in a serif, under a kicker and a meta line in the system sans, and they read like a magazine feature. Every other page rendered through the theme's stock templates: a post's title was a 1.6rem bold sans, its body the theme's 1rem sans at 1.5rem leading, and Italo's own writing looked like a theme default beside pages Claude had written.

@@ -4,6 +4,8 @@
 
 Accepted — 2026-08-05
 
+> **Superseded** by [ADR-0008](./0008-the-cobogo-look.md), 2026-12-30: the mark is the cup block. It is still a small, hand-drawn vector.
+
 ## Context
 
 `logo.svg` was **247KB** for a mark displayed at 40px.

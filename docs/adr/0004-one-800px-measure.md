@@ -4,6 +4,8 @@
 
 Accepted — 2026-08-09
 
+> **Amended** by [ADR-0008](./0008-the-cobogo-look.md), 2026-12-30: the Measure governs running text; lists, photos and the wall may be wider, on the same left edge.
+
 ## Context
 
 The theme lays every page out in two nested centred boxes:
