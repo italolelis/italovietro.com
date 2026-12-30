@@ -14,7 +14,7 @@
 
 // The Greeting: the first thing on the page and the largest thing on it, and its h1.
 //
-// One measure, one left edge. The theme's .page is `max-width: 1080px` centred, and
+// One measure, one left edge. .page is `max-width: 1080px` centred, and
 // the content inside it is capped at 800px and centred again. The Greeting sits
 // outside that second wrapper, so without the cap here, above roughly 1690px it
 // started 140px to the left of the prose -- two left edges on a page whose whole point
@@ -29,24 +29,15 @@
 // the layout made it the page's h1 it is also the right one in the outline.
 //
 // Takes the heading colour rather than the body colour, because that is what it is
-// doing. No margin; 2rem of air above it and 0.5rem below, which is what the theme's
+// doing. No margin; 2rem of air above it and 0.5rem below, which is what LoveIt's
 // profile block kept around the line and what the paragraph under it is spaced
 // against. That block also pushed itself down by translateY(16vh) to centre a
 // profile-style home page, which left roughly 210px of empty space and a gap that
-// depended on viewport height. It is gone with the theme's index template (see
+// depended on viewport height. It is gone with LoveIt's index template (see
 // layouts/index.html), and so is the transform.
-//
-// It used to be styled from the theme's own selector, `.home .home-profile
-// .home-subtitle`, because anything one class shorter lost silently: the stylesheet
-// said 1.75rem for two commits while the browser showed 16px, and the theme's 8px of
-// padding pushed the line off the left edge. The layout draws its own element now, so
-// there is no theme rule to out-specify. A class rather than the bare h1, qualified by
-// `.home`: the theme sizes every h1, and an unscoped rule would reach any other page
-// that grew one.
-.home .home-greeting {
+.home-greeting {
     @include headline;
     @include measure;
-    text-align: left;
     padding: 2rem 0 0.5rem;
     margin-top: 0;
     margin-bottom: 0;
@@ -63,20 +54,24 @@
 
 // --- The column ----------------------------------------------------------
 //
-// Everything below the Greeting sits in `.home-content`, inside the theme's `.single
+// Everything below the Greeting sits in `.home-content`, inside `.single
 // .content`. That wrapper is what keeps the page's paragraphs and its one heading from
 // being the column's direct children: an article's rhythm and headings are set on
 // those (_typography.scss), and none of them reaches this page. Its one heading,
 // "Beyond the Code", is an h2 inside `section.home-beyond`, so it is not an article's
-// h2: its size is the theme's heading rule for anything in `.content` (28.5px, no
+// h2: its size is the browser's, one and a half times the prose (28.5px, no
 // hairline), and its margins are set below. The layout draws the wrapper (layouts/index.html); it
 // used to be a div typed into the Markdown.
 //
 // Close to the line above it. The opening line is a greeting rather than a standalone
 // thesis, and a greeting belongs to the sentence that follows it -- there was 3.5rem
 // of air between "Hey" and the paragraph it introduces. (The 13rem margin that once
-// stood here existed to cancel the theme's translateY(16vh) on the profile block,
+// stood here existed to cancel LoveIt's translateY(16vh) on the profile block,
 // two hacks making up for one another; the block and the transform are both gone.)
+.home {
+    padding-bottom: 5rem;
+}
+
 .home-content {
     margin-top: 0.5rem;
 }
@@ -111,25 +106,23 @@
 // Links need no rules of their own: inside .single .content they already take the
 // accent.
 //
-// It had `margin: 0 0 2.5rem`, which never applied: the theme's `.single .content p`
-// is two classes and an element, and wins, so the gap under it has always been the
-// theme's 0.5rem. It takes the prose rhythm now, with the paragraphs around it.
-//
 // --- Invitation ----------------------------------------------------------
 //
 // How to book him, in the reading column and above the fold. The address was only in the
 // footer here, on the page an organiser lands on first (ADR-0005: contact is
 // first-class). A sentence like the ones above it, not a button: it is the end of the
 // introduction, and it is his voice.
-.home .home-content .home-intro p,
-.home .home-content .home-signpost,
-.home .home-content .home-invitation {
+//
+// All three take the prose rhythm.
+.home-intro p,
+.home-signpost,
+.home-invitation {
     margin: 0 0 1.1em;
     text-wrap: pretty;
 }
 
 // More room above the heading than below it, so it belongs to its own paragraph.
-.home .home-content .home-beyond h2 {
+.home-beyond h2 {
     margin: 2.5rem 0 1rem;
 }
 

@@ -11,19 +11,18 @@
 // `[theme=dark] .thing` and `@media (prefers-color-scheme: dark) { [theme=auto]
 // .thing }`, about a seventh of the stylesheet in all. The third never matched.
 // Nothing sets `theme=auto`: baseof.html sets `dark` (from the visitor's choice or
-// their OS, through `defaultTheme = "auto"`), and the theme's own script toggles
-// light and dark. The copies were dead weight that the docs and the pre-flight
+// their OS, through `defaultTheme = "auto"`), and assets/js/site.js toggles light and
+// dark. The copies were dead weight that the docs and the pre-flight
 // checklist still demanded, and they had drifted from each other: a dark rule that
 // lost the :has() guard its light twin carried, a dark rule with no auto twin.
 //
-// The theme sets `theme` on <body>, so `[theme=dark]` is a rule on <body> and every
-// token below is inherited from it. There is no `[theme=light]`: light is the default.
+// layouts/_default/baseof.html sets `theme` on <body>, so `[theme=dark]` is a rule on
+// <body> and every token below is inherited from it. There is no `[theme=light]`: light is
+// the default.
 //
-// This file is the one place a colour's value is chosen. A value the theme's own
-// stylesheet also reads (the accent, the body greys, the borders) is still defined in
-// _override.scss, because the theme reads it at compile time, and is only wired to a
-// token here. A value only this site uses is defined here. Either way, a component
-// takes a token and never a literal.
+// This file is the one place a colour's value is chosen, and it is the first thing in the
+// stylesheet, so every rule after it takes a token and never a literal. The one exception
+// is the syntax colours of a block of code (_values.scss, _code.scss).
 //
 // Every ratio below was measured against the real backgrounds (#fff and #292a2d), and
 // scripts/check-build.sh measures the pairs again from the compiled values, in both
@@ -41,6 +40,7 @@
 //   --accent         the Accent (ADR-0001)                #b45309    #f59e0b
 //   --accent-hover   the Accent, hovered                  #92400e    #fbbf24
 //   --accent-wash    the tint under a hovered Entry       6% accent  10% accent
+//   --selection      the wash behind selected text        22% accent 45% accent
 //   --selection-ink  text over a selection                #161209    #fff
 //   --entry-podcast  the podcast icon                     #9b59b6    #bb8fce
 //   --entry-panel    the panel icon                       #0f766e    #5eead4
@@ -55,21 +55,41 @@
 //   --app-earthmarks the Earthmarks panel, its own sand  #eadcc4    #2b2620
 //   --app-bezel      the phone round an app's screen      #1c1916    #1c1916
 //   --plate-filter   how a watercolour plate is dimmed    none       brightness(0.9)
+//   --code-paper     behind code                          #f5f5f5    #272c34
+//   --code-ink       code                                 #161209    #e5bf78
+//   --code-bar       the bar over a block of code         #ededed    #20252b
+//   --code-bar-shut  the same bar, the block closed       #e1e1e1    #1a1d23
+//   --code-label     what is written on the bar           #9c9c9c    #b1b0b0
+//   --code-mark      a highlighted line of code           #dcdcdc    #1c2025
+//   --table-paper    a table                              #fff       #272c34
+//   --table-head     its first row                        #ededed    #20252b
+//   --table-line     the lines of it                      #e8e8e8    #1c2025
+//   --faint          the button to the top, a tag's count #a9a9b3    #5d5d5f
+//   --menu-divider   the line before the theme switch     #161209    #363636
+//   --page-number    a page of the archive                #bfbfbf    #bfbfbf
+//   --page-number-on the one you are on, or point at      #000       #fff
+//   --scrollbar      a scrollbar, and under the pointer   #87878d    #87878d
+//   --scrollbar-on                                        #a9a9b3    #a9a9b3
 //
-// A token that does not change with the mode (--ep-ruler-ink, --app-bezel) is set on :root only,
+// A token that does not change with the mode (--ep-ruler-ink, --app-bezel, --page-number, the
+// scrollbar's) is set on :root only,
 // and the gate asserts [theme=dark] does not set it.
 
 // The Episode ink is a Sass variable too, because the ruler's ticks are this ink at
 // several alphas, and a custom property cannot be given one.
 $ep-ink: #3d4f7a;
 
+// And so is the Accent, for the same reason: its washes are the Accent at an alpha.
+$accent: #b45309;
+$accent-dark: #f59e0b;
+
 // --- The page -------------------------------------------------------------
 //
-// The theme's own values, read from the theme's own variables so that the header, the
-// body and a component of ours cannot disagree about what the page is.
+// The header, the body and every component read the same two, so they cannot disagree
+// about what the page is.
 :root {
-    --paper: #{$global-background-color};
-    --header: #{$header-background-color};
+    --paper: #fff;
+    --header: #f8f8f8;
 
     // --- Text ---------------------------------------------------------------
     //
@@ -79,47 +99,48 @@ $ep-ink: #3d4f7a;
     // that: headings took the body colour, so hierarchy rested on size alone and every
     // page read flat. --heading is the brighter step above it, and the one place
     // that is decided for every headline, the Greeting and the figure titles alike.
-    --ink: #{$global-font-color};
-    --heading: #{$global-font-color};
+    --ink: #161209;
+    --heading: #161209;
 
-    // Warm neutrals, chosen to sit with the accent rather than against it. Not the
-    // theme's $global-font-secondary-color, which measures 2.33:1 on white and
-    // 2.18:1 on the dark page; the theme variable stays for what it treats as
-    // decoration. In dark this is the body grey, on purpose: it was #a8a29e against
+    // Warm neutrals, chosen to sit with the accent rather than against it. Not --faint,
+    // which measures 2.33:1 on white and 2.18:1 on the dark page and is for what is
+    // nearly decoration. In dark this is the body grey, on purpose: it was #a8a29e against
     // #a9a9b3, a 1% difference that existed in the stylesheet and nowhere on the
     // screen. The tier is carried there by size and weight, which is what was
     // distinguishing metadata all along. Light keeps two values, where #57534e (7.63:1)
     // against a near-black body is a difference you can see.
-    --muted: #{$muted-text-color};
+    --muted: #57534e;
 
     // --- Lines --------------------------------------------------------------
     //
     // None of these is text, so none has a contrast to meet; they only have to be
-    // seen. --hairline is the theme's border colour, under a heading that heads a
-    // list. --rule is the heavier one: the bar beside a quotation, the outline of a
+    // seen. --hairline is the quiet one, under a heading that heads a list. --rule is the heavier one: the bar beside a quotation, the outline of a
     // box, the rule a figure sits between. The Episode pages and the blockquote had
     // each written this grey out and agreed by accident.
-    --hairline: #{$global-border-color};
+    --hairline: #f0f0f0;
     --rule: #d6d3d1;
 
     // --- The Accent (ADR-0001) ---------------------------------------------
     //
     // One token, so the roles it plays are countable: `var(--accent)` in the
     // compiled stylesheet, and the gate pins how many there are. Amber/terracotta,
-    // replacing the theme's #2d96bd, which measured 3.38:1 on white. Hover is the
+    // replacing LoveIt's #2d96bd, which measured 3.38:1 on white. Hover is the
     // same hue a step darker in light and lighter in dark. The wash is the accent at
     // a low alpha, derived from it here rather than typed again, and stronger in dark
     // where the same alpha reads fainter. Measured on white: 5.02:1 and 7.09:1; on the
     // dark page 6.68:1 and 8.60:1, and on the headers (#f8f8f8, #252627), where the
     // active nav item sits, 4.73:1 and 7.06:1.
-    --accent: #{$single-link-color};
-    --accent-hover: #{$single-link-hover-color};
-    --accent-wash: #{rgba($single-link-color, 0.06)};
+    --accent: #{$accent};
+    --accent-hover: #92400e;
+    --accent-wash: #{rgba($accent, 0.06)};
 
-    // The text colour over selected text, which the theme leaves to the browser. The
-    // theme paints the selection itself from $selection-color; measured against that
-    // composite, not against the page beneath it.
-    --selection-ink: #{$selection-text-color};
+    // Selected text. Measured as a composite, because a translucent background is only as
+    // readable as what it lands on: 22% amber over #fff resolves to #eed9c9, and 45% over
+    // #292a2d to #683c1d. The ink is 13.70:1 on the first and 9.32:1 on the second. It is
+    // not the dark body grey, which measures 4.00:1 there and misses AA: that is why this
+    // pair exists rather than letting the text keep whatever colour it had.
+    --selection: #{rgba($accent, 0.22)};
+    --selection-ink: #161209;
 
     // --- Entry types --------------------------------------------------------
     //
@@ -130,8 +151,8 @@ $ep-ink: #3d4f7a;
     // rather than a fourth warm hue: it has to be separable from both the amber and
     // the purple, and the cool side of the wheel is the only place left that manages
     // both at icon size.
-    --entry-podcast: #{$entry-podcast-color};
-    --entry-panel: #{$entry-panel-color};
+    --entry-podcast: #9b59b6;
+    --entry-panel: #0f766e;
 
     // --- The Episode pages --------------------------------------------------
     //
@@ -183,29 +204,58 @@ $ep-ink: #3d4f7a;
     // The bezel round an app's screen: a phone is black in both modes.
     --app-bezel: #1c1916;
 
+    // --- Code and tables ----------------------------------------------------
+    //
+    // Code is the body ink in light, 17.13:1 on its paper: LoveIt's was a red (#e74c3c)
+    // that measured 3.50:1, under the 4.5:1 text needs, and is the colour of an error. The
+    // monospace face is what says it is code. In dark it is a sand, 8.06:1. The label
+    // on the bar is under its threshold in light, 2.35:1 on an open block's bar and 2.10:1
+    // on a closed one's (7.13:1 and 7.80:1 in dark); it is as it came from LoveIt.
+    --code-paper: #f5f5f5;
+    --code-ink: #161209;
+    --code-bar: #ededed;
+    --code-bar-shut: #e1e1e1;
+    --code-label: #9c9c9c;
+    --code-mark: #dcdcdc;
+    --table-paper: #fff;
+    --table-head: #ededed;
+    --table-line: #e8e8e8;
+
+    // --- Furniture ----------------------------------------------------------
+    //
+    // As these came from LoveIt. --faint is 2.33:1 on white and 2.18:1 on the dark page, and
+    // a page number 1.84:1 and 7.80:1, so neither is for anything that has to be read.
+    --faint: #a9a9b3;
+    --menu-divider: #161209;
+    --page-number: #bfbfbf;
+    --page-number-on: #000;
+    --scrollbar: #87878d;
+    --scrollbar-on: #a9a9b3;
+
     // Paper does not glow: a watercolour plate is dimmed a little in dark, so a white
     // sheet is not the brightest thing on a dark screen.
     --plate-filter: none;
 }
 
 [theme=dark] {
-    --paper: #{$global-background-color-dark};
-    --header: #{$header-background-color-dark};
+    --paper: #292a2d;
+    --header: #252627;
 
-    --ink: #{$global-font-color-dark};
-    --heading: #{$heading-color-dark};
-    --muted: #{$muted-text-color-dark};
+    --ink: #a9a9b3;
+    --heading: #e7e5e4;
+    --muted: #a9a9b3;
 
-    --hairline: #{$global-border-color-dark};
+    --hairline: #363636;
     --rule: #4b4d52;
 
-    --accent: #{$single-link-color-dark};
-    --accent-hover: #{$single-link-hover-color-dark};
-    --accent-wash: #{rgba($single-link-color-dark, 0.1)};
-    --selection-ink: #{$selection-text-color-dark};
+    --accent: #{$accent-dark};
+    --accent-hover: #fbbf24;
+    --accent-wash: #{rgba($accent-dark, 0.1)};
+    --selection: #{rgba($accent, 0.45)};
+    --selection-ink: #fff;
 
-    --entry-podcast: #{$entry-podcast-color-dark};
-    --entry-panel: #{$entry-panel-color-dark};
+    --entry-podcast: #bb8fce;
+    --entry-panel: #5eead4;
 
     --ep-ink: #9db0e0;
     --on-ink: #1c1d20;
@@ -219,6 +269,20 @@ $ep-ink: #3d4f7a;
     --ep-paper: #cfc5ae;
 
     --app-earthmarks: #2b2620;
+
+    --code-paper: #272c34;
+    --code-ink: #e5bf78;
+    --code-bar: #20252b;
+    --code-bar-shut: #1a1d23;
+    --code-label: #b1b0b0;
+    --code-mark: #1c2025;
+    --table-paper: #272c34;
+    --table-head: #20252b;
+    --table-line: #1c2025;
+
+    --faint: #5d5d5f;
+    --menu-divider: #363636;
+    --page-number-on: #fff;
 
     --plate-filter: brightness(0.9);
 }

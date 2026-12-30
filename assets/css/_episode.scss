@@ -40,11 +40,9 @@
 
 // A post's title is the headline step; this page is the feature, so it takes the
 // step above, `display`: larger, and at the regular weight, which is what lets a
-// serif look set rather than shouted. Three classes, to outrank the masthead's own
-// `.single .masthead__title` whatever order the two files are imported in.
-.episode .single-title.masthead__title {
+// serif look set rather than shouted.
+.episode .masthead__title {
     @include display;
-    margin: 0 0 1.1rem;
 }
 
 // Who wrote the page. Claude does, from the transcript, and the reader is told
@@ -67,7 +65,7 @@
     color: var(--ep-ink);
 }
 
-// The note sits outside .content, where the theme's link colour does not
+// The note sits outside .content, where a link in the text's Accent does not
 // reach; this link is amber because it is a link (ADR-0001), nothing more.
 .episode .ep-disclaimer a {
     color: var(--accent);
@@ -116,12 +114,11 @@
     scroll-margin-top: 5rem;
 }
 
-// Undo the theme's blockquote: a tinted box with a thick accent bar.
+// The figure around it has the rule, so the quotation drops the one the column gives it.
 .episode .content .ep-moment blockquote {
     margin: 0;
     padding: 0;
     border: 0;
-    background: none;
     font-style: normal;
     font-size: 1.25rem;
     line-height: 1.5;
@@ -172,17 +169,6 @@
     top: -0.05em;
     color: var(--rule);
     font-size: 1.75rem;
-}
-
-// ---- Figures in the prose -------------------------------------------------
-//
-// The theme gives every figure in .content a .5rem margin and centred text, for
-// its image shortcode. Every figure here is a quote, a plate or a chart that
-// should start at the left edge with everything else.
-.episode .content figure {
-    margin-left: 0;
-    margin-right: 0;
-    text-align: left;
 }
 
 // ---- Plates ---------------------------------------------------------------
@@ -278,7 +264,7 @@
 //
 // The episode as a ruler, pinned under the site header for the whole page
 // (partials/episode/timeline.html). It sits in the article's own column, so its
-// contents share the one left edge at every width the theme's percentage-based
+// contents share the one left edge at every width the percentage-based
 // column takes (ADR-0004), and its background runs the width of the window like
 // the header's. That background is a spread box-shadow clipped to the bar's own
 // height: a shadow is painted, not laid out, so it never adds scrollable width.

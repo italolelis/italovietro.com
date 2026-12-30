@@ -5,7 +5,7 @@ Detail split out of `AGENTS.md` so the always-loaded file stays small. Read this
 ## Stack
 
 - **Hugo extended** — pinned once, in `.hugo-version`, which both workflows and `vercel.json` read; `scripts/check-build.sh` notes when the Hugo that built the output differs. Every build goes through `scripts/build.sh`: it empties `public/` first and fails on any Hugo warning (`--panicOnWarning`, with missing translations and duplicate paths reported). The standard (non-extended) build cannot compile the SCSS. **0.158 is the floor**: the templates use `hugo.Sites`, `hugo.Data`, `.Site.Language.Locale` and `.Language.Label`, and `config.toml` uses the `locale`/`label` language keys, all of which replaced deprecated names in 0.156–0.158. A new warning now fails the build rather than waiting to be noticed.
-- **No Hugo theme** (ADR-0007). What the site used of LoveIt is in `layouts/` and `assets/css/base/`.
+- **No Hugo theme** (ADR-0007). What the site used of LoveIt is in `layouts/` and `assets/css/`, as its own.
 - **Goldmark** markdown, **SCSS** via Hugo Pipes, **TOML** config (~570 lines, heavily commented).
 - **No npm dependencies.** Hugo bundles the scripts.
 - **No CDN.** Everything a page loads comes from this origin; why is in `config.toml`, above `[params.social]`.
@@ -179,8 +179,8 @@ What each part is, for the two kinds of page:
 
 What a post keeps and loses was Italo's decision (#320). **Kept:** the Contents box, reading time, the share links (ADR-0005), tags, previous and next. **Gone:** the icons beside the byline and the category (and the one beside the tags), the word count, the hash of the last commit, "Read Markdown", "Back | Home", the title's flip-in animation. An Episode page keeps the share links and none of the rest of the footer.
 
-- `layouts/posts/single.html` began as LoveIt's. The Contents box is the theme's too (its script moves one list between a floating box and a collapsible one by the width of the window, and measures `#post-footer`, so both ids stay), with two changes: its entries carry **no emoji** (stripped from the box only; the heading keeps its own), and it is drawn only when the post has headings.
-- `layouts/partials/single/footer.html`: share, tags, previous and next. `single/share.html` is the share row alone, which the Episode layout calls. The buttons and which networks are on are still the theme's (`[params.page.share]`).
+- `layouts/posts/single.html` began as LoveIt's. The Contents box is too (its script moves one list between a floating box and a collapsible one by the width of the window, and measures `#post-footer`, so both ids stay), with two changes: its entries carry **no emoji** (stripped from the box only; the heading keeps its own), and it is drawn only when the post has headings.
+- `layouts/partials/single/footer.html`: share, tags, previous and next. `single/share.html` is the share row alone, which the Episode layout calls. The buttons and which networks are on are in `config.toml` (`[params.page.share]`).
 - Both are asserted for **every post page in both languages**. The gate finds the posts rather than listing them: a local row of the writing archive (an Elsewhere row links off the site) is a post, so a new one is covered the day it is written. The Episode pages are the `EPISODES` list. A page with the masthead needs no new assertion of its own beyond that loop.
 
 ## Plates
@@ -224,19 +224,24 @@ SHARE_CARD = True                        # optional: also cut that page's 1200x6
 
 ## Stylesheets
 
-`assets/css/style.scss` imports everything, in the order the browser reads it: `base/` first, then `_custom.scss`, which imports the rest. `base/` is what the site used of LoveIt, only the rules that match something, in their old order, because our rules were written to win over them. Where these docs or a comment say "the theme's" rule, it is in there.
+`assets/css/style.scss` imports everything, in the order the browser reads it: the values, `base/`, the type module, then one file per thing.
+
+**No rule is there to undo another.** LoveIt's rules and ours were joined into one each (ADR-0007), so a selector is as long as it takes to name the thing. What Markdown may write in the column (links, paragraphs, lists, pictures, figures, tables, code) has its defaults inside `:where(.single .content)`, which weighs nothing: one class on a component outranks all of it. If a selector has to get longer to win, two rules want to be one. The gate fails if one of those defaults takes on weight again.
 
 The partials:
 
 | File | Scope |
 | --- | --- |
-| `base/` | What came from LoveIt, a file per part of the page: `normalize`, `variables` (the values, light and dark), `properties`, `mixins`, `page`, `controls`, `layout`, `contents`, `single` with `code-block`, `lists`, `header`, `footer`, `pagination`, `widths` |
-| `_override.scss` | The site's own values for what `base/` reads at compile time: accent, muted text, entry type accents, code font, motion |
 | `_tokens.scss` | **The site's colour** (see *Colour is tokens* below), imported first of all. Every colour as a custom property, set on `:root` and overridden once on `[theme=dark]`, with its measured contrast beside it. Components read `var(--ink)` and never say which mode they are in |
-| `_typography.scss` | **The site's voice** (ADR-0006), imported right after the tokens. The serif stack (`--font-serif`) and the `serif`/`sans` mixins, the size scale, the Measure (`$measure`, `measure`), the masthead mixins (`headline`, `display`, `dek`, `kicker`), and what holds for every `.single` page: the column, the title above it, an article's headings, lists, quotations, the rule. Page stylesheets read from it and set no `font-family` of their own |
-| `_masthead.scss` | The masthead of a post and of an Episode page (see *The masthead*): kicker, headline, dek, meta line, built from the type module's mixins. Imported right after the type module, before the page stylesheets |
+| `_values.scss` | What a rule needs when it is compiled: the sans and code stacks, the header's height, the timings, the names of the code languages, the syntax colours |
+| `base/` | The ground every page stands on: `mixins`, `normalize`, `page` (the document, links), `layout` (the column and its widths), `controls` (what is laid over a page), `lists` (the indexes of tags and categories), `pagination` |
+| `_typography.scss` | **The site's voice** (ADR-0006), imported after the values and `base/`. The serif stack (`--font-serif`) and the `serif`/`sans` mixins, the size scale, the Measure (`$measure`, `measure`), the masthead mixins (`headline`, `display`, `dek`, `kicker`), and what holds for every `.single` page: the column, the title above it, an article's headings, lists, quotations, tables, pictures, the rule. Page stylesheets read from it and set no `font-family` of their own |
+| `_masthead.scss` | The masthead of a post and of an Episode page (see *The masthead*): kicker, headline, dek, meta line, built from the type module's mixins. Imported after the type module, before the page stylesheets |
 | `_post.scss` | What sits around a post's text: the Contents box (both the floating one and the one inside the article) and the foot (tags, share row, previous and next). The Episode page's share row takes the same rules |
-| `_custom.scss` | Logo, footer; imports `_tokens.scss`, then `_typography.scss`, then `_masthead.scss`, `_post.scss` and `_plate.scss`, then every page stylesheet below |
+| `_header.scss` | Both headers: the bar, the title and the mark, the menu, the phone's menu |
+| `_footer.scss` | The footer and its links |
+| `_icon.scss`, `_motion.scss` | An inline icon; what moves (the phone's header, the button to the top, a list page's title) |
+| `_code.scss` | Code in a sentence, a block of code and its bar, the syntax colours |
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
 | `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
 | `_about.scss` | About page + portrait |
@@ -246,7 +251,7 @@ The partials:
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |
 | `_reading-list.scss` | The reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
 | `_archive.scss` | The writing archive and tag pages, around their Entries: the Measure, the line under the title, the year headings |
-| `_interactions.scss` | Focus rings, selected text, the active mobile nav item, reduced motion. (The Entry's hover is `_entry.scss`'s) |
+| `_interactions.scss` | Focus rings, selected text, reduced motion. (The Entry's hover is `_entry.scss`'s) |
 
 **A page stylesheet styles only its own page**, through markup the page declares: a class on its wrapper, or a kind of Entry (`.entry--book`, the reading list's own). A selector that names no page (`.single .content > ul:first-of-type`) matches every page that renders through `.single`; that is how a post's job ladder once rendered as the reading list's nav strip. Rules that are true of every page belong in `_typography.scss`.
 
@@ -269,17 +274,20 @@ There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing 
 | `--muted` | dates, labels, captions | `--entry-podcast`, `--entry-panel` | the two Entry types that are not the Accent |
 | `--hairline` | the faint divider under a heading | `--ep-ink`, `--on-ink` | the Episode ink, and text on a fill of it |
 | `--rule` | a visible rule: a quote's bar, a box | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
+| `--code-paper`, `--code-ink`, `--code-bar`, `--code-bar-shut`, `--code-label`, `--code-mark` | code, the bar over a block of it, and a highlighted line | `--table-paper`, `--table-head`, `--table-line` | a table |
+| `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--menu-divider`, `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the header's divider, the archive's page numbers, scrollbars |
+| `--selection` | the wash behind selected text | | |
 | `--plate-filter` | how a Plate is dimmed (the one rule that reads it is in `_plate.scss`) | `--ep-paper`, `--ep-ruler-ink` | the timeline's ruler: paper, and the ink on it, which is the same in both modes |
 
 Adding or changing a colour:
 
 1. **A new colour is a new token** in both blocks of `_tokens.scss`, light and dark, with its **measured contrast** in a comment beside it (4.5:1 for text, 3:1 for anything that is not). Do not write a literal in a component. Not even a one-off: a literal is how a colour ends up written three times.
 2. **Assert it**: a `token` line (its value in each mode) and, if it is text or an icon, a `contrast_of` line in `scripts/check-build.sh`. The gate measures every pair again from the compiled values, in both modes, so editing a value cannot quietly take one under its threshold.
-3. **Do not add a `[theme=dark]` rule** to switch a colour: change the token. The only dark rules besides the token block are the ones that undo something the *theme* draws again under `[theme=dark]` at a specificity a light rule cannot reach (a quotation's box, the rule across the column, bold text). They read tokens, set no value, and the gate counts them; a new one is a decision. (The Entry has none. It had one, the featured Entry's edge, which showed in dark only; the Entry rework removed it, and the gate asserts that no `[theme=dark]` rule touches an Entry.) The gate also fails if any rule of ours spells a hex colour instead of reading a token.
-4. A token that is the same in both modes (`--ep-ruler-ink`) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
-5. A value the theme's own stylesheet also reads (the accent, the greys, the borders) stays in `_override.scss`, because the theme consumes it at compile time. The token is wired to that variable, so the value is still chosen once.
+3. **Do not add a `[theme=dark]` rule** to switch a colour: change the token. The only dark rules besides the token block are the syntax colours of a block of code, two lists of 75 in `_values.scss` that a loop runs over; the gate fails on any other, and on any other rule that spells a hex colour instead of reading a token.
+4. A token that is the same in both modes (`--ep-ruler-ink`, `--app-bezel`, `--page-number`, the scrollbar's) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
+5. A colour is written in `_tokens.scss` and nowhere else. The Accent and the Episode ink are Sass variables at the top of that file as well, because other tokens and the timeline's ticks are those colours at an alpha.
 
-Mobile breakpoint is 680px (`base/_widths.scss`).
+Mobile breakpoint is 680px, where the phone's header takes over; each rule carries its own media query.
 
 ## Shortcode contracts
 
@@ -303,7 +311,7 @@ One partial renders every Entry (CONTEXT.md): a book, a talk, an Upcoming appear
 | `featured` | bool. The reading list's heavier "Start Here" weight |
 | `level` | Heading level of the title, default 3. The tag page passes 2: its title is the h1 and no year heading comes between |
 
-The shape is title, then date on the same row, then the muted line, then the note; on a phone it is one column, with the date under the meta. A book's author shares the title's line unless it is featured. Rules that hold for it, each asserted by the gate: the title is `600` weight and `margin: 0` on every list (it needs three classes of specificity to beat the theme's `.single .content h3`, which once made a talk's title 700 with 19px of margin on one page and 600 on another); the date is the only rule that sets tabular figures; there is one hover, a tint and an Accent edge, on every list; and no `[theme=dark]` rule touches an Entry.
+The shape is title, then date on the same row, then the muted line, then the note; on a phone it is one column, with the date under the meta. A book's author shares the title's line unless it is featured. Rules that hold for it, each asserted by the gate: the title is `600` weight and `margin: 0` on every list (a heading rule meant for prose once made a talk's title 700 with 19px of margin on one page and 600 on another); the date is the only rule that sets tabular figures; there is one hover, a tint and an Accent edge, on every list; and no `[theme=dark]` rule touches an Entry.
 
 A new list of Entries is a new call to this partial, not new markup and not new CSS. An h2 above Entries gets its hairline from them (`.single .content > h2:has(~ .entry)`), so a page declares nothing. The home page renders no Entries: it keeps the same order and the same prose as before it became a layout, and Upcoming appears on the speaking page only (`{{< upcoming >}}`, below), not on the home page.
 

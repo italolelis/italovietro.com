@@ -11,21 +11,8 @@
 // sentence below the fold on a laptop; at this size it reads as identification,
 // which is what an About page owes a visitor who wants to know who is writing.
 
-//
-// On the left edge, like everything else (ADR-0004). The theme centres an image in a
-// figure with `.single .content figure img`, which beat a bare `.portrait__img`, so the
-// `margin: 0` written here never applied. Named the same way, and with a type, to win.
-.single .content figure.portrait {
+.portrait {
     margin: 1.5rem 0 2rem;
-    text-align: left;
-}
-
-.single .content figure.portrait img.portrait__img {
-    margin: 0;
-}
-
-.single .content figure.portrait figcaption {
-    text-align: left;
 }
 
 .portrait__img {
@@ -39,22 +26,14 @@
 // email. Small, because a visitor reading the page does not need them.
 //
 // One colour for the whole line, label and links alike, with the underline doing
-// the work of saying they are links. It read as two before: in dark mode the
-// theme's `[theme=dark] .single .content a` -- three classes and a type -- beat a
-// bare `.portrait__sizes a` and painted the two sizes amber next to a muted
-// "Headshot:". Light mode was fine by accident, the two rules tying on
-// specificity and this file being imported later.
-//
-// So the selectors below are qualified to outrank the theme's rather than left to
-// win on ordering, which only ever worked in one of the two themes.
+// the work of saying they are links.
 .portrait__sizes {
-    @include sans;
     margin-top: 0.625rem;
     font-size: 0.8125rem;
     color: var(--muted);
 }
 
-.single .content .portrait__sizes a {
+.portrait__sizes a {
     color: var(--muted);
     text-decoration: none;
     border-bottom: 1px solid var(--hairline);
@@ -63,7 +42,7 @@
 
 // Hover is a state, not a second resting colour: the accent appears when you
 // point at the link and goes away again.
-.single .content .portrait__sizes a:hover {
+.portrait__sizes a:hover {
     color: var(--accent);
 }
 

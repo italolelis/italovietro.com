@@ -1,5 +1,12 @@
-// Values the stylesheets read when they are compiled. From LoveIt (MIT, static/licenses.txt),
-// less the ones _override.scss sets: that file is the site's own palette, with the reasons.
+// ==============================
+// Values read when the stylesheet is compiled
+// ==============================
+//
+// What a rule needs as a Sass variable: the faces, the header's height, the timings, and
+// the two lists a loop in _code.scss runs over. No colour is chosen here except the
+// syntax colours below: the rest are custom properties, in _tokens.scss.
+//
+// The lists and the emoji face came from LoveIt (MIT, static/licenses.txt).
 
 @font-face {
     font-family: Emoji;
@@ -7,48 +14,29 @@
     unicode-range: U+1F000-1F644, U+203C-3299;
 }
 
+// The sans, which is the visitor's own. A custom property, because the `sans` mixin
+// (_typography.scss) and the page itself read it.
 $global-font-family: system-ui, -apple-system, Segoe UI, Roboto, Emoji, Helvetica, Arial, sans-serif;
-$global-font-size: 16px;
-$global-font-weight: 400;
-$global-line-height: 1.5rem;
-
-$global-background-color: #fff;
-$global-background-color-dark: #292a2d;
-$global-font-color: #161209;
-$global-font-color-dark: #a9a9b3;
-$global-font-secondary-color: #a9a9b3;
-$global-font-secondary-color-dark: #5d5d5f;
-$global-link-color: #161209;
-$global-link-color-dark: #a9a9b3;
-$global-border-color: #f0f0f0;
-$global-border-color-dark: #363636;
-$scrollbar-color: #87878d;
-$scrollbar-hover-color: #a9a9b3;
 
 $header-height: 3.5rem;
-$header-title-font-family: $global-font-family;
-$header-title-font-size: 1.5rem;
-$header-background-color: #f8f8f8;
-$header-background-color-dark: #252627;
 
-$toc-title-font-size: 1.2rem;
-$toc-content-font-size: 0.875rem;
+:root {
+    --global-font-family: #{inspect($global-font-family)};
+    --header-height: #{$header-height};
+}
 
-$table-background-color: #fff;
-$table-background-color-dark: #272c34;
-$table-thead-color: #ededed;
-$table-thead-color-dark: #20252b;
-$blockquote-color: #6bd6fd;
-$blockquote-color-dark: #59c5ec;
-$pagination-link-hover-color: #000;
-$pagination-link-hover-color-dark: #fff;
+// --- Motion -------------------------------------------------------------
+$transition-fast: 0.15s ease;
+$transition-base: 0.2s ease;
 
-$code-font-size: 0.875rem;
-$code-color-dark: #e5bf78;
-$code-background-color: #f5f5f5;
-$code-background-color-dark: #272c34;
-$code-info-color: #9c9c9c;
-$code-info-color-dark: #b1b0b0;
+// --- Code ---------------------------------------------------------------
+//
+// System monospace. The previous value named Roboto first -- a proportional
+// face -- so code blocks rendered without column alignment. The webfont
+// import that supplied it is gone: it pulled four files over a
+// render-blocking request, and one of its two families was referenced
+// nowhere in the codebase.
+$code-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
 // A language and the name its block of code is headed with.
 $code-type-list:
@@ -105,7 +93,8 @@ $code-type-list:
     "language-yml" "YAML",
     "language-yaml" "YAML";
 
-// The colour of each kind of token (Chroma, Hugo's highlighter), light and dark.
+// The colour of each kind of token (Chroma, Hugo's highlighter), light and dark. Not custom
+// properties like every other colour: that would be 150 of them, each read by one rule.
 $code-highlight-color-map: (
     /* Parentheses */ "p": #a9a9b3,
     /* Keyword */ "k": #b501a9,

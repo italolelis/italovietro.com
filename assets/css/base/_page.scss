@@ -2,20 +2,22 @@
 
 html {
     font-family: var(--global-font-family);
-    font-weight: var(--global-font-weight);
-    font-size: var(--global-font-size);
-    line-height: var(--global-line-height);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5rem;
+    -webkit-text-size-adjust: 100%; // iOS enlarges text when the phone is turned
+    tab-size: 4;
     width: 100%;
     scroll-behavior: smooth;
+}
 
-    // A heading jumped to stops under the header, not behind it.
-    main [id] {
-        scroll-margin-top: calc(var(--header-height) + .5rem);
-    }
+// A heading jumped to stops under the header, not behind it.
+main [id] {
+    scroll-margin-top: calc(var(--header-height) + .5rem);
+}
 
-    h1 {
-        line-height: 125%;
-    }
+h1 {
+    line-height: 125%;
 }
 
 ::-webkit-scrollbar {
@@ -24,31 +26,34 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: $scrollbar-color;
+    background-color: var(--scrollbar);
 
     &:hover {
-        background-color: $scrollbar-hover-color;
-    }
-}
-
-::selection {
-    background-color: $selection-color;
-
-    [theme=dark] & {
-        background-color: $selection-color-dark;
+        background-color: var(--scrollbar-on);
     }
 }
 
 body {
-    background-color: $global-background-color;
-    color: $global-font-color;
+    background-color: var(--paper);
+    color: var(--ink);
     overflow-wrap: break-word;
-    scrollbar-color: auto;
+}
 
-    &[theme=dark] {
-        color: $global-font-color-dark;
-        background-color: $global-background-color-dark;
+// The page behind the phone's open menu does not scroll.
+@media only screen and (max-width: 680px) {
+    body.blur {
+        overflow: hidden;
     }
 }
 
-@include quiet-links;
+// A link anywhere but in running text is the colour of the text, and takes the Accent when
+// pointed at. In running text it is the Accent at rest (_typography.scss).
+a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+a:active,
+a:hover {
+    color: var(--accent);
+}

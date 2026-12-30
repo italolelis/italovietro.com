@@ -1,27 +1,61 @@
 @charset "utf-8";
 
-// The stylesheet, in the order the browser reads it. base/ is what the site used of LoveIt,
-// the Hugo theme it was built on (ADR-0007): only the rules that match something here, in
-// their old order, because the rest of assets/css/ was written to win over them.
+// The stylesheet, in the order the browser reads it.
+//
+// base/ is the ground every page stands on: the document, the column, what is laid over a
+// page, the indexes of tags and categories. It began in LoveIt, the Hugo theme the site
+// was built on (ADR-0007). Everything else is one file per thing.
+//
+// Nothing here is written to win over something else here. What Markdown may write in the
+// column has its defaults in _typography.scss at no specificity to speak of, so a
+// component's one class is enough; a selector that gets longer in order to win is a sign
+// that two rules should be one. Order still settles a tie, and one matters: typography comes
+// after base/page, whose links are the colour of the text where the column's are the Accent.
 
-@import "base/normalize";
-
-// Values. _override.scss sets ours over the defaults in base/_variables.scss.
-@import "base/variables";
-@import "override";
-@import "base/properties";
+// Values. The colour tokens are the first rules in the output: everything after them reads
+// `var(--token)` and says nothing about the mode. See the note at the top of _tokens.scss.
+@import "tokens";
+@import "values";
 @import "base/mixins";
 
+@import "base/normalize";
 @import "base/page";
-@import "base/controls";
 @import "base/layout";
-@import "base/contents";
-@import "base/single";
-@import "base/lists";
-@import "base/header";
-@import "base/footer";
-@import "base/pagination";
-@import "base/widths";
+@import "base/controls";
 
-// Ours.
-@import "custom";
+// The type module: it owns the voice and the Measure, and every stylesheet below reads
+// from it. See the note at the top of _typography.scss.
+@import "typography";
+
+@import "base/lists";
+@import "base/pagination";
+
+// On every page.
+@import "header";
+@import "footer";
+@import "icon";
+@import "motion";
+@import "code";
+
+// The masthead of a post and of an Episode page, and what sits around a post's text: the
+// Contents box and the foot.
+@import "masthead";
+@import "post";
+
+// Every watercolour Plate, whatever page it is on. A page asks for one and styles nothing
+// of it. See _plate.scss.
+@import "plate";
+
+// The Entry, one stylesheet for every list; the pages below style what is around it.
+@import "entry";
+@import "home";
+@import "about";
+@import "archive";
+@import "reading-list";
+@import "speaking";
+@import "kit";
+@import "apps";
+@import "impressum";
+@import "episode";
+
+@import "interactions";

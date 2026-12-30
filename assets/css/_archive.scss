@@ -22,7 +22,7 @@
 }
 
 // --- Year groups ---------------------------------------------------------
-.archive .group-title {
+.group-title {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--muted);
@@ -33,7 +33,7 @@
 
 // --- Mobile --------------------------------------------------------------
 @media (max-width: 680px) {
-    .archive .group-title {
+    .group-title {
         margin-top: 2.5rem;
     }
 }

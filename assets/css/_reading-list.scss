@@ -13,8 +13,8 @@
 // headings, the nav strip and metadata are all quiet by default. Hierarchy comes
 // from size and space instead of from colour.
 //
-// Colours here use the --muted token rather than the theme's
-// $global-font-secondary-color. That variable measures 2.33:1 in light and 2.18:1
+// Colours here use the --muted token rather than --faint.
+// That one measures 2.33:1 in light and 2.18:1
 // in dark -- both well under AA -- which is why the old tier labels and author
 // names looked washed out rather than merely subtle.
 //

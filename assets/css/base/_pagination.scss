@@ -12,73 +12,51 @@
 
     a {
         font-size: .8rem;
-        color: #bfbfbf;
+        color: var(--page-number);
         letter-spacing: .1rem;
         font-weight: 700;
         padding: 5px 5px;
-        text-decoration: none;
         transition: 0.3s;
     }
 
     li {
         padding-bottom: 3px;
         margin: 0 20px;
-        box-sizing: border-box;
         position: relative;
         display: inline;
 
-        &:hover a {
-            color: $pagination-link-hover-color;
+        &:hover a,
+        &.active a {
+            color: var(--page-number-on);
         }
 
-        [theme=dark] &:hover a {
-            color: $pagination-link-hover-color-dark;
-        }
-
-        &:before,
-        &:after {
+        &::before,
+        &::after {
             position: absolute;
             content: "";
             width: 0;
             height: 3px;
-            background: $pagination-link-hover-color;
+            background: var(--page-number-on);
             transition: 0.3s;
             bottom: 0;
         }
 
-        [theme=dark] &:before,
-        [theme=dark] &:after {
-            background: $pagination-link-hover-color-dark;
-        }
-
-        &:before {
+        &::before {
             left: 50%;
         }
 
-        &:after {
+        &::after {
             right: 50%;
         }
 
-        &:hover {
-            &:before,
-            &:after {
-                width: 50%;
-            }
+        &:hover::before,
+        &:hover::after {
+            width: 50%;
         }
 
-        &.active {
-            a {
-                color: $pagination-link-hover-color;
-            }
-
-            [theme=dark] & a {
-                color: $pagination-link-hover-color-dark;
-            }
-
-            &:before,
-            &:after {
-                width: 60%;
-            }
+        &.active::before,
+        &.active::after {
+            width: 60%;
         }
     }
 }
