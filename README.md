@@ -2,7 +2,7 @@
 
 The repository for [italovietro.com](https://italovietro.com) — writing on engineering leadership, a reading list, and a record of talks, panels and podcast appearances.
 
-Built with [Hugo](https://gohugo.io/) and the [LoveIt theme](https://github.com/dillonzq/LoveIt), built by GitHub Actions and hosted on [Vercel](https://vercel.com/).
+Built with [Hugo](https://gohugo.io/), with templates and styles of its own, built by GitHub Actions and hosted on [Vercel](https://vercel.com/).
 
 ## Contents
 
@@ -30,21 +30,15 @@ The writing archive includes pieces published elsewhere — on Parloa Labs, Insi
 
 ## Running it locally
 
-You need **Hugo extended**. The standard build cannot compile the theme's SCSS.
+You need **Hugo extended**. The standard build cannot compile the SCSS.
 
 ```bash
-git clone --recurse-submodules https://github.com/italolelis/italovietro.com.git
+git clone https://github.com/italolelis/italovietro.com.git
 cd italovietro.com
 hugo server -D --renderToMemory
 ```
 
 Then open <http://localhost:1313>. The `-D` flag includes drafts.
-
-If you cloned without `--recurse-submodules`, the theme will be missing:
-
-```bash
-git submodule update --init --recursive
-```
 
 ### Using DevContainers
 
@@ -61,14 +55,13 @@ Open the project in VS Code and accept the "Reopen in Container" prompt, or run 
 ## Project layout
 
 ```
-├── assets/css/       # SCSS: theme variable overrides + per-page partials
+├── assets/css/       # SCSS: base/, the colour and type modules, a partial per page
 ├── content/          # Markdown, one file per language per page
 ├── data/             # upcoming.yaml — confirmed future appearances
 ├── docs/adr/         # Architecture decision records
-├── layouts/          # Theme overrides and shortcodes
+├── layouts/          # Every template, and the shortcodes
 ├── scripts/          # check-build.sh — the post-build assertion gate
 ├── static/           # Favicons, manifest, link-preview card
-├── themes/LoveIt/    # Theme (git submodule — not edited directly)
 ├── CONTEXT.md        # Glossary of the project's own vocabulary
 ├── config.toml       # Site configuration, heavily commented
 └── vercel.json       # Hosting configuration
@@ -87,7 +80,7 @@ Posts are served from the site root (`/do-job-titles-matter/`), not under `/post
 
 ## Why things are the way they are
 
-Non-obvious choices are written down rather than left to be rediscovered. `config.toml`, the layout overrides and the assertion script carry inline comments explaining what was tried and rejected, [`CONTEXT.md`](CONTEXT.md) fixes the vocabulary, and `docs/adr/` records the larger decisions:
+Non-obvious choices are written down rather than left to be rediscovered. `config.toml`, the layouts and the assertion script carry inline comments explaining what was tried and rejected, [`CONTEXT.md`](CONTEXT.md) fixes the vocabulary, and `docs/adr/` records the larger decisions:
 
 - [ADR-0001](docs/adr/0001-amber-accent-colour.md) — the amber accent, and the five roles it is allowed
 - [ADR-0002](docs/adr/0002-no-webfonts.md) — why the site loads no webfonts
