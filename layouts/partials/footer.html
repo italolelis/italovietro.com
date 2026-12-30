@@ -59,6 +59,10 @@
                 {{- $legal = $legal | append (printf `<a href="%v">%v</a>` .RelPermalink .Title) -}}
             {{- end -}}
         {{- end -}}
+        {{- /* And where the clay comes from (ADR-0008): the one link to it on the site. */ -}}
+        {{- with site.GetPage "/about" -}}
+            {{- $legal = $legal | append (printf `<a href="%v#cobogo">%v</a>` .RelPermalink (T "site.wall")) -}}
+        {{- end -}}
         {{- with $legal -}}
             <div class="footer-line footer-social footer-legal">
                 {{- delimit . " · " | safeHTML -}}

@@ -2,34 +2,114 @@
 // About page
 // ==============================
 //
-// One element the other pages do not have: the portrait, with the sizes offered
-// underneath it as links. Everything else on this page is prose and inherits the
-// heading and body rules already set for .single .content.
-//
-// The photograph sits at 176px rather than filling the column. At full width a
-// 512px square would be the largest thing on the page and would push the first
-// sentence below the fold on a laptop; at this size it reads as identification,
-// which is what an About page owes a visitor who wants to know who is writing.
+// layouts/about/single.html: the hello, then a band for each part, its heading at the left
+// and its text beside it.
 
-.portrait {
-    margin: 1.5rem 0 2rem;
+.about .content {
+    margin: 0;
 }
 
+.about__hello {
+    @include wide;
+    padding: 4.5rem 0;
+
+    .content {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 2rem;
+        max-width: 56rem;
+        font-size: 1.375rem;
+        line-height: 1.6;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.about__part {
+    padding: 4rem 0;
+}
+
+// The grounds take turns: blush, the page, sage, the page, and sand under the wall.
+.about__part:nth-of-type(1) {
+    background: var(--blush);
+}
+
+.about__part:nth-of-type(3) {
+    background: var(--sage);
+}
+
+.about__part--wall {
+    background: var(--sand);
+}
+
+.about__in {
+    @include wide;
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 1.5rem 4rem;
+}
+
+// The heading stays in view while its text goes by.
+.about__head {
+    position: sticky;
+    top: 1.75rem;
+    align-self: start;
+}
+
+.about__head h2 {
+    @include title;
+    margin: 0;
+}
+
+.about__part .content > :last-child {
+    margin-bottom: 0;
+}
+
+// The wall takes the heading's place, and the heading goes over the text.
+.about__part--wall .about__in {
+    grid-template-rows: auto 1fr;
+    row-gap: 1rem;
+}
+
+.about__part--wall .about__head {
+    position: static;
+    grid-column: 2;
+}
+
+.about__part--wall .content {
+    grid-column: 2;
+}
+
+.about__wall {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    border-radius: 16px;
+    overflow: hidden;
+
+    .cobogo {
+        height: auto;
+    }
+}
+
+// --- The portrait ---------------------------------------------------------
+//
+// The size links under it are for an organiser who wants the file; the speaker kit has the
+// rest.
 .portrait__img {
     display: block;
-    width: 176px;
-    height: 176px;
-    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    border-radius: 16px;
 }
 
-// The two sizes are for event organisers, who currently ask for a headshot by
-// email. Small, because a visitor reading the page does not need them.
-//
-// One colour for the whole line, label and links alike, with the underline doing
-// the work of saying they are links.
 .portrait__sizes {
     margin-top: 0.625rem;
     font-size: 0.8125rem;
+    line-height: 1.4;
     color: var(--muted);
 }
 
@@ -40,16 +120,37 @@
     transition: color $transition-base;
 }
 
-// Hover is a state, not a second resting colour: the accent appears when you
-// point at the link and goes away again.
 .portrait__sizes a:hover {
     color: var(--accent);
 }
 
-// --- Mobile --------------------------------------------------------------
-@media (max-width: 680px) {
-    .portrait__img {
-        width: 144px;
-        height: 144px;
+@media (max-width: 820px) {
+    .about__hello {
+        padding: 2.5rem 0;
+
+        .content {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 1.5rem;
+            font-size: 1.1875rem;
+        }
+    }
+
+    .about__part {
+        padding: 3rem 0;
+    }
+
+    .about__in {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about__head {
+        position: static;
+    }
+
+    .about__part--wall .about__head,
+    .about__part--wall .content,
+    .about__wall {
+        grid-column: 1;
+        grid-row: auto;
     }
 }

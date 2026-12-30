@@ -247,7 +247,7 @@ The partials:
 | `_code.scss` | Code in a sentence, a block of code and its bar, the syntax colours |
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
 | `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
-| `_about.scss` | About page + portrait |
+| `_about.scss` | About: the hello and the portrait, a band per part (`layouts/about/single.html` stands each heading beside its text), the wall and its story at `#cobogo` |
 | `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the one hover, and the grid that stands a heading (a year, a kind of talk) beside its Entries. No page stylesheet restates any of it |
 | `_kit.scss` | The speaker kit: the facts as a two-column list, the two bios, the photos two to a row with their downloads |
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |

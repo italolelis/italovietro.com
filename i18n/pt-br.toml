@@ -149,6 +149,8 @@ other = "Os livros que eu entrego primeiro"
 other = "Menu"
 ["site.talk"]
 other = "Vamos conversar"
+["site.wall"]
+other = "Por que esses blocos?"
 ["site.home"]
 other = "Início"
 ["site.notFound"]
