@@ -21,7 +21,7 @@
 // one above the text on a narrow one. They are styled alike, as a quiet list: the
 // title in the kicker voice, the entries muted, and the one you are reading in the
 // Accent while the floating box tracks it, as the active item of a navigation is
-// (ADR-0001).
+// (ADR-0008).
 
 .toc-title {
     @include kicker;

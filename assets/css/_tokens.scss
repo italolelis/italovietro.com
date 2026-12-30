@@ -24,52 +24,53 @@
 // stylesheet, so every rule after it takes a token and never a literal. The one exception
 // is the syntax colours of a block of code (_values.scss, _code.scss).
 //
-// Every ratio below was measured against the real backgrounds (#fff and #292a2d), and
+// Every ratio below was measured against the real backgrounds (#f3efe9 and #211914), and
 // scripts/check-build.sh measures the pairs again from the compiled values, in both
 // modes, so a later edit cannot quietly take one under its threshold: 4.5:1 for text,
 // 3:1 for anything that is not.
 //
-//   token            what it is                           light      dark
-//   --paper          the page                             #fff       #292a2d
-//   --header         the header's own bar                 #f8f8f8    #252627
-//   --ink            body text                            #161209    #a9a9b3
-//   --heading        headlines                            #161209    #e7e5e4
-//   --muted          dates, labels, captions              #57534e    #a9a9b3
-//   --hairline       the faint divider under a heading    #f0f0f0    #363636
-//   --rule           a visible rule: a quote's bar        #d6d3d1    #4b4d52
-//   --accent         the Accent (ADR-0001)                #b45309    #f59e0b
-//   --accent-hover   the Accent, hovered                  #92400e    #fbbf24
-//   --accent-wash    the tint under a hovered Entry       6% accent  10% accent
-//   --selection      the wash behind selected text        22% accent 45% accent
-//   --selection-ink  text over a selection                #161209    #fff
-//   --entry-podcast  the podcast icon                     #9b59b6    #bb8fce
-//   --entry-panel    the panel icon                       #0f766e    #5eead4
-//   --ep-ink         the Episode pages' ink               #3d4f7a    #9db0e0
-//   --on-ink         text on a filled ink                 #fff       #1c1d20
-//   --ep-fill-1..4   the grey bands of an Episode figure  greys      greys
-//   --ep-lesson      the lesson box                       #f7f2e7    a white wash
-//   --ep-tip         the timeline's quote preview         #fffdf7    #34353a
-//   --ep-bar         a reader's guess, drawn as a bar     #78716c    #8a8c93
-//   --ep-paper       the timeline's ruler                 #efe7d4    #cfc5ae
-//   --ep-ruler-ink   the ink printed on that ruler        #3d4f7a    #3d4f7a
-//   --app-earthmarks the Earthmarks panel, its own sand  #eadcc4    #2b2620
-//   --app-bezel      the phone round an app's screen      #1c1916    #1c1916
-//   --plate-filter   how a watercolour plate is dimmed    none       brightness(0.9)
-//   --code-paper     behind code                          #f5f5f5    #272c34
-//   --code-ink       code                                 #161209    #e5bf78
-//   --code-bar       the bar over a block of code         #ededed    #20252b
-//   --code-bar-shut  the same bar, the block closed       #e1e1e1    #1a1d23
-//   --code-label     what is written on the bar           #9c9c9c    #b1b0b0
-//   --code-mark      a highlighted line of code           #dcdcdc    #1c2025
-//   --table-paper    a table                              #fff       #272c34
-//   --table-head     its first row                        #ededed    #20252b
-//   --table-line     the lines of it                      #e8e8e8    #1c2025
-//   --faint          the button to the top, a tag's count #a9a9b3    #5d5d5f
-//   --menu-divider   the line before the theme switch     #161209    #363636
-//   --page-number    a page of the archive                #bfbfbf    #bfbfbf
-//   --page-number-on the one you are on, or point at      #000       #fff
-//   --scrollbar      a scrollbar, and under the pointer   #87878d    #87878d
-//   --scrollbar-on                                        #a9a9b3    #a9a9b3
+//   token            what it is                            light      dark
+//   --paper          the page                              #f3efe9    #211914
+//   --header         the header's own bar                  #f3efe9    #211914
+//   --ink            body text                             #33261f    #f2e8de
+//   --heading        headlines                             #33261f    #f2e8de
+//   --muted          dates, labels, captions               #66554a    #c4b2a3
+//   --sand, --blush, --sage, --sky: the pastel grounds a panel is painted in
+//   --hairline       the faint divider under a heading     #e3d9cd    #3a2d25
+//   --rule           a visible rule: a quote's bar         #d3c6b8    #4a3b31
+//   --accent         the Accent (ADR-0008)                 #9b4021    #eca183
+//   --accent-hover   the Accent, hovered                   #7a2f16    #f7c3ad
+//   --accent-wash    the tint under a hovered Entry        7% accent  10% accent
+//   --selection      the wash behind selected text         22% accent 45% accent
+//   --selection-ink  text over a selection                 #33261f    #fff
+//   --entry-podcast  the podcast icon                      #8e4aa8    #bb8fce
+//   --entry-panel    the panel icon                        #0f766e    #5eead4
+//   --ep-ink         the Episode pages' ink                #3d4f7a    #9db0e0
+//   --on-ink         text on a filled ink                  #fff       #1c1d20
+//   --ep-fill-1..4   the sand bands of an Episode figure   sands      browns
+//   --ep-lesson      the lesson box                        #eed9cd    #46291f
+//   --ep-tip         the timeline's quote preview          #fbf8f3    #33271f
+//   --ep-bar         a reader's guess, drawn as a bar      #7d6a5c    #9a8575
+//   --ep-paper       the timeline's ruler                  #efe7d4    #cfc5ae
+//   --ep-ruler-ink   the ink printed on that ruler         #3d4f7a    #3d4f7a
+//   --app-earthmarks the Earthmarks panel, its own sand    #eadcc4    #2b2620
+//   --app-bezel      the phone round an app's screen       #1c1916    #1c1916
+//   --plate-filter   how a watercolour plate is dimmed     none       brightness(0.9)
+//   --code-paper     behind code                           #faf7f3    #2c221c
+//   --code-ink       code                                  #33261f    #e5bf78
+//   --code-bar       the bar over a block of code          #e9e0d5    #372a22
+//   --code-bar-shut  the same bar, the block closed        #ddd2c4    #1a130f
+//   --code-label     what is written on the bar            #66554a    #c4b2a3
+//   --code-mark      a highlighted line of code            #eee7de    #3a2d25
+//   --table-paper    a table                               #faf7f3    #2c221c
+//   --table-head     its first row                         #e9e0d5    #372a22
+//   --table-line     the lines of it                       #ddd2c4    #3a2d25
+//   --faint          the button to the top, a tag's count  #a8988a    #6b5a4d
+//   --menu-divider   the line before the theme switch      #d3c6b8    #4a3b31
+//   --page-number    a page of the archive                 #b3a496    #b3a496
+//   --page-number-on the one you are on, or point at       #33261f    #fff
+//   --scrollbar      a scrollbar, and under the pointer    #9a8878    #9a8878
+//   --scrollbar-on                                         #b3a496    #b3a496
 //
 // A token that does not change with the mode (--ep-ruler-ink, --app-bezel, --page-number, the
 // scrollbar's) is set on :root only,
@@ -80,36 +81,39 @@
 $ep-ink: #3d4f7a;
 
 // And so is the Accent, for the same reason: its washes are the Accent at an alpha.
-$accent: #b45309;
-$accent-dark: #f59e0b;
+$accent: #9b4021;
+$accent-dark: #eca183;
 
 // --- The page -------------------------------------------------------------
 //
 // The header, the body and every component read the same two, so they cannot disagree
 // about what the page is.
 :root {
-    --paper: #fff;
-    --header: #f8f8f8;
+    --paper: #f3efe9;
+    --header: #f3efe9;
 
     // --- Text ---------------------------------------------------------------
     //
-    // Three tiers: 18.67:1 for body text in light and 6.16:1 in dark, and a heading at
-    // 18.67:1 and 11.43:1. In light the body text is a near-black that is already the
-    // strongest thing on the page, so a heading takes the same value. Dark inverted
-    // that: headings took the body colour, so hierarchy rested on size alone and every
-    // page read flat. --heading is the brighter step above it, and the one place
-    // that is decided for every headline, the Greeting and the figure titles alike.
-    --ink: #161209;
-    --heading: #161209;
+    // Two tiers, warm: a brown near enough to black to read as ink, and a softer one. A
+    // headline takes the body's value in both modes, and stands out by its size and its
+    // face. Body text measures 12.75:1 on the page in light and 14.31:1 in dark.
+    --ink: #33261f;
+    --heading: #33261f;
 
-    // Warm neutrals, chosen to sit with the accent rather than against it. Not --faint,
-    // which measures 2.33:1 on white and 2.18:1 on the dark page and is for what is
-    // nearly decoration. In dark this is the body grey, on purpose: it was #a8a29e against
-    // #a9a9b3, a 1% difference that existed in the stylesheet and nowhere on the
-    // screen. The tier is carried there by size and weight, which is what was
-    // distinguishing metadata all along. Light keeps two values, where #57534e (7.63:1)
-    // against a near-black body is a difference you can see.
-    --muted: #57534e;
+    // 6.19:1 on the page in light and 8.44:1 in dark, and never under 5.21:1 on a ground.
+    // Not --faint, which is for what is nearly decoration.
+    --muted: #66554a;
+
+    // --- The grounds ---------------------------------------------------------
+    //
+    // The pastels a panel or a band of the page is painted in (ADR-0008). Chalky, and
+    // close in lightness, so none shouts and the terracotta stays the one strong colour.
+    // Body text, muted text and the Accent all sit on them, and the gate measures the
+    // twelve pairs in both modes.
+    --sand: #e9e0d5;
+    --blush: #eed9cd;
+    --sage: #dbe0d3;
+    --sky: #d9e2e3;
 
     // --- Lines --------------------------------------------------------------
     //
@@ -117,73 +121,71 @@ $accent-dark: #f59e0b;
     // seen. --hairline is the quiet one, under a heading that heads a list. --rule is the heavier one: the bar beside a quotation, the outline of a
     // box, the rule a figure sits between. The Episode pages and the blockquote had
     // each written this grey out and agreed by accident.
-    --hairline: #f0f0f0;
-    --rule: #d6d3d1;
+    --hairline: #e3d9cd;
+    --rule: #d3c6b8;
 
-    // --- The Accent (ADR-0001) ---------------------------------------------
+    // --- The Accent (ADR-0008) ---------------------------------------------
     //
-    // One token, so the roles it plays are countable: `var(--accent)` in the
-    // compiled stylesheet, and the gate pins how many there are. Amber/terracotta,
-    // replacing LoveIt's #2d96bd, which measured 3.38:1 on white. Hover is the
-    // same hue a step darker in light and lighter in dark. The wash is the accent at
-    // a low alpha, derived from it here rather than typed again, and stronger in dark
-    // where the same alpha reads fainter. Measured on white: 5.02:1 and 7.09:1; on the
-    // dark page 6.68:1 and 8.60:1, and on the headers (#f8f8f8, #252627), where the
-    // active nav item sits, 4.73:1 and 7.06:1.
+    // Terracotta, the colour of the clay. One token, so the roles it plays are countable:
+    // `var(--accent)` in the compiled stylesheet, and the gate pins how many there are.
+    // Hover is the same hue a step darker in light and lighter in dark. The wash is the
+    // accent at a low alpha, derived from it here rather than typed again, and stronger in
+    // dark where the same alpha reads fainter.
+    //
+    // It is a shade darker than the clay the wall is drawn in, because it is text: that
+    // clay (#a84826) measured 4.27:1 on --blush. This is 5.82:1 on the page in light and
+    // 8.23:1 in dark, and 4.90:1 and 5.97:1 on the ground where it is weakest.
     --accent: #{$accent};
-    --accent-hover: #92400e;
-    --accent-wash: #{rgba($accent, 0.06)};
+    --accent-hover: #7a2f16;
+    --accent-wash: #{rgba($accent, 0.07)};
 
     // Selected text. Measured as a composite, because a translucent background is only as
-    // readable as what it lands on: 22% amber over #fff resolves to #eed9c9, and 45% over
-    // #292a2d to #683c1d. The ink is 13.70:1 on the first and 9.32:1 on the second. It is
-    // not the dark body grey, which measures 4.00:1 there and misses AA: that is why this
-    // pair exists rather than letting the text keep whatever colour it had.
+    // readable as what it lands on: 22% over the light page resolves to #e0c9bd, and 45%
+    // over the dark one to #582b1a. The ink is 9.22:1 on the first and 11.83:1 on the second.
     --selection: #{rgba($accent, 0.22)};
-    --selection-ink: #161209;
+    --selection-ink: #33261f;
 
     // --- Entry types --------------------------------------------------------
     //
     // Talk, host and upcoming take the Accent. A podcast and a panel each keep a hue
     // of their own so the types stay tellable apart at a glance. These are icon
-    // colours, so the threshold is 3:1, and every value clears it: 4.67:1 and 5.42:1 for
-    // the podcast, 5.47:1 and 9.70:1 for the panel. Panel is teal
-    // rather than a fourth warm hue: it has to be separable from both the amber and
+    // colours, so the threshold is 3:1, and every value clears it: 4.96:1 and 6.54:1 for
+    // the podcast, 4.78:1 and 11.70:1 for the panel. Panel is teal
+    // rather than a fourth warm hue: it has to be separable from both the clay and
     // the purple, and the cool side of the wheel is the only place left that manages
     // both at icon size.
-    --entry-podcast: #9b59b6;
+    --entry-podcast: #8e4aa8;
     --entry-panel: #0f766e;
 
     // --- The Episode pages --------------------------------------------------
     //
     // One ink, the indigo the watercolours are painted in, so the furniture and the
-    // plates read as one set. The Accent keeps its roles (ADR-0001) and gains none
-    // here: a link on an Episode page is amber because it is a link, and nothing is
-    // amber for decoration. Everything else that marks something uses this.
-    --ep-ink: #{$ep-ink};
+    // plates read as one set. The Accent keeps its roles (ADR-0008) and gains none
+    // here: a link on an Episode page is terracotta because it is a link, and nothing is
+    // terracotta for decoration. Everything else that marks something uses this.
+    --ep-ink: #3d4f7a;
 
     // What goes on a solid fill of it, or of --heading: white on the light ink at
     // 8.08:1, near-black on the dark one at 7.80:1.
     --on-ink: #fff;
 
-    // The grey bands under their own labels in a figure: 12.5:1 and up for body text
-    // in light, 6.4:1 and up in dark, so telling them apart never rests on the fill.
-    --ep-fill-1: #e7e5e4;
-    --ep-fill-2: #d6d3d1;
-    --ep-fill-3: #cfcac4;
-    --ep-fill-4: #c4beb7;
+    // The sand bands under their own labels in a figure: 7.78:1 and up for body text
+    // in light, 7.53:1 and up in dark, so telling them apart never rests on the fill.
+    --ep-fill-1: #e9e0d5;
+    --ep-fill-2: #ddd2c4;
+    --ep-fill-3: #d3c6b8;
+    --ep-fill-4: #c9bbab;
 
-    // The one boxed element on the page. Body text on it measures 16.73:1 and the ink
-    // kicker 7.24:1. In dark it is a white wash on the page, composited to #333436:
-    // 5.35:1 for text, 5.77:1 for the kicker.
-    --ep-lesson: #f7f2e7;
+    // The one boxed element on the page, on the blush ground. Body text on it measures
+    // 10.74:1 and the ink kicker 5.94:1; in dark, 10.88:1 and 6.09:1.
+    --ep-lesson: #eed9cd;
 
-    // The timeline's quote preview. Body text on it: 18.36:1 in light, 9.74:1 in dark.
-    --ep-tip: #fffdf7;
+    // The timeline's quote preview. Body text on it: 13.79:1 in light, 11.98:1 in dark.
+    --ep-tip: #fbf8f3;
 
-    // The bar a reader's own guess draws, quieter than the answer's. 4.80:1 on the
-    // page in light, 4.27:1 in dark; it is a bar, not text, so 3:1 applies.
-    --ep-bar: #78716c;
+    // The bar a reader's own guess draws, quieter than the answer's. 4.48:1 on the
+    // page in light, 4.93:1 in dark; it is a bar, not text, so 3:1 applies.
+    --ep-bar: #7d6a5c;
 
     // The timeline's ruler is paper, like the plates: a physical object on the page,
     // in both themes, and the ink printed on it does not follow the mode. 6.56:1 on
@@ -198,7 +200,7 @@ $accent-dark: #f59e0b;
     //
     // One colour per app, the one its own site is painted in, so a panel looks like
     // what it opens. Earthmarks is its sand. On it, light then dark: --heading measures
-    // 13.8:1 and 11.9:1, --muted 5.6:1 and 6.4:1.
+    // 10.80:1 and 12.40:1, --muted 5.24:1 and 7.31:1.
     --app-earthmarks: #eadcc4;
 
     // The bezel round an app's screen: a phone is black in both modes.
@@ -206,31 +208,30 @@ $accent-dark: #f59e0b;
 
     // --- Code and tables ----------------------------------------------------
     //
-    // Code is the body ink in light, 17.13:1 on its paper: LoveIt's was a red (#e74c3c)
-    // that measured 3.50:1, under the 4.5:1 text needs, and is the colour of an error. The
-    // monospace face is what says it is code. In dark it is a sand, 8.06:1. The label
-    // on the bar is under its threshold in light, 2.35:1 on an open block's bar and 2.10:1
-    // on a closed one's (7.13:1 and 7.80:1 in dark); it is as it came from LoveIt.
-    --code-paper: #f5f5f5;
-    --code-ink: #161209;
-    --code-bar: #ededed;
-    --code-bar-shut: #e1e1e1;
-    --code-label: #9c9c9c;
-    --code-mark: #dcdcdc;
-    --table-paper: #fff;
-    --table-head: #ededed;
-    --table-line: #e8e8e8;
+    // Code is the body ink in light, 13.68:1 on its paper, which is a step lighter than the
+    // page so the syntax colours keep the contrast they had. The monospace face is what
+    // says it is code. In dark it is a sand, 8.91:1. The label on the bar is muted text:
+    // 5.43:1 on an open block's bar and 4.75:1 on a closed one's (6.75:1 and 8.95:1 in dark).
+    --code-paper: #faf7f3;
+    --code-ink: #33261f;
+    --code-bar: #e9e0d5;
+    --code-bar-shut: #ddd2c4;
+    --code-label: #66554a;
+    --code-mark: #eee7de;
+    --table-paper: #faf7f3;
+    --table-head: #e9e0d5;
+    --table-line: #ddd2c4;
 
     // --- Furniture ----------------------------------------------------------
     //
-    // As these came from LoveIt. --faint is 2.33:1 on white and 2.18:1 on the dark page, and
-    // a page number 1.84:1 and 7.80:1, so neither is for anything that has to be read.
-    --faint: #a9a9b3;
-    --menu-divider: #161209;
-    --page-number: #bfbfbf;
-    --page-number-on: #000;
-    --scrollbar: #87878d;
-    --scrollbar-on: #a9a9b3;
+    // --faint is 2.44:1 on the page in light and 2.63:1 in dark, and a page number is no
+    // stronger, so neither is for anything that has to be read.
+    --faint: #a8988a;
+    --menu-divider: #d3c6b8;
+    --page-number: #b3a496;
+    --page-number-on: #33261f;
+    --scrollbar: #9a8878;
+    --scrollbar-on: #b3a496;
 
     // Paper does not glow: a watercolour plate is dimmed a little in dark, so a white
     // sheet is not the brightest thing on a dark screen.
@@ -238,18 +239,23 @@ $accent-dark: #f59e0b;
 }
 
 [theme=dark] {
-    --paper: #292a2d;
-    --header: #252627;
+    --paper: #211914;
+    --header: #211914;
 
-    --ink: #a9a9b3;
-    --heading: #e7e5e4;
-    --muted: #a9a9b3;
+    --ink: #f2e8de;
+    --heading: #f2e8de;
+    --muted: #c4b2a3;
 
-    --hairline: #363636;
-    --rule: #4b4d52;
+    --sand: #2c221c;
+    --blush: #46291f;
+    --sage: #2d362b;
+    --sky: #26343a;
+
+    --hairline: #3a2d25;
+    --rule: #4a3b31;
 
     --accent: #{$accent-dark};
-    --accent-hover: #fbbf24;
+    --accent-hover: #f7c3ad;
     --accent-wash: #{rgba($accent-dark, 0.1)};
     --selection: #{rgba($accent, 0.45)};
     --selection-ink: #fff;
@@ -259,29 +265,29 @@ $accent-dark: #f59e0b;
 
     --ep-ink: #9db0e0;
     --on-ink: #1c1d20;
-    --ep-fill-1: #3a3b40;
-    --ep-fill-2: #44464b;
-    --ep-fill-3: #4e5056;
-    --ep-fill-4: #575a60;
-    --ep-lesson: #{rgba(#fff, 0.045)};
-    --ep-tip: #34353a;
-    --ep-bar: #8a8c93;
+    --ep-fill-1: #33271f;
+    --ep-fill-2: #3e3027;
+    --ep-fill-3: #4a3b31;
+    --ep-fill-4: #564539;
+    --ep-lesson: #46291f;
+    --ep-tip: #33271f;
+    --ep-bar: #9a8575;
     --ep-paper: #cfc5ae;
 
     --app-earthmarks: #2b2620;
 
-    --code-paper: #272c34;
+    --code-paper: #2c221c;
     --code-ink: #e5bf78;
-    --code-bar: #20252b;
-    --code-bar-shut: #1a1d23;
-    --code-label: #b1b0b0;
-    --code-mark: #1c2025;
-    --table-paper: #272c34;
-    --table-head: #20252b;
-    --table-line: #1c2025;
+    --code-bar: #372a22;
+    --code-bar-shut: #1a130f;
+    --code-label: #c4b2a3;
+    --code-mark: #3a2d25;
+    --table-paper: #2c221c;
+    --table-head: #372a22;
+    --table-line: #3a2d25;
 
-    --faint: #5d5d5f;
-    --menu-divider: #363636;
+    --faint: #6b5a4d;
+    --menu-divider: #4a3b31;
     --page-number-on: #fff;
 
     --plate-filter: brightness(0.9);

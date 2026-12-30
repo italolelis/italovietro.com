@@ -33,7 +33,7 @@ One item in one of the lists: a book, newsletter or podcast on the reading list;
 _Avoid_: Item, card, row, listing, description (the optional part is the note)
 
 **Accent**:
-The amber that marks links, link hover, pagination, the active navigation item and selected text. Five roles, deliberately counted — see [ADR-0001](./docs/adr/0001-amber-accent-colour.md). It does not mark section headings.
+The terracotta that marks links, link hover, pagination, the active navigation item and selected text. Five roles, deliberately counted — see [ADR-0008](./docs/adr/0008-the-cobogo-look.md). It does not mark section headings.
 _Avoid_: Brand colour, primary colour, highlight
 
 **Featured**:

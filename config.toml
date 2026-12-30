@@ -58,7 +58,7 @@ enableEmoji = true
       [languages.en.params.app]
         title = "Italo Vietro"
         svgFavicon = "/images/logo.svg"
-        themeColor = "#ffffff"
+        themeColor = "#f3efe9"
         iconColor = "#5bbad5"
         tileColor = "#da532c"
       # Home page config
@@ -138,7 +138,7 @@ enableEmoji = true
       [languages.pt-br.params.app]
         title = "Italo Vietro"
         svgFavicon = "/images/logo.svg"
-        themeColor = "#ffffff"
+        themeColor = "#f3efe9"
         iconColor = "#5bbad5"
         tileColor = "#da532c"
       # See the en block above: the page is layouts/index.html, and the Greeting is
