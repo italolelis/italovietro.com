@@ -24,7 +24,8 @@ italovietro.com/
 ├── assets/
 │   ├── css/                     # 10 SCSS partials, see below
 │   ├── images/                  # logo.svg, the Plates; the portrait is the speaker kit's headshot
-│   ├── js/site.js               # every page: the phone menu's aria-expanded, and Escape
+│   ├── js/site.js               # every page: the theme switch, the phone menu, what moves on scroll
+│   ├── js/post.js               # a post: the Contents box, and code that opens and copies
 │   ├── js/kit.js                # the speaker kit's copy buttons
 │   ├── js/episode.js            # the episode page's timeline; no dependencies
 │   └── music/

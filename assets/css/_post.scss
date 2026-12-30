@@ -22,7 +22,7 @@
 
 // --- The Contents box ------------------------------------------------------
 //
-// The theme's script moves one list between two boxes by the width of the window: a
+// assets/js/post.js moves one list between two boxes by the width of the window: a
 // floating one in the margin beside the article on a wide screen, and a collapsible
 // one above the text on a narrow one. They are styled alike, as a quiet list: the
 // title in the kicker voice, the entries muted, and the one you are reading in the
@@ -95,6 +95,12 @@
     line-height: 1.4;
     background: none;
     color: var(--muted);
+    // A button, so it opens from a keyboard, without a button's look.
+    width: 100%;
+    border: 0;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .single #toc-static .toc-content {

@@ -1,5 +1,5 @@
-{{- /* Mirrors themes/LoveIt/layouts/partials/head/link.html without Font Awesome: the icons are
-       inline (partials/icon.html). */ -}}
+{{- /* Mirrors themes/LoveIt/layouts/partials/head/link.html without Font Awesome (the icons are
+       inline, partials/icon.html) and animate.css (_motion.scss). */ -}}
 {{- $cdn := .Scratch.Get "cdn" | default dict -}}
 {{- $fingerprint := .Scratch.Get "fingerprint" -}}
 
@@ -35,9 +35,4 @@
 {{- $options := dict "Source" "css/style.scss" "Fingerprint" $fingerprint -}}
 {{- $toCSS := dict "targetPath" "css/style.min.css" "outputStyle" "compressed" "enableSourceMap" true -}}
 {{- $options = dict "Context" . "ToCSS" $toCSS | merge $options -}}
-{{- partial "plugin/style.html" $options -}}
-
-{{- /* Animate.css */ -}}
-{{- $source := $cdn.animateCSS | default "lib/animate/animate.min.css" -}}
-{{- $options := dict "Source" $source "Fingerprint" $fingerprint "Preload" true -}}
 {{- partial "plugin/style.html" $options -}}

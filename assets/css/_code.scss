@@ -1,0 +1,22 @@
+// The bar over a block of code (layouts/_default/_markup/render-codeblock.html). Its title
+// and its copy button are buttons, so they can be reached and pressed from a keyboard;
+// LoveIt's were spans. This takes a button's own look off them.
+.code-header .code-title,
+.code-header .copy {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.code-header .code-status {
+    flex: none;
+    font-size: $text-caption;
+}
+
+.code-header .code-status:not(:empty) {
+    padding: 0 0.4rem;
+}

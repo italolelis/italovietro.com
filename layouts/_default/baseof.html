@@ -41,12 +41,6 @@
             </a>
         </div>
 
-        {{- /* Load JavaScript scripts and CSS */ -}}
-        {{- partial "assets.html" . -}}
-        {{- /* Ours, after the theme's: the phone menu's state for assistive technology. */ -}}
-        {{- with resources.Get "js/site.js" }}
-        {{- $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint "sha256" }}
-        <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
-        {{- end }}
+        {{- partial "assets.html" . }}
     </body>
 </html>

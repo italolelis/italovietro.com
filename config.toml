@@ -327,7 +327,7 @@ ignoreLogs = ['shortcode-twitter-getremote']
   # Set-Cookie header, and document.cookie appears nowhere in the built output.
   # Vercel Web Analytics and Speed Insights are cookieless and collect no PII.
   #
-  # The only client-side storage left is localStorage in the theme's JS, holding
+  # The only client-side storage left is localStorage in assets/js/site.js, holding
   # the light/dark preference the visitor set themselves.
   #
   # Disabling this also drops two third-party requests to jsDelivr for the

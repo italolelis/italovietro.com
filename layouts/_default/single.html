@@ -1,0 +1,19 @@
+{{- /* A plain page: a title and what is written under it. The reading list is one; a page
+       with a shape of its own has its own layout. */ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    <div class="page single special">
+        <h1 class="single-title title-arrives">
+            {{- .Title -}}
+        </h1>
+
+        {{- with .Params.subtitle -}}
+            <h2 class="single-subtitle">{{ . }}</h2>
+        {{- end -}}
+
+        <div class="content" id="content">
+            {{- .Content -}}
+        </div>
+    </div>
+{{- end -}}

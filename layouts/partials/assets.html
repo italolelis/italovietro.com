@@ -1,18 +1,12 @@
 {{- /*
-    The scripts at the foot of every page. Mirrors themes/LoveIt/layouts/partials/assets.html,
-    cut down to what the site uses: LoveIt's also loads lazysizes on every page and, where
-    a post asks, lightGallery, and has branches for search, maps, maths, diagrams, music
-    and a cookie banner.
-
-    clipboard is a library of LoveIt's, and theme.js its script. `window.config`
-    is what theme.js reads its settings from, and it must be an object: null stopped every
-    line of it, the phone menu included (see partials/init.html).
+    The scripts at the foot of every page: ours, and Vercel's (partials/plugin/analytics.html).
+    No library (ADR-0007). An Episode page and the speaker kit add their own.
 */ -}}
-{{- with resources.Get "lib/clipboard/clipboard.min.js" | fingerprint "sha256" }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{- end }}
-<script>window.config={};</script>
-{{- with resources.Get "js/theme.js" | minify | fingerprint "sha256" }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-{{- end }}
-{{ partial "plugin/analytics.html" . -}}
+{{- $scripts := slice "js/site.js" -}}
+{{- if and .IsPage (eq .Type "posts") -}}{{- $scripts = $scripts | append "js/post.js" -}}{{- end -}}
+{{- range $scripts -}}
+    {{- with resources.Get . | js.Build (dict "minify" true "target" "es2020") | fingerprint "sha256" }}
+        <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{- end -}}
+{{- end -}}
+{{- partial "plugin/analytics.html" . -}}
