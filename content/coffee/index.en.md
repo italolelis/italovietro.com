@@ -11,17 +11,18 @@ morning:
   alt: "A white Meraki espresso machine with its grinder on a wooden worktop, next to a portafilter, a tamper and a knock box."
 afternoon:
   heading: "In the afternoon, a V60"
-  text: "If I have at least fifteen minutes, I like to brew a V60 in my Origami cone. The recipe is simple, and it makes a great cup."
+  text: "If I have at least fifteen minutes, I like to brew a V60 in my Origami cone. I follow [The Barn’s recipe](https://thebarn.de/blogs/the-barn-blog/v60-drip). It’s simple, and it makes a great cup."
   recipe:
     - name: "Coffee"
       value: "14 g, ground on my Porlex Mini"
     - name: "Water"
-      value: "200 g"
+      value: "250 g, at 94 °C"
     - name: "Time"
-      value: "Under 2:30"
-  # The brew, drawn as a bar: the bloom, then the pours (_coffee.scss has their widths).
-  steps: ["Bloom", "1st pour", "2nd pour", "3rd pour"]
-  marks: ["40 g in 30 seconds", "Three pours, up to 200 g", "Done before 2:30"]
+      value: "About 2:30"
+  # The brew, drawn as a bar: the bloom, then what the scale says after
+  # each pour (_coffee.scss has their widths).
+  steps: ["Bloom", "100 g", "150 g", "200 g", "250 g"]
+  marks: ["40 g, until 0:30", "Pour up to each mark, once the water is almost down to the coffee", "Done at about 2:30"]
 gear:
   heading: "Far too many accessories"
   text: "I have a crazy amount of accessories that I probably don’t need, but I like to have them. There’s also an AeroPress, a moka pot, and an OutIn for espresso on the go."

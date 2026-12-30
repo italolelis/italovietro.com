@@ -11,17 +11,18 @@ morning:
   alt: "Uma máquina de espresso Meraki branca com moedor, numa bancada de madeira, ao lado de um porta-filtro, um tamper e uma caixa de borra."
 afternoon:
   heading: "À tarde, um V60"
-  text: "Se eu tenho pelo menos quinze minutos, gosto de preparar um V60 no meu cone da Origami. A receita é simples, e o café fica ótimo."
+  text: "Se eu tenho pelo menos quinze minutos, gosto de preparar um V60 no meu cone da Origami. Sigo a [receita da The Barn (em inglês)](https://thebarn.de/blogs/the-barn-blog/v60-drip). É simples, e o café fica ótimo."
   recipe:
     - name: "Café"
       value: "14 g, moído no Porlex Mini"
     - name: "Água"
-      value: "200 g"
+      value: "250 g, a 94 °C"
     - name: "Tempo"
-      value: "Menos de 2:30"
-  # The brew, drawn as a bar: the bloom, then the pours (_coffee.scss has their widths).
-  steps: ["Bloom", "1º despejo", "2º despejo", "3º despejo"]
-  marks: ["40 g em 30 segundos", "Três despejos até 200 g", "Pronto antes de 2:30"]
+      value: "Cerca de 2:30"
+  # The brew, drawn as a bar: the bloom, then what the scale says after
+  # each pour (_coffee.scss has their widths).
+  steps: ["Bloom", "100 g", "150 g", "200 g", "250 g"]
+  marks: ["40 g, até 0:30", "Despeje até cada marca, quando a água estiver quase no nível do café", "Pronto em uns 2:30"]
 gear:
   heading: "Acessórios demais"
   text: "Tenho uma quantidade absurda de acessórios de que provavelmente não preciso, mas gosto de ter. Também tenho uma AeroPress, uma moka e uma OutIn, que faz espresso em qualquer lugar."

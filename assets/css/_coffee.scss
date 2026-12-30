@@ -34,10 +34,14 @@
     margin: 1rem 0 0;
 }
 
+.brew__text a {
+    color: var(--accent);
+}
+
 // --- The V60 --------------------------------------------------------------
 //
 // The recipe, and under it the brew as a bar, as long as it takes: thirty seconds of bloom
-// and three pours of about forty.
+// and four pours that share the two minutes after it.
 .brew {
     @include wide;
     display: grid;
@@ -77,7 +81,7 @@
 }
 
 .brew__steps {
-    grid-template-columns: 30fr 40fr 40fr 40fr;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     margin: 3.25rem 0 0;
     padding: 0;
     list-style: none;
@@ -100,7 +104,7 @@
 }
 
 .brew__marks {
-    grid-template-columns: 30fr 80fr 40fr;
+    grid-template-columns: 1fr 3fr 1fr;
     margin-top: 0.75rem;
 
     p {
@@ -139,9 +143,14 @@
             height: 5.25rem;
             min-width: 0;
             padding: 0.625rem clamp(0.375rem, 2.4vw, 0.625rem);
-            font-size: clamp(0.8rem, 3.9vw, 0.9375rem); // "3º despejo" in a fifth of 320px
+            font-size: clamp(0.8rem, 3.9vw, 0.9375rem);
             line-height: 1.2;
         }
+    }
+
+    .brew__marks {
+        grid-template-columns: 1fr 2fr 1fr;
+        column-gap: 1rem;
     }
 
     .brew__marks p {

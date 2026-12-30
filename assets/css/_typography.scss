@@ -407,6 +407,7 @@ $measure: 800px;
 // link sits inside a sentence: an Entry's title, a list of links and the furniture
 // say what they are by where they are, and keep no line.
 .single .content > p a,
+.single .brew__text p a,
 .single .content > ul li a,
 .single .content > ol li a,
 .single .content blockquote a,

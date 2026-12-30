@@ -2066,6 +2066,10 @@ for page in "$EN_COFFEE" "$PT_COFFEE"; do
         contains "$page" "href=https://$shop/" "${page#"$PUBLIC"/} links to $shop"
     done
 done
+for page in "$EN_COFFEE" "$PT_COFFEE"; do
+    contains "$page" 'href=https://thebarn.de/blogs/the-barn-blog/v60-drip' "${page#"$PUBLIC"/} says whose V60 recipe it is"
+    matches "$page" '<ol class=brew__steps>(<li>[^<]+</li>){5}</ol>' 'and draws its bloom and four pours'
+done
 # A photo of a home says where it was taken, if it is let: no EXIF or XMP in these.
 for photo in "$PUBLIC"/homelab/*.webp "$PUBLIC"/coffee/*.webp; do
     if grep -qaE 'EXIF|XMP |<x:xmpmeta' "$photo"; then bad "${photo##*/} carries metadata"; else ok "${photo##*/} carries no metadata"; fi

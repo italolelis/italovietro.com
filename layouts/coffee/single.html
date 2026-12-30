@@ -16,7 +16,7 @@
         {{- with .Params.afternoon }}
         <section class="band band--sky">
             <div class="brew">
-                <div class="brew__text"><h2>{{ .heading }}</h2><p>{{ .text }}</p></div>
+                <div class="brew__text"><h2>{{ .heading }}</h2><p>{{ .text | markdownify }}</p></div>
                 <dl class="brew__recipe">
                     {{- range .recipe }}
                     <div><dt>{{ .name }}</dt><dd>{{ .value }}</dd></div>
