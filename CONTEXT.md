@@ -79,6 +79,10 @@ _Avoid_: Imprint, legal notice, legal page, about the publisher
 The reader's choice of light or dark. It follows the system until they press the switch in the header, and is remembered in their browser. The word does not mean a Hugo theme: the one this site was built on is called LoveIt, by name -- see [ADR-0007](./docs/adr/0007-the-site-owns-its-templates.md). Older comments say "the theme" for LoveIt; they change as its code goes.
 _Avoid_: Mode, colour scheme, skin; "the theme" for LoveIt
 
+**Band**:
+A part of a page as wide as the window, on one of the pastel grounds or on the page itself, its heading at the left and its text beside it. About, Homelab and Coffee are made of them.
+_Avoid_: Row, strip, hero, block
+
 **Cobogó**:
 The wall of pierced clay Blocks beside the top of a page, and the look named after it. A cobogó is a Brazilian building block, invented in Recife in 1929, that lets light and air through a wall. Decoration, hidden from assistive technology. See [ADR-0008](./docs/adr/0008-the-cobogo-look.md).
 _Avoid_: Pattern, hero image, tiles, banner

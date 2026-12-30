@@ -543,8 +543,8 @@ text_has "$EN_ABOUT" 'When I&rsquo;m not thinking about distributed systems, you
 text_has "$PT_ABOUT" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
 # The wall's story: at the foot of About, and one link to it in every footer (ADR-0008).
 for f in "$EN_ABOUT" "$PT_ABOUT"; do
-    in_order "$f" '<section class="about__part about__part--wall">.*<svg class="cobogo".*<h2 id=cobogo>.*<em>cobogó</em>.*1929.*</section></div></main>' "About ends on where the wall comes from (${f#"$PUBLIC"/})"
-    occurs "$f" '<section class=about__part>' 4 'after the people, the teams, the systems and the rest of life'
+    in_order "$f" '<section class="band band--sand band--wall">.*<svg class="cobogo".*<h2 id=cobogo>.*<em>cobogó</em>.*1929.*</section></div></main>' "About ends on where the wall comes from (${f#"$PUBLIC"/})"
+    occurs "$f" 'class=band__head>' 5 'after the people, the teams, the systems and the rest of life'
     absent_from "$f" 'class=content><h2' 'and every heading stands beside its text'
 done
 contains "$EN_POST" '<a href=/about/#cobogo>Why the clay blocks?</a>' 'the footer links to it'
@@ -2017,6 +2017,47 @@ rule_sets '\.menu-item' 'min-height:2\.75rem' 'each is as tall as a thumb'
 matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hreflang=pt-BR title=Português aria-label="PT, Português">PT</a>' 'the en page links to the Portuguese one, by name'
 matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en title=English aria-label="EN, English">EN</a>' 'and back'
 
+# The homelab and the coffee (ADR-0008): in both languages, reached from the home page and
+# from About, not from the menu. The homelab page is written for the public, so what is
+# checked is what a page like it gives away by accident: an address, an internal host name,
+# a version. The names themselves are not listed here, where they would be published too.
+echo 'Homelab and Coffee'
+EN_LAB="$PUBLIC/homelab/index.html"; PT_LAB="$PUBLIC/pt-br/homelab/index.html"
+EN_COFFEE="$PUBLIC/coffee/index.html"; PT_COFFEE="$PUBLIC/pt-br/cafe/index.html"
+wall "$EN_LAB" 'fill-rule="evenodd" d="M14 12' 'Homelab'
+wall "$PT_LAB" 'fill-rule="evenodd" d="M14 12' 'Homelab, in Portuguese,'
+wall "$EN_COFFEE" '<ellipse cx="50" cy="50" rx="30"' 'Coffee'
+wall "$PT_COFFEE" '<ellipse cx="50" cy="50" rx="30"' 'Coffee, in Portuguese,'
+for page in "$EN_HOME" "$EN_ABOUT"; do
+    contains "$page" 'href=/homelab/' "${page#"$PUBLIC"/} leads to the homelab"
+    contains "$page" 'href=/coffee/' 'and to the coffee'
+done
+for page in "$PT_HOME" "$PT_ABOUT"; do
+    contains "$page" 'href=/pt-br/homelab/' "${page#"$PUBLIC"/} leads to the homelab"
+    contains "$page" 'href=/pt-br/cafe/' 'and to the coffee'
+done
+for page in "$EN_LAB" "$PT_LAB"; do
+    name=${page#"$PUBLIC"/}
+    # What a reader gets: the page's own part, without its tags, scripts and drawings.
+    words=$(tr -d '\n' < "$page" | sed -E 's#.*<main[^>]*>##; s#</main>.*##; s#<svg.*</svg>##; s#<[^>]*># #g')
+    if [ "${#words}" -lt 1000 ]; then
+        bad "$name: found its words to check (${#words} characters)"
+    else
+        leak=$(grep -oiE '\b[0-9]{1,3}(\.[0-9]{1,3}){3}\b|\b[a-z0-9-]+\.(local|lan|home|internal|arpa)\b|\bv?[0-9]+\.[0-9]+\.[0-9]+\b|\bport [0-9]+|([0-9a-f]{2}:){5}[0-9a-f]{2}' <<<"$words" | sort -u || true)
+        if [ -z "$leak" ]; then ok "$name: no address, internal name, port or version"; else bad "$name gives away: $(echo $leak)"; fi
+    fi
+    far=$(tr -d '\n' < "$page" | sed -E 's#.*<main[^>]*>##; s#</main>.*##' | grep -oE 'href="?https?://[^/" >]+' | sed -E 's#.*//##' | sort -u | grep -vxF 'github.com' || true)
+    if [ -z "$far" ]; then ok "$name: links out to GitHub and nowhere else"; else bad "$name: links out to $(echo $far)"; fi
+    occurs "$page" 'style=--at:' 4 "$name: four machines named beside the photo"
+done
+for page in "$EN_LAB" "$PT_LAB" "$EN_COFFEE" "$PT_COFFEE"; do
+    matches "$page" '<img src=[^ ]+\.webp srcset="[^"]+ 560w, [^"]+" sizes=[^>]*alt="[^"]{40,}"' "${page#"$PUBLIC"/}: its photo is sized, and described"
+done
+# A photo of a home says where it was taken, if it is let: no EXIF or XMP in these.
+for photo in "$PUBLIC"/homelab/*.webp "$PUBLIC"/coffee/*.webp; do
+    if grep -qaE 'EXIF|XMP |<x:xmpmeta' "$photo"; then bad "${photo##*/} carries metadata"; else ok "${photo##*/} carries no metadata"; fi
+done
+
 # The frame (ADR-0008): the header, the top of a page and the footer line up on one
 # container, a section opens beside a wall of its own Block, and every page ends on how to
 # reach Italo.
@@ -2044,6 +2085,7 @@ for page in "$EN_POST" "$EN_ARCHIVE" "$EN_APPS"; do
     in_order "$page" '<footer class=footer>.*<h2 class=footer-title>Come and talk</h2>.*href=mailto:me@italovietro.com.*href=/speaking/kit/' "${page#"$PUBLIC"/}: the footer says how to book a talk"
 done
 in_order "$PT_ARCHIVE" '<footer class=footer>.*<h2 class=footer-title>Vamos conversar</h2>.*href=mailto:me@italovietro.com.*href=/pt-br/palestras/kit/' 'in Portuguese too'
+for ground in blush sage sand; do contrast_of ink "$ground" 4.5 "text reads on a $ground band"; done
 contrast_of on-clay clay 4.5 'white reads on the clay of the footer'
 rule_sets '\.single \.content>p a' 'text-decoration:underline' 'a link in a sentence is underlined, not told by hue alone (1.09:1 in dark)'
 absent_from "$CSS" '#e74c3c' 'code is not the red of the theme, 3.50:1 on its own background'

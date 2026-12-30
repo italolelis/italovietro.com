@@ -2,12 +2,7 @@
 // About page
 // ==============================
 //
-// layouts/about/single.html: the hello, then a band for each part, its heading at the left
-// and its text beside it.
-
-.about .content {
-    margin: 0;
-}
+// The hello and the portrait. The rest of the page is bands (_band.scss).
 
 .about__hello {
     @include wide;
@@ -25,73 +20,6 @@
 
     p {
         margin: 0;
-    }
-}
-
-.about__part {
-    padding: 4rem 0;
-}
-
-// The grounds take turns: blush, the page, sage, the page, and sand under the wall.
-.about__part:nth-of-type(1) {
-    background: var(--blush);
-}
-
-.about__part:nth-of-type(3) {
-    background: var(--sage);
-}
-
-.about__part--wall {
-    background: var(--sand);
-}
-
-.about__in {
-    @include wide;
-    display: grid;
-    grid-template-columns: 1fr 1.7fr;
-    gap: 1.5rem 4rem;
-}
-
-// The heading stays in view while its text goes by.
-.about__head {
-    position: sticky;
-    top: 1.75rem;
-    align-self: start;
-}
-
-.about__head h2 {
-    @include title;
-    margin: 0;
-}
-
-.about__part .content > :last-child {
-    margin-bottom: 0;
-}
-
-// The wall takes the heading's place, and the heading goes over the text.
-.about__part--wall .about__in {
-    grid-template-rows: auto 1fr;
-    row-gap: 1rem;
-}
-
-.about__part--wall .about__head {
-    position: static;
-    grid-column: 2;
-}
-
-.about__part--wall .content {
-    grid-column: 2;
-}
-
-.about__wall {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    align-self: center;
-    border-radius: 16px;
-    overflow: hidden;
-
-    .cobogo {
-        height: auto;
     }
 }
 
@@ -133,24 +61,5 @@
             row-gap: 1.5rem;
             font-size: 1.1875rem;
         }
-    }
-
-    .about__part {
-        padding: 3rem 0;
-    }
-
-    .about__in {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .about__head {
-        position: static;
-    }
-
-    .about__part--wall .about__head,
-    .about__part--wall .content,
-    .about__wall {
-        grid-column: 1;
-        grid-row: auto;
     }
 }

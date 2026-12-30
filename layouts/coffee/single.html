@@ -1,0 +1,40 @@
+{{- /* The coffee: the morning's espresso, the afternoon's V60 with its recipe drawn as a bar,
+       the gear; then the Markdown body as bands. The first three are front matter. */ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
+    <div class="single banded coffee">
+        {{- with .Params.morning }}
+        <section class="band">
+            <div class="beside">
+                <div><h2>{{ .heading }}</h2><p>{{ .text }}</p></div>
+                {{ partial "photo.html" (dict "page" $ "src" .photo "alt" .alt) }}
+            </div>
+        </section>
+        {{- end }}
+        {{- with .Params.afternoon }}
+        <section class="band band--sky">
+            <div class="brew">
+                <div class="brew__text"><h2>{{ .heading }}</h2><p>{{ .text }}</p></div>
+                <dl class="brew__recipe">
+                    {{- range .recipe }}
+                    <div><dt>{{ .name }}</dt><dd>{{ .value }}</dd></div>
+                    {{- end }}
+                </dl>
+                <ol class="brew__steps">{{ range .steps }}<li>{{ . }}</li>{{ end }}</ol>
+                <div class="brew__marks">{{ range .marks }}<p>{{ . }}</p>{{ end }}</div>
+            </div>
+        </section>
+        {{- end }}
+        {{- with .Params.gear }}
+        <section class="band">
+            <div class="beside beside--left">
+                <div><h2>{{ .heading }}</h2><p>{{ .text }}</p></div>
+                {{ partial "photo.html" (dict "page" $ "src" .photo "alt" .alt "lazy" true) }}
+            </div>
+        </section>
+        {{- end }}
+        {{- partial "bands.html" (dict "page" . "html" .Content "grounds" (slice "blush" "" "sage")) }}
+    </div>
+{{- end -}}
