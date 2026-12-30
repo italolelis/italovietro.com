@@ -965,9 +965,9 @@ for page in "${MASTHEAD_POSTS[@]}" "${MASTHEAD_EPISODES[@]}"; do
     absent_from "$page" 'Updated on' "$name: nor the theme's Updated on line"
     # Sharing is part of the product (ADR-0005), so it stays, on a post and on an
     # Episode page alike.
-    contains "$page" 'data-sharer=x' "$name: the share links are kept (X)"
-    contains "$page" 'data-sharer=facebook' "$name: and Facebook"
-    contains "$page" 'data-sharer=hackernews' "$name: and Hacker News"
+    contains "$page" 'href="https://x.com/intent/tweet?text=' "$name: the share links are kept (X)"
+    contains "$page" 'https://www.facebook.com/sharer/sharer.php?u=https' "$name: and Facebook"
+    contains "$page" 'https://news.ycombinator.com/submitlink?t=' "$name: and Hacker News"
 done
 
 # The dates in a list of Entries are written out in the page's language. The archive's
@@ -1229,25 +1229,28 @@ occurs "$PT_ABOUT" 'menu-item active' 2 'and in pt-br too'
 rule_sets '\.archive \.group-title' 'color:var\(--muted\)' 'archive year headings stay muted rather than accented'
 rule_lacks '\.single \.content h2' 'color:var\(--accent' 'section headings stay uncoloured'
 
-# Line and Weibo were theme defaults, not choices, and neither is plausible for a
-# readership reading in English and Portuguese.
-echo 'Share buttons'
-contains "$EN_POST" 'data-sharer=linkedin' 'LinkedIn is offered: it is where organisers and peers pass a link on'
-nowhere 'href="https://t.me/' 'Telegram is offered on no page: a default of the theme, not a choice'
+# Four networks, and no fifth: LoveIt's bumps kept switching on others nobody chose
+# (partials/single/share.html).
+echo 'Share links'
+matches "$EN_POST" 'href="?https://www\.linkedin\.com/sharing/share-offsite/\?url=https' 'LinkedIn is offered: it is where organisers and peers pass a link on'
+matches "$EN_POST" 'class=post-share__links>(<a [^>]*><svg [^>]*><path [^>]*></svg></a>){4}</span>' 'four networks are offered, each an icon'
+occurs "$EN_POST" 'aria-label="Share on ' 4 'and each says which it is'
+occurs "$PUBLIC/pt-br/cto-reading-list-3/index.html" 'aria-label="Compartilhe em ' 4 'in Portuguese too'
+nowhere 'data-sharer' 'none waits for a script'
 rule_sets '\.post-share__links a' 'min-height:2\.75rem' 'a share link is as tall as a thumb'
-contains "$EN_POST" 'data-sharer=x' 'the Twitter button is still offered, under its new name'
-contains "$EN_POST" 'data-sharer=facebook' 'Facebook is still offered'
-contains "$EN_POST" 'data-sharer=hackernews' 'Hacker News is still offered'
-nowhere 'data-sharer=line ' 'Line is offered on no page'
-nowhere 'data-sharer=weibo ' 'Weibo is offered on no page'
-# The 2025 theme bump switched these two on by default, which is how Line and Weibo
-# got here in the first place.
-nowhere 'data-sharer=threads ' 'Threads arrived with a theme bump and is off'
-nowhere 'data-sharer=diaspora ' 'so did Diaspora'
+
+# The icons are inline, and only the ones a page shows.
+echo 'Icons'
+fonts=$(find "$PUBLIC" -path '*fontawesome*' -o -name '*.woff*' -o -name '*.ttf' | head -1)
+if [ -z "$fonts" ]; then ok 'no icon font is published'; else bad "no icon font is published ($fonts)"; fi
+bare=$(grep -rlE --include='*.html' 'class="?[^">]*\bfa[srb]? fa-|<i class' "$PUBLIC" || true)
+if [ -z "$bare" ]; then ok 'no page asks for one'; else bad "no page asks for one: $(echo $bare)"; fi
+occurs "$EN_HOME" 'icon icon--theme' 2 'the theme switch has its icon, in both headers'
+contains "$PUBLIC/licenses.txt" 'Font Awesome Free' 'whoever drew them is credited'
 
 echo 'Reading list'
 nowhere '[Book Title]' 'the placeholder entry appears nowhere'
-absent_from "$EN_READING" 'fa-star' 'no star ratings remain'
+absent_from "$EN_READING" 'icon--star' 'no star ratings remain'
 absent_from "$EN_READING" '<h4' 'entry titles are h3, leaving no gap in the heading outline'
 contains "$EN_READING" 'Start Here' 'en has the featured section'
 contains "$PT_READING" 'Comece por aqui' 'pt-br has the featured section, translated'
@@ -1343,7 +1346,7 @@ absent_from "$PT_SPEAKING" '>Event<' 'pt-br has no English Event'
 for page in "$EN_SPEAKING" "$PT_SPEAKING"; do
     if grep -qF 'entry--upcoming' "$page"; then
         in_order "$page" '<h2 class=upcoming-title>[^<]+</h2><div class="entry entry--upcoming">' "an Upcoming heading opens its Entries (${page#"$PUBLIC"/})"
-        contains "$page" 'fa-calendar-day' 'and each carries the calendar icon'
+        contains "$page" 'icon--calendar-day' 'and each carries the calendar icon'
     else
         absent_from "$page" 'upcoming-title' "with nothing upcoming there is no heading either (${page#"$PUBLIC"/})"
     fi
@@ -1852,7 +1855,6 @@ echo 'No third-party asset hosts'
 nowhere 'cdn.jsdelivr.net' 'nothing loads from jsDelivr'
 nowhere 'cdnjs.cloudflare.com' 'nothing loads from cdnjs'
 nowhere 'unpkg.com' 'nothing loads from unpkg'
-contains "$EN_HOME" '/lib/fontawesome-free/' 'icon CSS is served from this origin'
 # TypeIt used to type the tagline in and is now off in both languages, so the
 # assertion flips: it guards that no typing script comes back rather than that it
 # is self-hosted. The tagline is the first line above the fold and should be there

@@ -42,7 +42,7 @@
 
     {{- /* The body, through the same pass the theme gives any page's content, split at
            its first heading: what is above it is the intro, the rest is the section. */ -}}
-    {{- $body := dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | string -}}
+    {{- $body := dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction | partial "function/content.html" | string -}}
     {{- $intro := index (split $body "<h2") 0 -}}
     {{- $section := strings.TrimPrefix $intro $body -}}
 

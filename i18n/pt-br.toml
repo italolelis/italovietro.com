@@ -30,6 +30,10 @@ other = "Escrito pelo Claude a partir da transcrição do episódio, em {{ . }}"
 # compartilhamento também aparece nas páginas de episódio.
 ["post.share"]
 other = "Compartilhar"
+["post.shareOn"]
+other = "Compartilhe em {{ .network }}"
+["code.copy"]
+other = "Copiar para a área de transferência"
 ["post.previous"]
 other = "Anterior"
 ["post.next"]

@@ -73,7 +73,7 @@ Helpers available: `contains`, `contains_re`/`matches`, `in_order` (a regex over
 Two documented footguns:
 
 - Goldmark's typographer renders `I've` as `I&rsquo;ve`, so a needle containing a straight apostrophe matches nothing and makes an `absent_from` assertion pass **vacuously**. Use an apostrophe-free substring or the generated heading id. The same applies to `&` in headings.
-- `--minify` changes attribute shape (`data-sharer=line` vs `data-sharer="line"`). Use the regex variants where that matters.
+- `--minify` changes attribute shape (`class=entry` vs `class="entry entry--talk"`). Use the regex variants where that matters.
 
 ## Content conventions
 

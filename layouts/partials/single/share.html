@@ -4,15 +4,32 @@
     the buttons are how it gets there.
 
     Called with the page, by the post footer (partials/single/footer.html) and by the
-    Episode layout, which keeps these and none of the rest of the post footer. The
-    buttons themselves, and which networks are on, are the theme's
-    (partials/plugin/share.html, `[params.page.share]` in config.toml). What is added
-    is the label, so the row says what it is, and that it draws nothing at all when no
-    network is on rather than a label with nothing beside it.
+    Episode layout, which keeps these and none of the rest of the post footer.
+
+    Each is a link to the network's own share page, so it works without a script and can
+    be opened, copied or followed like any other. They were LoveIt's: a `javascript:` link
+    and a library that opened a pop-up.
+
+    Which networks, and why these four. Line and Weibo were LoveIt's defaults rather than
+    choices, and neither is plausible for a readership that reads in English and
+    Portuguese. A LoveIt bump in 2025 switched on Threads and Diaspora, and Telegram was on
+    by default and missed until 2026-12: a network nobody chose is not a choice. LinkedIn
+    is there because it is where the people this site is for (organisers, hosts, peers)
+    pass a link to each other.
 */ -}}
-{{- with partial "plugin/share.html" . }}
+{{- $url := .Permalink -}}
+{{- $networks := slice
+    (dict "name" "X" "icon" "x" "to" "https://x.com/intent/tweet?" "query" (querify "text" .Title "url" $url))
+    (dict "name" "Facebook" "icon" "facebook" "to" "https://www.facebook.com/sharer/sharer.php?" "query" (querify "u" $url))
+    (dict "name" "LinkedIn" "icon" "linkedin" "to" "https://www.linkedin.com/sharing/share-offsite/?" "query" (querify "url" $url))
+    (dict "name" "Hacker News" "icon" "hacker-news" "to" "https://news.ycombinator.com/submitlink?" "query" (querify "t" .Title "u" $url))
+-}}
 <div class="post-share">
     <span class="post-share__label">{{ T "post.share" }}</span>
-    <span class="post-share__links">{{ . }}</span>
+    <span class="post-share__links">
+        {{- range $networks -}}
+            {{- $label := T "post.shareOn" (dict "network" .name) -}}
+            <a href="{{ printf "%s%s" .to .query }}" target="_blank" rel="noopener noreferrer" title="{{ $label }}" aria-label="{{ $label }}">{{ partial "icon.html" .icon }}</a>
+        {{- end -}}
+    </span>
 </div>
-{{- end -}}

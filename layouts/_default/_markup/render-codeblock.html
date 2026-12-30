@@ -1,1 +1,16 @@
-{{- dict "Content" .Inner "Lang" .Type "Options" .Options "Page" .Page | partial "plugin/code-block.html" -}}
+{{- /*
+    A block of code: a bar that opens and closes it, with the language's name (written by
+    the stylesheet, from the class) and a copy button, and the code under it. More than
+    `maxShownLines` ([params.page.code]) and it starts closed.
+*/ -}}
+{{- $code := .Page.Site.Params.page.code -}}
+{{- $lines := len (split .Inner "\n") -}}
+{{- $lang := .Type | default "text" -}}
+<div class="code-block code-line-numbers{{ if le $lines (int $code.maxShownLines) }} open{{ end }}" style="counter-reset: code-block 0">
+    <div class="code-header language-{{ $lang }}">
+        <span class="code-title">{{ partial "icon.html" (dict "name" "angle-right" "class" "arrow") }}</span>
+        <span class="ellipses">{{ partial "icon.html" "ellipsis" }}</span>
+        {{ if $code.copy }}<span class="copy" title="{{ T "code.copy" }}">{{ partial "icon.html" "copy" }}</span>{{ end }}
+    </div>
+    {{- transform.Highlight .Inner $lang (dict "noClasses" false "lineNos" false) -}}
+</div>

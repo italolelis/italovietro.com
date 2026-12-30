@@ -4,14 +4,12 @@
     a post asks, lightGallery, and has branches for search, maps, maths, diagrams, music
     and a cookie banner.
 
-    clipboard and sharer are LoveIt's libraries, and theme.js its script. `window.config`
+    clipboard is a library of LoveIt's, and theme.js its script. `window.config`
     is what theme.js reads its settings from, and it must be an object: null stopped every
     line of it, the phone menu included (see partials/init.html).
 */ -}}
-{{- range slice "lib/clipboard/clipboard.min.js" "lib/sharer/sharer.min.js" -}}
-    {{- with resources.Get . | fingerprint "sha256" }}
-        <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
-    {{- end -}}
+{{- with resources.Get "lib/clipboard/clipboard.min.js" | fingerprint "sha256" }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{- end }}
 <script>window.config={};</script>
 {{- with resources.Get "js/theme.js" | minify | fingerprint "sha256" }}

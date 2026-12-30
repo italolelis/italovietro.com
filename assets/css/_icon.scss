@@ -1,0 +1,28 @@
+// An icon, from partials/icon.html. It takes the size and the colour of the text it is in,
+// and hangs an eighth below the baseline, which centres it on the capitals.
+svg.icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1em;
+    vertical-align: -0.125em;
+    overflow: visible;
+}
+
+svg.icon--snug {
+    width: auto;
+}
+
+// The arrow of the Contents box on a narrow screen, which turns when the box opens.
+.details svg.details-icon {
+    color: var(--muted);
+    transition: transform 0.2s ease;
+}
+
+.details.open svg.details-icon {
+    transform: rotate(90deg);
+}
+
+// Half a disc filled, set on the slant.
+.theme-switch svg.icon {
+    transform: rotate(225deg);
+}

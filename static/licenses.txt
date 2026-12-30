@@ -1,0 +1,9 @@
+Work by others that is part of italovietro.com
+==============================================
+
+Icons
+-----
+The icon shapes are from Font Awesome Free 6.7.2 by @fontawesome
+https://fontawesome.com
+Copyright 2024 Fonticons, Inc.
+Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/

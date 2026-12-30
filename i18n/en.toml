@@ -33,6 +33,10 @@ other = "Written by Claude from a transcript of the episode, {{ . }}"
 # on Episode pages too.
 ["post.share"]
 other = "Share"
+["post.shareOn"]
+other = "Share on {{ .network }}"
+["code.copy"]
+other = "Copy to clipboard"
 ["post.previous"]
 other = "Previous"
 ["post.next"]
