@@ -45,19 +45,19 @@
 }
 
 // Who wrote the page. Claude does, from the transcript, and the reader is told
-// before the first chapter rather than in a colophon nobody reaches. Outlined
-// rather than filled, so it reads as a note about the page and not as one of the
-// lesson boxes inside it; body colour rather than muted, because it is not
+// before the first chapter rather than in a colophon nobody reaches. On the sky
+// ground, so it reads as a note about the page and not as one of the lessons
+// inside it, which are blush; body colour rather than muted, because it is not
 // fine print.
 .episode .ep-disclaimer {
-    font-size: 0.875rem;
+    font-size: $text-note;
     line-height: 1.55;
     color: var(--ink);
-    margin-top: -0.75rem;
+    margin-top: -0.25rem;
     margin-bottom: 2rem;
-    padding: 0.7rem 0.95rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-radius: 4px;
+    padding: 1rem 1.375rem;
+    border-radius: 14px;
+    background: var(--sky);
 }
 
 .episode .ep-disclaimer strong {
@@ -97,11 +97,8 @@
 }
 
 .episode .content .ep-chapter__title {
+    @include title;
     display: block;
-    font-size: 2rem;
-    line-height: 1.12;
-    font-weight: 700;
-    text-wrap: balance;
 }
 
 // ---- Moments: quotes with a timestamp ---------------------------------------
@@ -113,12 +110,12 @@
     scroll-margin-top: 5rem;
 }
 
-// The figure around it has the rule, so the quotation drops the one the column gives it.
+// The figure around it has the rule, so the quotation drops the ground the column gives it.
 .episode .content .ep-moment blockquote {
     margin: 0;
     padding: 0;
-    border: 0;
-    font-style: normal;
+    background: none;
+    border-radius: 0;
     font-size: 1.25rem;
     line-height: 1.5;
 }
@@ -154,10 +151,11 @@
 }
 
 .episode .content .ep-moment--pull blockquote {
-    font-size: 1.75rem;
-    line-height: 1.28;
+    @include sans;
+    font-size: 1.875rem;
+    line-height: 1.25;
     font-weight: 600;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
@@ -423,9 +421,9 @@
 
 .episode .content .ep-hl__lesson {
     margin: 1.75rem 0 0;
-    padding: 0.95rem 1.15rem 1rem;
+    padding: 1.375rem 1.625rem;
+    border-radius: 14px;
     background: var(--ep-lesson);
-    border-left: 3px solid var(--ep-ink);
     font-size: 1.0625rem;
     line-height: 1.55;
 }

@@ -52,7 +52,7 @@ A podcast appearance on its own page under `/episodes/`: the episode chapter by 
 _Avoid_: Recap, write-up, episode notes, retold episode, post
 
 **Masthead**:
-The top of a post or an Episode page: a kicker (where the piece sits), the headline, the dek (the italic line that says what it is) and one quiet meta line, in that order. One partial renders it for both, so Italo's writing opens like the pages he did not write. It is not the site header, which is the bar above every page, and not the Greeting, which opens the home page.
+The top of a post or an Episode page: a kicker (where the piece sits), the headline, the dek (the line that says what it is) and one quiet meta line, in that order. One partial renders it for both, so Italo's writing opens like the pages he did not write. It is not the site header, which is the bar above every page, and not the Greeting, which opens the home page.
 _Avoid_: Hero, page header, title block, byline block, post meta
 
 **Moment**:
