@@ -8,9 +8,9 @@
 // a screenshot in a box. The colour comes in as `--app`, set on the panel by the
 // layout from the `--app-<id>` tokens.
 //
-// Text on a panel takes --heading and --muted, never the Accent: amber on the
-// Earthmarks sand is 3.7:1, and ADR-0001's roles do not include somebody else's
-// colour. The link says it is one by its underline.
+// Text on a panel takes --heading and --muted, never the Accent: the panel is
+// somebody else's colour, and the Accent's roles (ADR-0008) do
+// not include it. The link says it is one by its underline.
 
 .apps__list {
     list-style: none;

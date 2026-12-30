@@ -339,7 +339,7 @@ Renders an Entry through `layouts/partials/entry.html` (contract below): the tit
 
 The words of Watch, Slides, Event and Highlights are i18n keys (`entry.watch`, `entry.slides`, `entry.event`, `entry.highlights` in `i18n/`), not template strings: the Portuguese page said all three in English until they were. A recording's own label is written per language in the content.
 
-Type drives icon and accent: `talk` → `fa-microphone` (amber), `panel` → `fa-users` (teal), `podcast` → `fa-podcast` (purple), `host` → `fa-headphones` (amber).
+Type drives icon and accent: `talk` → `fa-microphone` (the Accent), `panel` → `fa-users` (teal), `podcast` → `fa-podcast` (purple), `host` → `fa-headphones` (the Accent).
 
 **A `date` written `2026-08` is printed in the page's language** ("August 2026", "agosto de 2026", from `entry.monthYear` in `i18n/`). Anything else ("2025", "2020–2023") prints as written. Never type a month name.
 

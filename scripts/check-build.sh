@@ -438,8 +438,8 @@ contains "$EN_SPEAKING" 'https://bvc.fm/2026/07/09/005.html' 'en episode links t
 contains "$PT_SPEAKING" 'https://bvc.fm/2026/07/09/005.html' 'pt-br episode links to the episode page'
 
 echo 'Accent'
-contains "$CSS" '#b45309' 'compiled css carries the light accent'
-contains "$CSS" '#f59e0b' 'compiled css carries the dark accent'
+contains "$CSS" '#9b4021' 'compiled css carries the light accent'
+contains "$CSS" '#eca183' 'compiled css carries the dark accent'
 absent_from "$CSS" '#2d96bd' 'superseded link colour is gone from the stylesheet'
 absent_from "$CSS" '#ef3982' 'theme default hover pink is gone from the stylesheet'
 
@@ -606,17 +606,15 @@ rule_sets '\.home-intro' 'color:var\(--ink\)' 'the intro paragraph is body colou
 # paragraph under it read identically. Two tokens, one visible colour, and no way
 # to tell from a screenshot which rule had won.
 absent_from "$CSS" '#a8a29e' 'the second dark grey is gone'
-rule_sets '\.portrait__sizes' 'color:var\(--muted\)' 'the headshot line is muted text, which in dark is the grey of the prose'
+rule_sets '\.portrait__sizes' 'color:var\(--muted\)' 'the headshot line is muted text, in both modes'
 
-echo 'Headings outrank body text in dark'
-rule_sets '\.single-title' 'color:var\(--heading\)' 'a title takes the heading colour, which dark makes the brighter one'
+# In dark a heading also had to be a brighter colour than the text under it, when both were
+# set in greys of one face. Both are the same warm white now, and a heading is told by its
+# size and its face (ADR-0008), so what is asserted is that it reads the token.
+echo 'Headings read one token'
+rule_sets '\.single-title' 'color:var\(--heading\)' 'a title takes the heading colour'
 rule_sets '\.single \.content h2' 'color:var\(--heading\)' 'and so does a section heading, wherever it sits in the column'
 rule_sets '\.home-greeting' 'color:var\(--heading\)' 'the greeting is treated as a heading, not body text'
-if awk -v h="$(contrast "$(token_value dark heading)" "$(token_value dark paper)")" -v i="$(contrast "$(token_value dark ink)" "$(token_value dark paper)")" 'BEGIN { exit !(h + 0 > i + 0) }'; then
-    ok 'in dark a heading is brighter than the body text under it'
-else
-    bad 'in dark a heading is brighter than the body text under it'
-fi
 
 # About is where the biography went, and it is the only page that carries the
 # photograph. The two sizes exist for event organisers, who ask by email today.
@@ -1207,18 +1205,18 @@ rule_sets '\.post-nav a' 'color:var\(--heading\)' 'the neighbouring posts are ti
 rule_sets '\.post-nav a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
 rule_lacks '.*\.post-nav::?(before|after)' 'content' 'nothing empty becomes a flex item beside them'
 
-# Two new jobs for amber: the nav item for the section you are in, and selected
-# text. Both were measured against the real backgrounds -- 4.73:1 for the
-# active item on the #f8f8f8 header, and 13.70:1 / 9.32:1 for text on the
+# Two new jobs for the Accent: the nav item for the section you are in, and selected
+# text. Both were measured against the real backgrounds -- 5.82:1 for the
+# active item on the header, and 9.22:1 / 11.83:1 for text on the
 # composited selection background.
 #
-# The last two assert what amber must NOT do. Section headings and year groups stay
-# uncoloured: entry titles are amber because they are links, and if the headings
+# The last two assert what the Accent must NOT do. Section headings and year groups stay
+# uncoloured: entry titles take the Accent because they are links, and if the headings
 # above them took the accent too, nothing on the page would read as more important
 # than anything else. That is the state this site had to undo once already.
 echo 'Accent in its new roles'
-contains "$CSS" 'rgba(180,83,9,0.22)' 'selected text takes the accent in light'
-contains "$CSS" 'rgba(180,83,9,0.45)' 'selected text takes the accent in dark'
+contains "$CSS" 'rgba(155,64,33,0.22)' 'selected text takes the accent in light'
+contains "$CSS" 'rgba(155,64,33,0.45)' 'selected text takes the accent in dark'
 absent_from "$CSS" 'rgba(53,166,247' 'and LoveIt'"'"'s selection blue is gone'
 rule_sets '::selection' 'background-color:var\(--selection\)' 'from the token, whichever mode it is in'
 rule_sets '#header-desktop \.menu-item\.active' 'color:var\(--accent\)' 'the active nav item takes the accent'
@@ -1477,66 +1475,69 @@ done
 # the stylesheet were measured by hand, once; contrast_of measures them again from the
 # compiled values, so changing one cannot quietly take a pair under its threshold.
 echo 'Colour tokens: one value per mode'
-token paper '#fff' '#292a2d' 'the page'
-token header '#f8f8f8' '#252627' 'the header bar'
-token ink '#161209' '#a9a9b3' 'body text'
-token heading '#161209' '#e7e5e4' 'headlines'
-token muted '#57534e' '#a9a9b3' 'muted text'
-token hairline '#f0f0f0' '#363636' 'the faint divider'
-token rule '#d6d3d1' '#4b4d52' 'a visible rule'
-token accent '#b45309' '#f59e0b' 'the Accent'
-token accent-hover '#92400e' '#fbbf24' 'the Accent on hover'
-token accent-wash 'rgba(180,83,9,0.06)' 'rgba(245,158,11,0.1)' 'the tint under a hovered Entry'
-token selection 'rgba(180,83,9,0.22)' 'rgba(180,83,9,0.45)' 'the wash behind selected text'
-token selection-ink '#161209' '#fff' 'text over a selection'
-token entry-podcast '#9b59b6' '#bb8fce' 'the podcast icon'
+token paper '#f3efe9' '#211914' 'the page'
+token header '#f3efe9' '#211914' 'the header bar'
+token ink '#33261f' '#f2e8de' 'body text'
+token heading '#33261f' '#f2e8de' 'headlines'
+token muted '#66554a' '#c4b2a3' 'muted text'
+token sand '#e9e0d5' '#2c221c' 'the sand ground'
+token blush '#eed9cd' '#46291f' 'the blush ground'
+token sage '#dbe0d3' '#2d362b' 'the sage ground'
+token sky '#d9e2e3' '#26343a' 'the sky ground'
+token hairline '#e3d9cd' '#3a2d25' 'the faint divider'
+token rule '#d3c6b8' '#4a3b31' 'a visible rule'
+token accent '#9b4021' '#eca183' 'the Accent'
+token accent-hover '#7a2f16' '#f7c3ad' 'the Accent on hover'
+token accent-wash 'rgba(155,64,33,0.07)' 'rgba(236,161,131,0.1)' 'the tint under a hovered Entry'
+token selection 'rgba(155,64,33,0.22)' 'rgba(155,64,33,0.45)' 'the wash behind selected text'
+token selection-ink '#33261f' '#fff' 'text over a selection'
+token entry-podcast '#8e4aa8' '#bb8fce' 'the podcast icon'
 token entry-panel '#0f766e' '#5eead4' 'the panel icon'
 token ep-ink '#3d4f7a' '#9db0e0' 'the Episode ink'
 token on-ink '#fff' '#1c1d20' 'text on a filled ink'
-token ep-fill-1 '#e7e5e4' '#3a3b40' 'figure fill 1'
-token ep-fill-2 '#d6d3d1' '#44464b' 'figure fill 2'
-token ep-fill-3 '#cfcac4' '#4e5056' 'figure fill 3'
-token ep-fill-4 '#c4beb7' '#575a60' 'figure fill 4'
-token ep-lesson '#f7f2e7' 'rgba(255,255,255,0.045)' 'the lesson box'
-token ep-tip '#fffdf7' '#34353a' 'the timeline preview'
-token ep-bar '#78716c' '#8a8c93' 'the guess bar'
+token ep-fill-1 '#e9e0d5' '#33271f' 'figure fill 1'
+token ep-fill-2 '#ddd2c4' '#3e3027' 'figure fill 2'
+token ep-fill-3 '#d3c6b8' '#4a3b31' 'figure fill 3'
+token ep-fill-4 '#c9bbab' '#564539' 'figure fill 4'
+token ep-lesson '#eed9cd' '#46291f' 'the lesson box'
+token ep-tip '#fbf8f3' '#33271f' 'the timeline preview'
+token ep-bar '#7d6a5c' '#9a8575' 'the guess bar'
 token ep-paper '#efe7d4' '#cfc5ae' 'the timeline ruler'
 token app-earthmarks '#eadcc4' '#2b2620' 'the Earthmarks panel'
-token code-paper '#f5f5f5' '#272c34' 'the paper behind code'
-token code-ink '#161209' '#e5bf78' 'code'
-token code-bar '#ededed' '#20252b' 'the bar over a block of code'
-token code-bar-shut '#e1e1e1' '#1a1d23' 'and over a closed one'
-token code-label '#9c9c9c' '#b1b0b0' 'what is written on it'
-token code-mark '#dcdcdc' '#1c2025' 'a highlighted line'
-token table-paper '#fff' '#272c34' 'a table'
-token table-head '#ededed' '#20252b' 'its first row'
-token table-line '#e8e8e8' '#1c2025' 'its lines'
-token faint '#a9a9b3' '#5d5d5f' 'what is nearly decoration'
-token menu-divider '#161209' '#363636' 'the line in the menu'
-token page-number-on '#000' '#fff' 'the page of the archive you are on'
+token code-paper '#faf7f3' '#2c221c' 'the paper behind code'
+token code-ink '#33261f' '#e5bf78' 'code'
+token code-bar '#e9e0d5' '#372a22' 'the bar over a block of code'
+token code-bar-shut '#ddd2c4' '#1a130f' 'and over a closed one'
+token code-label '#66554a' '#c4b2a3' 'what is written on it'
+token code-mark '#eee7de' '#3a2d25' 'a highlighted line'
+token table-paper '#faf7f3' '#2c221c' 'a table'
+token table-head '#e9e0d5' '#372a22' 'its first row'
+token table-line '#ddd2c4' '#3a2d25' 'its lines'
+token faint '#a8988a' '#6b5a4d' 'what is nearly decoration'
+token menu-divider '#d3c6b8' '#4a3b31' 'the line in the menu'
+token page-number-on '#33261f' '#fff' 'the page of the archive you are on'
 token plate-filter 'none' 'brightness(0.9)' 'plate dimming'
 # The ruler is a printed object, in both themes: the ink on it does not follow the mode.
 token_constant ep-ruler-ink '#3d4f7a' 'the ink printed on the ruler'
 # So is a phone.
 token_constant app-bezel '#1c1916' 'the bezel round an app screen'
-token_constant page-number '#bfbfbf' 'a page of the archive'
-token_constant scrollbar '#87878d' 'a scrollbar'
-token_constant scrollbar-on '#a9a9b3' 'and one under the pointer'
-# Dark carries one grey for text. It was #a8a29e against body text at #a9a9b3, 1% apart,
-# so a caption meant to read quieter than a paragraph read identically.
-if [ "$(token_value dark muted)" = "$(token_value dark ink)" ]; then
-    ok 'in dark, muted text is the body grey: the tier is carried by size and weight'
-else
-    bad 'in dark, muted text is the body grey: the tier is carried by size and weight'
-fi
-
+token_constant page-number '#b3a496' 'a page of the archive'
+token_constant scrollbar '#9a8878' 'a scrollbar'
+token_constant scrollbar-on '#b3a496' 'and one under the pointer'
 echo 'Colour tokens: every pair clears its threshold in both modes'
 contrast_of ink paper 4.5 'body text on the page'
 contrast_of heading paper 4.5 'headlines on the page'
 contrast_of muted paper 4.5 'muted text on the page'
-contrast_of accent paper 4.5 'the Accent on the page (ADR-0001)'
+contrast_of accent paper 4.5 'the Accent on the page (ADR-0008)'
 contrast_of accent-hover paper 4.5 'the Accent on hover'
 contrast_of accent header 4.5 'the Accent on the header, for the active nav item'
+# The pastel grounds carry links and small text, and the clay the wall is drawn in fails on
+# them as text (4.27:1 on blush): the Accent is the darker shade that does not.
+for ground in sand blush sage sky; do
+    contrast_of ink "$ground" 4.5 "body text on the $ground ground"
+    contrast_of muted "$ground" 4.5 "muted text on the $ground ground"
+    contrast_of accent "$ground" 4.5 "the Accent on the $ground ground"
+done
 contrast_of entry-podcast paper 3 'the podcast icon, which is not text'
 contrast_of entry-panel paper 3 'the panel icon'
 contrast_of ep-ink paper 4.5 'the Episode ink on the page'
@@ -1550,6 +1551,10 @@ contrast_of heading ep-tip 4.5 'text on the timeline preview'
 contrast_of heading app-earthmarks 4.5 'text on the Earthmarks panel'
 contrast_of muted app-earthmarks 4.5 'the status line on it'
 contrast_of code-ink code-paper 4.5 'code on its paper'
+contrast_of code-label code-bar 4.5 'the label on a block of code'
+contrast_of code-label code-bar-shut 4.5 'and on a closed one'
+contrast_of ink ep-lesson 4.5 'text in the lesson box'
+contrast_of ep-ink ep-lesson 4.5 'and its kicker'
 contrast_of ink table-paper 4.5 'text in a table'
 contrast_of ink table-head 4.5 'and in its first row'
 contrast_of ep-ruler-ink ep-paper 4.5 'the ink printed on the ruler'
@@ -1734,8 +1739,8 @@ else
 fi
 # And a value only this site uses is written once. These were each written in the light
 # stylesheet and again for dark, and again for the dead [theme=auto] copy, up to 36 times.
-for value in '#9db0e0' '#bb8fce' '#5eead4' '#8a8c93' '#34353a' '#1c1d20' '#cfc5ae' '#4b4d52' '#3a3b40' '#44464b' '#4e5056' '#575a60' \
-             '#57534e' '#9b59b6' '#0f766e' '#f7f2e7' '#fffdf7' '#78716c' '#efe7d4' '#cfcac4' '#c4beb7'; do
+for value in '#9db0e0' '#bb8fce' '#5eead4' '#9a8575' '#1c1d20' '#cfc5ae' '#3e3027' '#564539' '#26343a' '#2d362b' \
+             '#8e4aa8' '#0f766e' '#fbf8f3' '#7d6a5c' '#efe7d4' '#c9bbab' '#d9e2e3' '#dbe0d3' '#9b4021' '#eca183'; do
     occurs "$CSS" "$value" 1 "$value is written once"
 done
 
