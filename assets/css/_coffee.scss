@@ -137,8 +137,9 @@
 
         li {
             height: 5.25rem;
-            padding: 0.625rem;
-            font-size: 0.9375rem;
+            min-width: 0;
+            padding: 0.625rem clamp(0.375rem, 2.4vw, 0.625rem);
+            font-size: clamp(0.8rem, 3.9vw, 0.9375rem); // "3º despejo" in a fifth of 320px
             line-height: 1.2;
         }
     }

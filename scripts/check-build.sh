@@ -1473,7 +1473,6 @@ token hairline '#e3d9cd' '#3a2d25' 'the faint divider'
 token rule '#d3c6b8' '#4a3b31' 'a visible rule'
 token accent '#9b4021' '#eca183' 'the Accent'
 token accent-hover '#7a2f16' '#f7c3ad' 'the Accent on hover'
-token accent-wash 'rgba(155,64,33,0.07)' 'rgba(236,161,131,0.1)' 'the tint under a hovered Entry'
 token selection 'rgba(155,64,33,0.22)' 'rgba(155,64,33,0.45)' 'the wash behind selected text'
 token selection-ink '#33261f' '#fff' 'text over a selection'
 token ep-ink '#3d4f7a' '#9db0e0' 'the Episode ink'
@@ -2021,6 +2020,15 @@ matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en tit
 # from About, not from the menu. The homelab page is written for the public, so what is
 # checked is what a page like it gives away by accident: an address, an internal host name,
 # a version. The names themselves are not listed here, where they would be published too.
+# On paper a browser leaves backgrounds out, so the footer cannot keep the pale text that
+# sits on its clay, and a grid cut by the end of a sheet printed one heading over a line.
+echo 'On paper'
+prints() { # <rule-regex> <description> -- a rule inside @media print
+    if grep -qE "@media print\{([^{}]*\{[^{}]*\})*$1" "$CSS"; then ok "$2"; else bad "$2"; fi
+}
+prints '\.footer\{[^}]*color:var\(--ink\)' 'the footer prints in ink'
+prints '\.runs\{display:block' 'and what runs on the rack prints as a plain column'
+
 echo 'Homelab and Coffee'
 EN_LAB="$PUBLIC/homelab/index.html"; PT_LAB="$PUBLIC/pt-br/homelab/index.html"
 EN_COFFEE="$PUBLIC/coffee/index.html"; PT_COFFEE="$PUBLIC/pt-br/cafe/index.html"

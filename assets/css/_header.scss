@@ -110,6 +110,9 @@ button.menu-item {
         flex: 0 0 100%;
         flex-wrap: wrap;
         justify-content: flex-start;
-        gap: 0 clamp(0.75rem, 4.2vw, 1.5rem);
+        gap: 0 clamp(0.5rem, 2.8vw, 1.5rem);
+        // The five on one line down to a 320px screen, in both languages. At 1rem the last
+        // one stood alone on a line of its own under 390px.
+        font-size: clamp(0.85rem, 4.1vw, 1rem);
     }
 }
