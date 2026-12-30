@@ -13,6 +13,8 @@
 // The masthead of a post and of an Episode page, built from the module above and read
 // by both. See the note at the top of _masthead.scss.
 @import "icon";
+@import "motion";
+@import "code";
 @import "masthead";
 // What sits around a post's text: the Contents box and the foot. See _post.scss.
 @import "post";

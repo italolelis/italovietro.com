@@ -139,6 +139,18 @@ const CHECKS = {
         await link.waitFor({ state: 'hidden' });
         return shut;
     }],
+    'the phone header leaves on the way down and returns on the way up': [PHONE, CODE, async (page) => {
+        const shown = (selector) => page.locator(selector).evaluate((el) => (
+            getComputedStyle(el).opacity === '1' && el.getBoundingClientRect().bottom > 0 && el.checkVisibility({ visibilityProperty: true })
+        ));
+        const scroll = async (y) => {
+            await page.evaluate((top) => scrollTo(0, top), y);
+            await page.waitForTimeout(250);
+            return [await shown('#header-mobile'), await shown('#back-to-top')].join();
+        };
+        await page.waitForTimeout(200);
+        return [await scroll(1500), await scroll(1200), await scroll(0)].join(' ') === 'false,false true,true true,false';
+    }],
     'the theme switch changes the theme, and it lasts': [DESKTOP, '/', async (page) => {
         const theme = () => page.evaluate(() => document.body.getAttribute('theme'));
         const first = await theme();

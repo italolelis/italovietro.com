@@ -22,7 +22,7 @@
     every entry is noise there. And it is drawn only when the post has headings to
     list; the theme drew an empty box for a post without any.
 
-    The static box is the theme's markup and classes. Its script (initToc) moves
+    The static box is LoveIt's markup and classes. assets/js/post.js moves
     `#TableOfContents` between the floating box and this one by the width of the
     window, and measures `#post-footer` to know where the floating box stops, so both
     ids stay.
@@ -66,7 +66,7 @@
     {{- if $tocHTML -}}
         <div class="toc" id="toc-auto">
             <h2 class="toc-title">{{ T "contents" }}</h2>
-            <div class="toc-content{{ if eq $toc.auto false }} always-active{{ end }}" id="toc-content-auto"></div>
+            <div class="toc-content" id="toc-content-auto"></div>
         </div>
     {{- end -}}
 
@@ -83,11 +83,11 @@
 
         {{- /* Static TOC */ -}}
         {{- if $tocHTML -}}
-            <div class="details toc" id="toc-static"  data-kept="{{ if $toc.keepStatic }}true{{ end }}">
-                <div class="details-summary toc-title">
+            <div class="details toc" id="toc-static">
+                <button type="button" class="details-summary toc-title" aria-expanded="false" aria-controls="toc-content-static">
                     <span>{{ T "contents" }}</span>
                     <span>{{ partial "icon.html" (dict "name" "angle-right" "class" "details-icon" "snug" true) }}</span>
-                </div>
+                </button>
                 <div class="details-content toc-content" id="toc-content-static">
                     {{- dict "Content" $tocHTML "Ruby" $params.ruby "Fraction" $params.fraction | partial "function/content.html" | safeHTML -}}
                 </div>

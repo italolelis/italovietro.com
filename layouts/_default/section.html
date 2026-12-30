@@ -29,7 +29,7 @@
         {{- /* Same classes the theme puts on every other page title, so this one
                arrives the same way. The reduced-motion guard in _interactions.scss
                suppresses it for anyone who asks. */ -}}
-        <h1 class="single-title animate__animated animate__pulse animate__faster">
+        <h1 class="single-title title-arrives">
             {{- .Title | default (T .Section) | default .Section | emojify -}}
         </h1>
 

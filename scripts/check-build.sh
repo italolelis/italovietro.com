@@ -1818,19 +1818,29 @@ absent_from "$EN_HOME" '#1aa3ff' 'theme default banner blue is gone'
 
 # Analytics is the one thing on the site with no visible symptom when it breaks:
 # a dropped script means silently zero data, discovered weeks later.
-# The theme's entire JS bundle hangs off window.config: its constructor reads
-# `this.config.data` before doing anything else, so a null config kills the mobile
-# menu, the theme switch and every scroll handler at once. The failure is silent --
-# no visual change on a desktop, nothing in the HTML, an error only in a console.
 # The theme gives the footer a fixed 2rem height, written when it held one line.
 # It holds two. Left alone, the overflow pushed the document past 100vh and made a
 # half-screen home page scroll -- a defect that only shows on the shortest page,
 # which is the one least likely to be checked for scrolling.
 matches "$CSS" 'footer\{height:auto' 'the footer sizes to its contents, not to a fixed 2rem'
 
-echo 'Theme JS has a config to boot from'
-nowhere 'window.config=null' 'window.config is never null'
-contains "$EN_HOME" 'window.config=' 'the config script is emitted at all'
+# The scripts are ours, with no library (ADR-0007). LoveIt's read its settings from
+# window.config and stopped at its first line when that was null, taking the phone menu
+# and the theme switch with it and saying so only in a console.
+echo 'Scripts'
+library=$(find "$PUBLIC/lib" -type f 2>/dev/null | head -1)
+if [ -z "$library" ]; then ok 'no third-party library is published'; else bad "no third-party library is published ($library)"; fi
+nowhere 'window.config' 'nor the settings one read'
+nowhere 'animate__' 'nor a class of the animation library'
+nowhere 'javascript:void' 'no link waits for a script'
+matches "$EN_POST" '/js/post\.[0-9a-f]+\.js integrity=' 'a post loads what its Contents box and code need'
+absent_from "$EN_HOME" '/js/post.' 'and no other page does'
+EN_CODE="$PUBLIC/how-do-we-manage-our-github-organization-at-lyko/index.html"
+occurs "$EN_CODE" 'class=code-title aria-expanded=false' 5 'long code starts closed, behind a button that says so'
+occurs "$PUBLIC/do-job-titles-matter/index.html" 'class=code-title aria-expanded=true' 2 'and short code open'
+matches "$EN_CODE" '<button type=button class=copy title="Copy to clipboard" aria-label="Copy to clipboard">' 'code is copied with a button too'
+matches "$EN_POST" '<button type=button class="details-summary toc-title" aria-expanded=false' 'the Contents box on a phone opens from a button too'
+rule_sets '#header-mobile\.is-away:not\(:has\(:focus-visible\)\)' 'opacity:0' 'the header that slid away comes back to a keyboard'
 
 echo 'Analytics'
 contains "$EN_HOME" '/_vercel/insights/script.js' 'Vercel Web Analytics script is present'
@@ -1959,7 +1969,7 @@ matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hrefla
 matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en>English</a>' 'and back'
 rule_sets '\.single \.content>p a' 'text-decoration:underline' 'a link in a sentence is underlined, not told by hue alone (1.09:1 in dark)'
 absent_from "$CSS" '#e74c3c' 'code is not the red of the theme, 3.50:1 on its own background'
-rule_sets 'body:has\(#header-mobile\.animate__fadeOutUp\) \.episode \.ep-timeline' 'top:0' 'on a phone the timeline takes the top only when the header is away'
+rule_sets 'body:has\(#header-mobile\.is-away\) \.episode \.ep-timeline' 'top:0' 'on a phone the timeline takes the top only when the header is away'
 occurs "$EN_KIT" 'class=kit__copy ' 2 'each bio in the kit has a copy button'
 matches "$EN_KIT" '(©|&copy;)&nbsp;.*2021&ndash;[0-9]{4}<' 'the footer names the copyright in text, not with an icon a screen reader skips'
 contains "$CSS" ':focus-visible' 'keyboard focus styling is present'

@@ -1,16 +1,17 @@
 {{- /*
     A block of code: a bar that opens and closes it, with the language's name (written by
     the stylesheet, from the class) and a copy button, and the code under it. More than
-    `maxShownLines` ([params.page.code]) and it starts closed.
+    `maxShownLines` ([params.page.code]) and it starts closed. The rest is assets/js/post.js.
 */ -}}
 {{- $code := .Page.Site.Params.page.code -}}
 {{- $lines := len (split .Inner "\n") -}}
+{{- $open := le $lines (int $code.maxShownLines) -}}
 {{- $lang := .Type | default "text" -}}
-<div class="code-block code-line-numbers{{ if le $lines (int $code.maxShownLines) }} open{{ end }}" style="counter-reset: code-block 0">
+<div class="code-block code-line-numbers{{ if $open }} open{{ end }}" style="counter-reset: code-block 0">
     <div class="code-header language-{{ $lang }}">
-        <span class="code-title">{{ partial "icon.html" (dict "name" "angle-right" "class" "arrow") }}</span>
+        <button type="button" class="code-title" aria-expanded="{{ $open }}">{{ partial "icon.html" (dict "name" "angle-right" "class" "arrow") }}</button>
         <span class="ellipses">{{ partial "icon.html" "ellipsis" }}</span>
-        {{ if $code.copy }}<span class="copy" title="{{ T "code.copy" }}">{{ partial "icon.html" "copy" }}</span>{{ end }}
+        {{ if $code.copy }}<span class="code-status" role="status" data-done="{{ T "kit.copied" }}"></span><button type="button" class="copy" title="{{ T "code.copy" }}" aria-label="{{ T "code.copy" }}">{{ partial "icon.html" "copy" }}</button>{{ end }}
     </div>
     {{- transform.Highlight .Inner $lang (dict "noClasses" false "lineNos" false) -}}
 </div>
