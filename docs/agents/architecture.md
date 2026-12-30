@@ -55,6 +55,8 @@ Page bundles, one file per language. **The directory name is not the URL** — `
 | `content/about/` | `/about/` | `/pt-br/sobre/` |
 | `content/recommended-reading/` | `/recommended-reading/` | `/pt-br/leituras-recomendadas/` |
 | `content/speaking/` | `/speaking/` | `/pt-br/palestras/` |
+| `content/apps/` | `/apps/` | `/pt-br/apps/` |
+| `content/privacy/` | `/privacy/` | `/pt-br/privacidade/` |
 | `content/speaker-kit/` | `/speaking/kit/` | `/pt-br/palestras/kit/` |
 | `content/episodes/<slug>/` | `/episodes/<slug>/` | `/pt-br/episodes/<slug>/` |
 
@@ -73,16 +75,17 @@ Old paths are preserved as `aliases` (`/talks/` → `/speaking/`, `/my-reading-l
 
 ## Navigation
 
-Four routes, same order in both languages, asserted by name in the build gate:
+Five routes, same order in both languages, asserted by name in the build gate:
 
 | EN | PT-BR | URL |
 | --- | --- | --- |
 | Writing | Artigos | `/posts/` |
 | Reading | Leituras | `/recommended-reading/` ・ `/leituras-recomendadas/` |
 | Speaking | Palestras | `/speaking/` ・ `/palestras/` |
+| Apps | Apps | `/apps/` |
 | About | Sobre | `/about/` ・ `/sobre/` |
 
-The home page routes to all four in prose — the **Signpost**, not a list of cards. That distinction is deliberate and defined in `CONTEXT.md`; a labelled route list was tried and removed because it repeated the navigation one line below it.
+The home page routes to all five in prose — the **Signpost**, not a list of cards. That distinction is deliberate and defined in `CONTEXT.md`; a labelled route list was tried and removed because it repeated the navigation one line below it.
 
 ## Layout overrides
 
@@ -95,6 +98,7 @@ layouts/
 ├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
 ├── index.rss.xml, posts/rss.xml, # theme mirrors: .Site.Language.Locale
 │   taxonomy/rss.xml
+├── apps/single.html              # the Apps page: one App panel per app
 ├── episodes/single.html          # episode pages
 ├── posts/single.html             # a post: the masthead, the Contents box without emoji, the footer
 ├── partials/
@@ -105,7 +109,7 @@ layouts/
 │   ├── plate.html                # a Plate: page, src, alt, role (see Plates); every page that has one
 │   ├── head/seo.html             # theme mirror: .Site.Language.Locale
 │   ├── header.html
-│   ├── footer.html               # carries the contact address on every page
+│   ├── footer.html               # the contact address and the legal pages, on every page
 │   ├── init.html                 # theme version + CDN/analytics scratch setup
 │   ├── internal/x.html, x_simple.html
 │   ├── rss/item.html
@@ -136,7 +140,7 @@ The home page is a layout, `layouts/index.html`, that assembles named parts (`CO
 | **Plate** | `{{< plate >}}` in the body, so it comes last; framed by `_plate.scss` like every Plate (see *Plates*) |
 
 - **`content/_index.*.md` hold prose and a shortcode call, no layout HTML.** Raw HTML in Markdown is refused (`unsafe = false` in `config.toml`), and the build fails on it; the gate also reads those two files and fails on a tag. The order is the layout's, not each language file's.
-- **The Signpost's URLs are the menu's.** A renamed path changes it by itself. Menu identifiers are the same in both languages (`writing`, `reading-list`, `speaking`, `about`) because the sentence names them; an identifier with no menu entry fails the build instead of printing `{writing}`. The sentence reads in whatever order the copy wants: the gate compares the *set* of its links to the set in the navigation.
+- **The Signpost's URLs are the menu's.** A renamed path changes it by itself. Menu identifiers are the same in both languages (`writing`, `reading-list`, `speaking`, `apps`, `about`) because the sentence names them; an identifier with no menu entry fails the build instead of printing `{writing}`. The sentence reads in whatever order the copy wants: the gate compares the *set* of its links to the set in the navigation.
 - **A new part is a change to the layout, then to the gate's order assertion.** The wrapper `.home-content` stays, for a reason in `_home.scss`: it keeps the page's paragraphs and heading out of the article rules, which are set on the column's direct children.
 - **The Greeting is not config any more.** `[params.home.profile]` was the theme's slot for it; the decisions recorded there (no portrait, no typing animation, no social icons, no post list) are comments under `[languages.en.params.home]` in `config.toml`.
 
@@ -396,6 +400,10 @@ Params: `alt`, `caption` (both required; `caption` is the translated label befor
 Both check out submodules recursively with `fetch-depth: 0` (needed for `enableGitInfo`), cache `resources/`, and package output through `.github/scripts/vercel-output.sh`. Preview deploys are skipped rather than failed when `VERCEL_TOKEN` is absent, so the build check still works without deploy access.
 
 Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. `vercel.json` sets `trailingSlash: true`. There is no `static/_redirects` — that was Netlify-era.
+
+**The Apps page** (`content/apps/`, `layouts/apps/single.html`, `_apps.scss`) shows one **App panel** per app, from `apps` in front matter: `id`, `name`, `url`, `icon`, `screen`, `screenAlt`, `blurb`, `status`. The panel is painted in `--app-<id>`, a token in `_tokens.scss` for both modes. An app is listed once its own site answers, not before. Keep its files flat in the bundle (`earthmarks-icon.svg`): a directory named after the app would publish under the proxied prefix below.
+
+**The privacy page** states what the site loads. A change to analytics, hosting or where pictures come from is a change to that page, in both languages.
 
 **`/apps/earthmarks/` is not built here.** The routes live in `.github/scripts/vercel-output.sh` (the `rewrites` key of `vercel.json` is never read, because the deploy is `--prebuilt`), and one of them proxies `/apps/earthmarks/(.*)` to `https://earthmarks.vercel.app/$1`, the Earthmarks app's own Vercel project built from `site/` in `italolelis/earthmarks`. The App Store listing links its privacy and support pages there. The gate asserts nothing is generated under that prefix, since a real file would shadow the proxy.
 

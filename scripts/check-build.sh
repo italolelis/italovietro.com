@@ -536,8 +536,8 @@ matches "$PT_HOME" '<figure class="plate plate--[a-z]+">.*</figure>(</section>|<
 # raw HTML these sentences used to sit in, so the needles are written curled (`&rsquo;`).
 text_has "$EN_HOME" 'I&rsquo;m VP of Engineering at Parloa, where we&rsquo;re figuring out how to make AI conversations actually work reliably at scale. The kind of problem where &ldquo;move fast and break things&rdquo; doesn&rsquo;t fly. I&rsquo;ve been in tech for 18+ years. Started fixing computers in João Pessoa, Brazil, eventually moved into software, and made my way across Europe building teams and systems.' 'the en intro, word for word'
 text_has "$PT_HOME" 'Sou VP of Engineering na Parloa, onde a gente tá descobrindo como fazer conversas com IA funcionarem de verdade em escala. O tipo de problema onde &ldquo;move fast and break things&rdquo; não cola. Estou na área de tecnologia há 18+ anos. Comecei consertando computadores em João Pessoa, migrei para software, e fui fazendo meu caminho pela Europa construindo times e sistemas.' 'the pt-br intro, word for word'
-text_has "$EN_HOME" 'I write from time to time, and those thoughts end up in writing. I read a good deal more than I write, and the books that stuck are in reading. I also like talking about what I have had to figure out the hard way, which is speaking. If you want the longer version of all this, it is in about.' 'the en Signpost, word for word'
-text_has "$PT_HOME" 'Escrevo de vez em quando, e esses textos acabam em artigos. Leio bem mais do que escrevo, e os livros que ficaram estão em leituras. Também gosto de falar sobre o que tive que descobrir na marra, e isso está em palestras. Se quiser a versão mais longa de tudo isso, está em sobre.' 'the pt-br Signpost, word for word'
+text_has "$EN_HOME" 'I write from time to time, and those thoughts end up in writing. I read a good deal more than I write, and the books that stuck are in reading. I also like talking about what I have had to figure out the hard way, which is speaking. I also make a few apps of my own, and those live in apps. If you want the longer version of all this, it is in about.' 'the en Signpost, word for word'
+text_has "$PT_HOME" 'Escrevo de vez em quando, e esses textos acabam em artigos. Leio bem mais do que escrevo, e os livros que ficaram estão em leituras. Também gosto de falar sobre o que tive que descobrir na marra, e isso está em palestras. Também faço alguns mobile apps. Você pode encontrá-los em apps. Se quiser a versão mais longa de tudo isso, está em sobre.' 'the pt-br Signpost, word for word'
 text_has "$EN_HOME" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
 text_has "$PT_HOME" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
 # The Signpost's links are the menu's: the set of hrefs inside the sentence is exactly
@@ -1455,9 +1455,12 @@ token ep-lesson '#f7f2e7' 'rgba(255,255,255,0.045)' 'the lesson box'
 token ep-tip '#fffdf7' '#34353a' 'the timeline preview'
 token ep-bar '#78716c' '#8a8c93' 'the guess bar'
 token ep-paper '#efe7d4' '#cfc5ae' 'the timeline ruler'
+token app-earthmarks '#eadcc4' '#2b2620' 'the Earthmarks panel'
 token plate-filter 'none' 'brightness(0.9)' 'plate dimming'
 # The ruler is a printed object, in both themes: the ink on it does not follow the mode.
 token_constant ep-ruler-ink '#3d4f7a' 'the ink printed on the ruler'
+# So is a phone.
+token_constant app-bezel '#1c1916' 'the bezel round an app screen'
 # Dark carries one grey for text. It was #a8a29e against body text at #a9a9b3, 1% apart,
 # so a caption meant to read quieter than a paragraph read identically.
 if [ "$(token_value dark muted)" = "$(token_value dark ink)" ]; then
@@ -1483,6 +1486,8 @@ contrast_of heading ep-fill-2 4.5 'text on figure fill 2'
 contrast_of heading ep-fill-3 4.5 'text on figure fill 3'
 contrast_of heading ep-fill-4 4.5 'text on figure fill 4'
 contrast_of heading ep-tip 4.5 'text on the timeline preview'
+contrast_of heading app-earthmarks 4.5 'text on the Earthmarks panel'
+contrast_of muted app-earthmarks 4.5 'the status line on it'
 contrast_of ep-ruler-ink ep-paper 4.5 'the ink printed on the ruler'
 
 # A component takes a token and says nothing about dark. Each rule below is the one rule
@@ -1814,6 +1819,58 @@ absent_from "$PT_HOME" 'typeit' 'nor on the pt-br home page'
 echo 'Earthmarks proxy'
 missing "$PUBLIC/apps/earthmarks/index.html" 'nothing built at /apps/earthmarks/, so the proxy route answers'
 missing "$PUBLIC/apps/earthmarks/privacy/index.html" 'nor at its privacy page'
+
+# The Apps page: a panel per app, with its icon and a screen, and one link on the name.
+# The link goes to the app's own site, which the proxy above serves, so nothing here can
+# check that it answers; it can check that the page still points there and that every
+# picture it asks for was built.
+echo 'Apps page'
+EN_APPS="$PUBLIC/apps/index.html"
+PT_APPS="$PUBLIC/pt-br/apps/index.html"
+exists "$EN_APPS" 'the Apps page is built in English'
+exists "$PT_APPS" 'and in Portuguese'
+contains "$EN_HOME" '>Apps<' 'Apps appears in the en nav'
+contains "$PT_HOME" '>Apps<' 'and in the pt-br nav'
+for page in "$EN_APPS" "$PT_APPS"; do
+    name="${page#"$PUBLIC"/}"
+    in_order "$page" 'class=app__icon.*class=app__name><a href=/apps/earthmarks/>Earthmarks</a>.*class=app__blurb>.*class=app__status>.*class=app__screen>' "$name: Earthmarks has its icon, name, sentence, status and screen"
+    same_count "$page" 'class=app__icon' 'class=app__screen' "$name: every app has an icon and a screen"
+    # An icon beside its own name is decoration (alt=""); a screen is content.
+    absent_from "$page" 'class=app__screen><img alt=""' "$name: no screen is without alt text"
+    matches "$page" 'class=app__screen><img [^>]*alt="[^"]+"' "$name: the screen is described"
+    for src in $(grep -oE 'src=/(pt-br/)?apps/[^ >]+' "$page" | sed 's/^src=//'); do
+        exists "$PUBLIC$src" "$name: picture resolves: $src"
+    done
+done
+rule_sets '\.app__name a::after' 'position:absolute' 'the whole panel is the link'
+
+# The privacy page: every page links to it, in its own language, from the footer. Its
+# claims are about what this site loads, so the ones a build can contradict are checked:
+# the two Vercel scripts it names (see Analytics above), and that no cookie is mentioned
+# as set. The hosts it names for pictures are the only ones pages load pictures from; a
+# post that adds another makes the page untrue.
+echo 'Privacy page'
+EN_PRIVACY="$PUBLIC/privacy/index.html"
+PT_PRIVACY="$PUBLIC/pt-br/privacidade/index.html"
+exists "$EN_PRIVACY" 'the privacy page is built in English'
+exists "$PT_PRIVACY" 'and in Portuguese'
+for page in "$EN_HOME" "$EN_APPS" "$EN_ARCHIVE" "$EN_ABOUT"; do
+    matches "$page" 'footer-legal"><a href=/privacy/>Privacy</a>' "${page#"$PUBLIC"/}: the footer links the privacy page"
+done
+for page in "$PT_HOME" "$PT_APPS" "$PT_ARCHIVE" "$PT_ABOUT"; do
+    matches "$page" 'footer-legal"><a href=/pt-br/privacidade/>Privacidade</a>' "${page#"$PUBLIC"/}: the footer links the privacy page"
+done
+for page in "$EN_PRIVACY" "$PT_PRIVACY"; do
+    contains "$page" 'mailto:me@italovietro.com' "${page#"$PUBLIC"/}: says who to write to"
+    contains "$page" 'Vercel Web Analytics' "${page#"$PUBLIC"/}: names the analytics the site loads"
+done
+picture_hosts=$(grep -rhoE '<img[^>]* src="?https?://[^/" >]+' "$PUBLIC" --include='*.html' | grep -oE 'https?://[^/]+$' | sort -u |
+    grep -vE '^https://(github\.com|images-na\.ssl-images-amazon\.com|prodimage\.images-bn\.com)$' || true)
+if [ -z "$picture_hosts" ]; then
+    ok 'pictures load only from this site and the hosts the privacy page names'
+else
+    bad "pictures load only from this site and the hosts the privacy page names (also: $(echo $picture_hosts))"
+fi
 
 # Presence only. These assert the rules survive a refactor or a theme bump --
 # they say nothing about whether the result looks right, which is why the

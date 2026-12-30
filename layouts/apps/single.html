@@ -1,0 +1,49 @@
+{{- /*
+    The Apps page (content/apps/), at /apps/: one panel per app, from `apps` in front
+    matter. A panel rather than an Entry, by Italo's choice: an Entry is a line in a
+    list you scan, and there are few apps, each with an icon and a look of its own.
+    So the panel is painted in the app's colour (`--app-<id>` in _tokens.scss) and
+    shows its icon and the top of one real screen.
+
+    Each panel holds one link, on the app's name, stretched over the panel by CSS: the
+    whole thing is the target and a screen reader still hears one link, not four.
+
+    The apps' own sites are not built here. They are proxied under /apps/<id>/ by
+    .github/scripts/vercel-output.sh, so nothing in this bundle may publish there; the
+    bundle's files are named `<id>-icon.svg`, not `<id>/icon.svg`, for that reason.
+
+    A missing file or alt text stops the build rather than shipping a broken panel.
+*/ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    <div class="page single special apps">
+        <h1 class="single-title">{{ .Title }}</h1>
+        <div class="content" id="content">
+            <ul class="apps__list">
+                {{- range .Params.apps }}
+                    {{- $icon := $.Resources.Get .icon -}}
+                    {{- $screen := $.Resources.Get .screen -}}
+                    {{- if not (and $icon $screen) -}}
+                        {{- errorf "apps %s: %s needs its icon and its screen in the bundle" $.File.Path .name -}}
+                    {{- end -}}
+                    {{- if not .screenAlt -}}
+                        {{- errorf "apps %s: the screen of %s has no alt text" $.File.Path .name -}}
+                    {{- end -}}
+                    {{- $shot := $screen.Resize "600x webp q84" }}
+                    <li class="app" style="--app: var(--app-{{ .id }})">
+                        <div class="app__text">
+                            <img class="app__icon" src="{{ $icon.RelPermalink }}" width="96" height="96" alt="">
+                            <h2 class="app__name"><a href="{{ .url }}">{{ .name }}</a></h2>
+                            <p class="app__blurb">{{ .blurb }}</p>
+                            <p class="app__status">{{ .status }}</p>
+                        </div>
+                        <div class="app__screen">
+                            <img src="{{ $shot.RelPermalink }}" width="{{ $shot.Width }}" height="{{ $shot.Height }}" alt="{{ .screenAlt }}">
+                        </div>
+                    </li>
+                {{- end }}
+            </ul>
+        </div>
+    </div>
+{{- end -}}

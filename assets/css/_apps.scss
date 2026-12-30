@@ -1,0 +1,161 @@
+// ==============================
+// Apps (layouts/apps/single.html)
+// ==============================
+//
+// One panel per app, painted in the app's own colour: the icon, the name, a sentence
+// and where it stands on the left; on the right the top of a real screen, running off
+// the panel's bottom edge, so it reads as a phone you are about to pick up and not as
+// a screenshot in a box. The colour comes in as `--app`, set on the panel by the
+// layout from the `--app-<id>` tokens.
+//
+// Text on a panel takes --heading and --muted, never the Accent: amber on the
+// Earthmarks sand is 3.7:1, and ADR-0001's roles do not include somebody else's
+// colour. The link says it is one by its underline.
+//
+// `.single .content` is in most selectors below because the theme styles lists,
+// headings and links in the column at (0,2,1), and at (0,3,1) in dark.
+
+.single .content ul.apps__list {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.single .content li.app {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0 3rem;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--app);
+}
+
+.app__text {
+    align-self: center;
+    padding: 3rem 0;
+}
+
+// The corner is iOS's own proportion, about 22% of the side.
+.app__icon {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 22%;
+    box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+}
+
+.single .content h2.app__name {
+    @include headline($text-section, $text-section-small);
+    margin: 1.5rem 0 0.5rem;
+}
+
+.single .content li.app .app__name a {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+// The link, stretched: the whole panel is the target.
+.app__name a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+}
+
+.app__blurb {
+    margin: 0 0 1rem;
+    color: var(--heading);
+    text-wrap: pretty;
+}
+
+.app__status {
+    @include sans;
+    margin: 0;
+    font-size: $text-ui;
+    line-height: 1.5;
+    text-wrap: balance;
+    color: var(--muted);
+}
+
+// The phone. Taller than the panel, which crops it: the grid row is the text's height
+// or this minimum, whichever is more, and the image hangs from the top of it.
+.app__screen {
+    position: relative;
+    height: 24rem;
+}
+
+.app__screen img {
+    position: absolute;
+    top: 2.5rem;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border: 8px solid var(--app-bezel);
+    border-radius: 40px;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.45);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// --- Hover and focus ------------------------------------------------------
+//
+// The phone comes up a little, as if taken out. The site's reduced-motion guard
+// (_interactions.scss) stops it for whoever asked for less.
+@media (hover: hover) {
+    .app:hover .app__screen img {
+        transform: translateY(-0.75rem);
+    }
+
+    .single .content li.app:hover .app__name a {
+        text-decoration-thickness: 2px;
+    }
+}
+
+.app__name a:focus-visible {
+    outline: none;
+}
+
+.app__name a:focus-visible::after {
+    outline: 2px solid var(--heading);
+    outline-offset: -6px;
+}
+
+// --- Narrow ----------------------------------------------------------------
+//
+// One column from 960px down, not the site's usual 680px: between the two the column is
+// narrower than the Measure, and a phone beside the text left the name a strip that
+// broke "Earthmarks" across two lines.
+@media (max-width: 960px) {
+    .single .content li.app {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 0 1.5rem;
+    }
+
+    .app__text {
+        padding: 2rem 0 0;
+    }
+
+    .app__icon {
+        width: 5rem;
+        height: 5rem;
+    }
+
+    .app__screen {
+        width: 100%;
+        max-width: 17rem;
+        height: 20rem;
+        margin: 0 auto;
+    }
+
+    .app__screen img {
+        top: 2rem;
+    }
+}

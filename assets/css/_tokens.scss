@@ -52,9 +52,11 @@
 //   --ep-bar         a reader's guess, drawn as a bar     #78716c    #8a8c93
 //   --ep-paper       the timeline's ruler                 #efe7d4    #cfc5ae
 //   --ep-ruler-ink   the ink printed on that ruler        #3d4f7a    #3d4f7a
+//   --app-earthmarks the Earthmarks panel, its own sand  #eadcc4    #2b2620
+//   --app-bezel      the phone round an app's screen      #1c1916    #1c1916
 //   --plate-filter   how a watercolour plate is dimmed    none       brightness(0.9)
 //
-// A token that does not change with the mode (--ep-ruler-ink) is set on :root only,
+// A token that does not change with the mode (--ep-ruler-ink, --app-bezel) is set on :root only,
 // and the gate asserts [theme=dark] does not set it.
 
 // The Episode ink is a Sass variable too, because the ruler's ticks are this ink at
@@ -171,6 +173,16 @@ $ep-ink: #3d4f7a;
     --ep-paper: #efe7d4;
     --ep-ruler-ink: #{$ep-ink};
 
+    // --- The Apps page ------------------------------------------------------
+    //
+    // One colour per app, the one its own site is painted in, so a panel looks like
+    // what it opens. Earthmarks is its sand. On it, light then dark: --heading measures
+    // 13.8:1 and 11.9:1, --muted 5.6:1 and 6.4:1.
+    --app-earthmarks: #eadcc4;
+
+    // The bezel round an app's screen: a phone is black in both modes.
+    --app-bezel: #1c1916;
+
     // Paper does not glow: a watercolour plate is dimmed a little in dark, so a white
     // sheet is not the brightest thing on a dark screen.
     --plate-filter: none;
@@ -205,6 +217,8 @@ $ep-ink: #3d4f7a;
     --ep-tip: #34353a;
     --ep-bar: #8a8c93;
     --ep-paper: #cfc5ae;
+
+    --app-earthmarks: #2b2620;
 
     --plate-filter: brightness(0.9);
 }
