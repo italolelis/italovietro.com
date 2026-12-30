@@ -53,7 +53,6 @@
 {{- $highlightsUrl   := .Get "highlights_url" | default "" -}}
 {{- $highlightsLabel := .Get "highlights_label" | default (i18n "entry.highlights") -}}
 {{- $inner     := trim .Inner "\n" | .Page.RenderString -}}
-{{- /* The icon is the partial's, picked by kind: talk, panel, podcast, host. */ -}}
 {{- /* Collected into one slice of { label, url } and handed over, rather than emitted
        inline with a separator before each optional part. Four optional kinds of link
        means the inline form needs a condition per boundary, and an earlier version had

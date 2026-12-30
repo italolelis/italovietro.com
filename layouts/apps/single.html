@@ -30,7 +30,7 @@
                     {{- if not .screenAlt -}}
                         {{- errorf "apps %s: the screen of %s has no alt text" $.File.Path .name -}}
                     {{- end -}}
-                    {{- $shot := $screen.Resize "600x webp q84" }}
+                    {{- $shot := $screen.Resize "660x webp q84" }}
                     <li class="app" style="--app: var(--app-{{ .id }})">
                         <div class="app__text">
                             <img class="app__icon" src="{{ $icon.RelPermalink }}" width="96" height="96" alt="">

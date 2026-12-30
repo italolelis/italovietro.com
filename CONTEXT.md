@@ -23,8 +23,12 @@ _Avoid_: Tagline, subtitle, headline, strapline, hero text
 One of the three painted blocks on the home page: the work, the homelab, the coffee. A drawing, a sentence as its heading, and one link to the page it is about.
 _Avoid_: Card, tile, feature
 
+**Shelf**:
+The books Italo hands over first, standing spines out at the top of the reading list. Each spine opens what is said about the book below. Made from the books marked `featured`.
+_Avoid_: Carousel, gallery, bookcase
+
 **Upcoming**:
-A confirmed future appearance, held in `data/upcoming.yaml` and rendered above the past ones on the speaking page. It disappears by itself once its date passes; nothing has to remember to remove it. Rendered as an Entry like the ones below it; what tells it apart is its heading and its calendar icon, and that the others already happened.
+A confirmed future appearance, held in `data/upcoming.yaml` and rendered above the past ones on the speaking page. It disappears by itself once its date passes; nothing has to remember to remove it. Rendered as an Entry like the ones below it; what tells it apart is its heading, and that the others already happened.
 _Avoid_: Events, calendar, schedule, next
 
 **Elsewhere**:

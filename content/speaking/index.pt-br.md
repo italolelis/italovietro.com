@@ -1,10 +1,9 @@
 ---
 title: "Palestras"
 description: "Palestras, painéis e podcasts de Italo Vietro sobre Platform Engineering, como crescer times sem perder velocidade, e liderança e cultura."
+subtitle: "Geralmente sobre engenharia de plataforma, como crescer times sem perder velocidade, e liderança e cultura."
 date: 2019-08-02T11:04:49+08:00
 draft: false
-featuredimage: "/images/speaking.webp"
-featuredimagealt: "Italo Vietro no palco, de boina e microfone de cabeça, no meio de uma fala."
 slug: "palestras"
 aliases: ["/pt-br/talks/"]
 
@@ -13,11 +12,7 @@ math:
   enable: false
 ---
 
-Fico feliz em falar no seu evento ou no seu podcast — [me@italovietro.com](mailto:me@italovietro.com).
-
-Geralmente sobre engenharia de plataforma, como crescer times sem perder velocidade, e liderança e cultura.
-
-Organizando um evento? Bio e fotos estão no [kit do palestrante](/pt-br/palestras/kit/).
+Fico feliz em falar no seu evento ou no seu podcast: [me@italovietro.com](mailto:me@italovietro.com). Bio e fotos estão no [kit do palestrante](/pt-br/palestras/kit/).
 
 {{< upcoming heading="Próximas" >}}
 

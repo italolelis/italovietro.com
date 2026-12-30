@@ -4,164 +4,93 @@
 //
 // One item in a list: a book, a talk, an Upcoming appearance, a post (CONTEXT.md). All
 // of them are rendered by layouts/partials/entry.html, and this is the one stylesheet
-// that sets them. It used to be three: a title, a muted line, a date column and a hover
-// row each written again for the reading list, the speaking page and the archive, which
-// is how the writing archive came to have no hover at all.
+// that sets them. It used to be three, which is how a title was 600 weight on one page and
+// 700 on another.
 //
-// The shape, which every list shares:
+// A row between two rules: the title, the muted line under it, the date at the right. The
+// title is ink, and underlined when it goes somewhere: the page's one strong colour is for
+// the heading beside the list and for a link on the meta line. There is no icon per kind
+// (a purple podcast, a teal panel): the heading says the kind, and terracotta is the only
+// strong colour (ADR-0008).
 //
-//     [icon] Title ................................................. date
-//     meta, links
-//     note
-//
-// A title, a muted line under it (an author, a venue, and the links a talk has), a date
-// in the right-hand column on the title's own row, and optionally a note. Anything an
-// Entry does not carry leaves no gap: no date, no column; no meta, no second line.
-//
-// It reads like a newspaper index: set in the sans (ADR-0006: Entry lists navigate,
-// they are not read), a quiet column of dates in tabular figures so the years line up
-// down the page, and a single hover.
-//
-// The one hover. A tint and an Accent edge under the pointer or the focused link, on
-// every list. Two lists had it and the third (the writing archive) had a bare
-// underline; "one consistent hover" is this rule applying to `.entry` and nothing else.
-
-// The row's padding and the edge's width. The negative margin below is their sum, so
-// the text stays on the column's left edge and the tint grows outward on hover instead
-// of shoving the content sideways.
-$entry-pad: 1rem;
-$entry-edge: 3px;
+// The speaking page is a list, not a set of write-ups. Every entry used to carry a paragraph describing the
+// session. Three of three comparable sites in the survey keep talks as a plain
+// date/venue/title list, and the titles here already say what each talk was about --
+// "From cost to impact: Leading through infrastructure investment decisions" needs no
+// gloss. What the paragraphs added was voice, and voice now sits once at the top of the
+// page instead of eight times, in two languages, where it was also the thing most
+// likely to rot in translation. The shortcode still renders inner content, so a single
+// entry can carry a note when there is genuinely something to add; it is not the
+// default, and the gate asserts the page carries none.
 
 .entry {
     @include sans;
-    // Unitless, and set here, so the row measures the same on a page that sets a
-    // line-height of its own (running text, 1.65) and on one that keeps the
-    // page's fixed 1.5rem (the archive and tag pages).
+    padding: 1rem 0;
+    border-top: 1.5px solid var(--rule);
     font-size: $text-entry;
     line-height: 1.5;
-    padding: 0.5rem $entry-pad;
-    // Bleeds on both sides, so the date column ends on the column's right edge, under
-    // the hairline of the heading above it, instead of a padding's width short of it.
-    margin: 0 (-$entry-pad) 0.25rem calc(-#{$entry-pad} - #{$entry-edge});
-    border-left: $entry-edge solid transparent;
-    border-radius: 6px;
-    transition:
-        background-color $transition-base,
-        border-left-color $transition-base;
 }
 
-// A note makes it a paragraph's worth, and a paragraph wants more air around it than
-// a line does.
-.entry--noted {
-    margin-bottom: 1.25rem;
-}
-
-// --- Head: the title, and the date beside it ------------------------------
-//
-// Two columns, the title taking what the date leaves. A grid, not a flex row that
-// wraps: a flex row moves a long title's date onto a line of its own, where a grid
-// keeps it on the title's first line and lets the title wrap beside it. (Speaking
-// titles run to two lines on a phone and at 1280px, "Inside Parloa's AI Kitchen" does.)
-//
-// The date's padding is the gap between the columns, so an Entry with no date has no
-// gap taken out of its title.
+// The date shares the title's row, and stays there however many lines the title takes.
 .entry .entry__head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.75rem;
     align-items: baseline;
 }
 
-// The same on every list, inside `.single .content` (the reading list, the speaking page)
-// and outside it (the archive). It was not: heading rules meant for prose reached in and
-// made it 700 with 19px of margin on one page and 600 on another, from one declaration, and
-// 700 in dark where light had 600. Those are defaults now that any class outranks
-// (_typography.scss), so this needs one.
 .entry__title {
     grid-column: 1;
     grid-row: 1;
     margin: 0;
-    font-size: $text-entry;
+    font-size: $text-subsection;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
     text-wrap: balance;
     color: var(--heading);
 }
 
 .entry .entry__title a {
-    color: var(--accent);
-    text-decoration: none;
-    transition: color $transition-base;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--rule);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
 }
 
-.entry .entry__icon {
-    margin-right: 8px;
-    font-size: $text-ui;
-    color: var(--muted);
-}
-
-// What it is, by the colour of its icon. The Accent for what Italo gave and what is
-// next, a teal for a panel and a purple for a podcast: the speaking page's groups, told
-// apart before the heading above them is read.
-.entry--talk .entry__icon,
-.entry--host .entry__icon,
-.entry--upcoming .entry__icon {
-    color: var(--accent);
-}
-
-.entry--panel .entry__icon {
-    color: var(--entry-panel);
-}
-
-.entry--podcast .entry__icon {
-    color: var(--entry-podcast);
-}
-
-// The date: the right-hand column. Tabular figures, so a column of years or of
-// "November 2024" lines up digit under digit, and no wrapping, so it stays one
-// unit. A source, where there is one ("Parloa Labs · June 4"), is part of the same text
-// and ends where the column does.
+// Tabular figures, so a column of dates lines up.
 .entry .entry__date {
     grid-column: 2;
     grid-row: 1;
-    padding-left: 1rem;
-    font-size: $text-caption;
+    font-size: $text-entry;
     color: var(--muted);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
 
-// --- Meta: the muted line -------------------------------------------------
-//
-// Venue and links on a talk, the author of a book. Under the title and across both
-// columns. Its pieces share a baseline and wrap onto the next line one at a time, a
-// "·" between the links only, so a wrapped line never starts on a stray dot.
 .entry .entry__meta {
     grid-column: 1 / -1;
     grid-row: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    column-gap: 0.5rem;
+    column-gap: 0.75rem;
     margin-top: 0.125rem;
-    font-size: $text-caption;
     color: var(--muted);
 }
 
 .entry .entry__links a {
     color: var(--accent);
+    font-weight: 600;
     text-decoration: none;
-    transition: color $transition-base;
 }
 
-// --- Note -----------------------------------------------------------------
-//
-// Rendered Markdown, so its paragraphs carry the column's 0.5rem margins; the Entry's
-// own spacing is what separates it from the title and from the next Entry, and a
-// paragraph inside it adds none of its own.
 .entry .entry__note {
-    margin-top: 0.25rem;
-    font-size: $text-note;
-    line-height: 1.6;
+    max-width: 42em;
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.55;
     color: var(--ink);
 }
 
@@ -173,139 +102,124 @@ $entry-edge: 3px;
     margin-top: 0.5rem;
 }
 
-// --- A book -----------------------------------------------------------------
-//
-// Compact by default: the author shares the title's line, which is where the reading
-// list's density comes from, and wraps below it when it does not fit. No separator
-// glyph between them: a "·" orphans itself at the start of the next line whenever a
-// long author list wraps ("Site Reliability Engineering" has four authors and did
-// exactly that), and CSS cannot tell when a line has wrapped, so the size and colour
-// difference separates them instead. A book has no date, so nothing here fights for
-// the row.
+// A book outside "Start Here" is a line and a sentence: smaller, with the author beside the
+// title.
 .entry--book:not(.entry--featured) .entry__head {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 0.5rem;
+    column-gap: 0.75rem;
+}
+
+.entry--book:not(.entry--featured) .entry__title {
+    font-size: $text-body;
 }
 
 .entry--book:not(.entry--featured) .entry__meta {
     margin-top: 0;
 }
 
-// --- Featured -------------------------------------------------------------
+// --- A heading and its list -----------------------------------------------
 //
-// The answer to "what should I read?" gets room to breathe: a bigger title, the author
-// on its own line and the note at reading size. Told apart by size and space alone,
-// as the rest of the reading list is (hierarchy from size, not from colour), so it has
-// no edge of its own. It had one in dark mode and not in light: the Entry row's
-// transparent edge outranked the featured rule that declared a hairline one, and the
-// dark copy of it happened to be a selector more specific. Whether the edge belonged in
-// both modes or neither was left to this stylesheet; neither, because the edge is how
-// an Entry says it is under the pointer, and a permanent one dilutes that.
-.entry--featured {
-    margin-bottom: 1.75rem;
+// A year of the archive, a kind of talk, a shelf of the reading list: the heading stands at
+// the left, in the Accent, and its Entries beside it. The archive wraps each group
+// (`.group`); in a page written in Markdown the headings and the Entries are siblings, and
+// the column itself is the grid.
+.group,
+.single .content:has(> .entry) {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 2.5rem;
 }
 
-.entry--featured .entry__title {
-    font-size: $text-subsection;
-    font-weight: 700;
-    line-height: 1.3;
+.group {
+    padding: 2.25rem 0 0;
 }
 
-.entry--featured .entry__meta {
-    margin-top: 0.25rem;
-    font-size: $text-ui;
-}
+.single .content:has(> .entry) {
+    max-width: none;
 
-.entry--featured .entry__note {
-    margin-top: 0.625rem;
-    font-size: $text-entry;
-    line-height: 1.7;
-}
-
-// --- The heading above a list ---------------------------------------------
-//
-// The heading itself is the site's (_typography.scss). What belongs here is the rule
-// under it: an h2 that heads a list of Entries (the reading list's sections, the
-// speaking page's groups) is a section of a list, and the hairline is what makes it
-// read as one. An h2 in an article has no rule.
-//
-// Found by the Entries that follow it, so the page declares nothing: `~` is any later
-// sibling, which is every h2 on those pages, and not an h2 that comes after the last
-// Entry, a closing section's, which no page has today. (The home page has no Entries,
-// Upcoming included: that is on the speaking page, and its "Beyond the Code" is not
-// reached by this rule for that reason.)
-.single .content > h2:has(~ .entry) {
-    margin-top: 4rem;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--hairline);
-}
-
-// --- Hover and focus ------------------------------------------------------
-//
-// Gated on `(hover: hover)`: on a touch screen a tap counts as hover and the state
-// sticks until the next tap lands elsewhere, so gating on a real pointer prevents a
-// stuck highlight instead of trying to clear it afterwards. Focus is styled with
-// :focus-visible and never depends on hover, so a keyboard user can always see where
-// they are, and a row containing the focused link is tinted too, so tabbing moves the
-// same marker a pointer does.
-//
-// A link underlines on hover and focus and not at rest, which keeps the lists
-// scannable; revealing it means the affordance is not carried by colour alone.
-@media (hover: hover) {
-    .entry:hover {
-        background-color: var(--accent-wash);
-        border-left-color: var(--accent);
+    > * {
+        grid-column: 1 / -1;
+        max-width: $measure;
     }
 
+    > h2 {
+        grid-column: 1;
+    }
+
+    > .entry,
+    > h2 + p {
+        grid-column: 2;
+        max-width: none;
+    }
+}
+
+.group-title,
+.single .content > h2:has(~ .entry) {
+    margin: 0;
+    font-size: $text-section;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+}
+
+.single .content > h2:has(~ .entry) {
+    padding: 3.5rem 0 1rem;
+}
+
+// The first Entry of a group starts level with its heading, with no rule over it.
+.group__list .entry:first-child,
+.single .content > h2 + .entry,
+.single .content > h2 + p + .entry {
+    border-top: 0;
+}
+
+.group__list .entry:first-child {
+    padding-top: 0;
+}
+
+.single .content > h2 + .entry {
+    padding-top: 3.5rem;
+}
+
+@media (hover: hover) {
     .entry .entry__title a:hover,
     .entry .entry__links a:hover {
         color: var(--accent-hover);
         text-decoration: underline;
-        text-underline-offset: 3px;
+        text-decoration-color: currentColor;
     }
 }
 
-.entry:focus-within {
-    background-color: var(--accent-wash);
-    border-left-color: var(--accent);
-}
+@media (max-width: 820px) {
+    .group,
+    .single .content:has(> .entry) {
+        display: block;
+    }
 
-.entry .entry__title a:focus-visible,
-.entry .entry__links a:focus-visible {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
+    .single .content > h2 + .entry,
+    .group__list .entry:first-child {
+        padding-top: 1rem;
+    }
 
-// --- Mobile ---------------------------------------------------------------
-//
-// Aligned with the site's 680px breakpoint. One column: a date beside a title
-// that is already wrapping to three lines leaves the title a strip, so the date drops
-// under the meta, small and left, where the phone shows what a thing is before when
-// it was. It drops its right alignment too -- on its own line it would otherwise sit
-// against the right edge, reading as a stray number.
-@media (max-width: 680px) {
     .single .content > h2:has(~ .entry) {
-        margin-top: 3rem;
+        padding: 2.5rem 0 0;
     }
+}
 
+@media (max-width: 680px) {
     .entry .entry__head {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .entry .entry__meta {
-        grid-row: auto;
+    .entry__title {
+        font-size: $text-subsection-small;
     }
 
+    .entry .entry__meta,
     .entry .entry__date {
         grid-column: 1;
         grid-row: auto;
-        padding-left: 0;
-        margin-top: 0.125rem;
-    }
-
-    .entry--featured .entry__title {
-        font-size: $text-subsection-small;
     }
 }

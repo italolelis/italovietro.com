@@ -36,4 +36,10 @@
 {{- $type     := .Get "type" | default "book" -}}
 {{- $featured := .Get "featured" -}}
 {{- $inner    := trim .Inner "\n" | .Page.RenderString -}}
-{{- partial "entry.html" (dict "title" $title "link" $link "meta" $author "note" $inner "kind" "book" "featured" $featured) -}}
+{{- /* A featured book is remembered on the page, for the Shelf (layouts/recommended-reading). */ -}}
+{{- $id := "" -}}
+{{- if $featured -}}
+    {{- $id = printf "book-%s" (urlize $title) -}}
+    {{- .Page.Store.SetInMap "shelf" (printf "%02d" .Ordinal) (dict "title" $title "author" $author "id" $id) -}}
+{{- end -}}
+{{- partial "entry.html" (dict "id" $id "title" $title "link" $link "meta" $author "note" $inner "kind" "book" "featured" $featured) -}}

@@ -22,7 +22,8 @@
         note      a sentence or two of HTML under the rest. Only the reading list uses
                   one; the speaking page and the archive are lists, by decision.
         kind      what it is: book, post, talk, panel, podcast, host, upcoming. Becomes
-                  `entry--<kind>`, and picks the icon a talk-like Entry has. Default post.
+                  `entry--<kind>`. Default post.
+        id        an anchor, for the Shelf to link to.
         featured  bool. The heavier treatment of the reading list's "Start Here".
         level     the heading level of the title, default 3: the h2 above a list is the
                   page's, so a title is the next one down. A page whose title is the h1
@@ -42,14 +43,12 @@
 */ -}}
 {{- $kind  := .kind | default "post" -}}
 {{- $level := .level | default 3 -}}
-{{- $icon  := index (dict "talk" "microphone" "panel" "users" "podcast" "podcast" "host" "headphones" "upcoming" "calendar-day") $kind -}}
 {{- $link  := .link | default "" -}}
 {{- $anchor := `<a href="%s"%s>%s</a>` -}}
 {{- $external := ` target="_blank" rel="noopener noreferrer"` -}}
-<div class="entry entry--{{ $kind }}{{ if .featured }} entry--featured{{ end }}{{ if .note }} entry--noted{{ end }}">
+<div class="entry entry--{{ $kind }}{{ if .featured }} entry--featured{{ end }}{{ if .note }} entry--noted{{ end }}"{{ with .id }} id="{{ . }}"{{ end }}>
     <div class="entry__head">
         {{- printf `<h%d class="entry__title">` $level | safeHTML -}}
-        {{- with $icon }}<span class="entry__icon">{{ partial "icon.html" (dict "name" . "snug" true) }}</span>{{ end -}}
         {{- with $link -}}
             <a href="{{ . }}"{{ if hasPrefix . "http" }}{{ $external | safeHTMLAttr }}{{ end }}>{{ $.title }}</a>
         {{- else -}}

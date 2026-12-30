@@ -48,8 +48,6 @@
 //   --accent-wash    the tint under a hovered Entry        7% accent  10% accent
 //   --selection      the wash behind selected text         22% accent 45% accent
 //   --selection-ink  text over a selection                 #33261f    #fff
-//   --entry-podcast  the podcast icon                      #8e4aa8    #bb8fce
-//   --entry-panel    the panel icon                        #0f766e    #5eead4
 //   --ep-ink         the Episode pages' ink                #3d4f7a    #9db0e0
 //   --on-ink         text on a filled ink                  #fff       #1c1d20
 //   --ep-fill-1..4   the sand bands of an Episode figure   sands      browns
@@ -170,18 +168,6 @@ $accent-dark: #eca183;
     --selection: #{rgba($accent, 0.22)};
     --selection-ink: #33261f;
 
-    // --- Entry types --------------------------------------------------------
-    //
-    // Talk, host and upcoming take the Accent. A podcast and a panel each keep a hue
-    // of their own so the types stay tellable apart at a glance. These are icon
-    // colours, so the threshold is 3:1, and every value clears it: 4.96:1 and 6.54:1 for
-    // the podcast, 4.78:1 and 11.70:1 for the panel. Panel is teal
-    // rather than a fourth warm hue: it has to be separable from both the clay and
-    // the purple, and the cool side of the wheel is the only place left that manages
-    // both at icon size.
-    --entry-podcast: #8e4aa8;
-    --entry-panel: #0f766e;
-
     // --- The Episode pages --------------------------------------------------
     //
     // One ink, the indigo the watercolours are painted in, so the furniture and the
@@ -293,8 +279,6 @@ $accent-dark: #eca183;
     --selection: #{rgba($accent, 0.45)};
     --selection-ink: #fff;
 
-    --entry-podcast: #bb8fce;
-    --entry-panel: #5eead4;
 
     --ep-ink: #9db0e0;
     --on-ink: #1c1d20;

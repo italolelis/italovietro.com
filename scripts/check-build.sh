@@ -682,10 +682,8 @@ echo 'Speaking page separates talks from podcasts'
 # When a group gets a newer Entry than the ones above it, move the group and this line.
 in_order "$EN_SPEAKING" '>Podcast Appearances<.*Roundtables<.*>Conference Talks<.*>The Critical Channel<' 'en groups are in order of their newest entry'
 in_order "$PT_SPEAKING" '>Participações em Podcasts<.*>Painéis e Mesas Redondas<.*>Palestras<.*>The Critical Channel<' 'and so are the pt-br ones'
-rule_sets '\.featured-image--stage img' 'aspect-ratio:5 / 2' 'the stage photo is cropped by ratio: a fixed height cut the top off his head'
-rule_sets '\.featured-image img' 'max-height:200px' 'and only there: the picture on a post keeps its strip'
-contains "$EN_SPEAKING" 'alt="Italo Vietro on stage' 'and its alt text says what it shows'
-contains "$PT_SPEAKING" 'alt="Italo Vietro no palco' 'in both languages'
+rule_sets '\.featured-image img' 'max-height:200px' 'the picture on a post keeps its strip'
+absent_from "$EN_SPEAKING" '<img' 'the speaking page is a list: the stage photo is in the speaker kit'
 contains "$EN_SPEAKING" 'Conference Talks' 'en talks have their own heading'
 contains "$EN_SPEAKING" 'Podcast Appearances' 'en podcast appearances have their own heading'
 contains "$PT_SPEAKING" '>Palestras<' 'pt-br talks have their own heading'
@@ -1190,7 +1188,8 @@ rule_sets '\.menu-item\.active' 'color:var\(--accent\)' 'the active nav item tak
 rule_sets '\.menu-item\.active' 'text-decoration:underline' 'and an underline, for a reader who does not see the colour'
 occurs "$EN_ABOUT" '"menu-item active" href=/about/ aria-current=page' 1 'the current section is marked, for a screen reader too'
 occurs "$PT_ABOUT" '"menu-item active" href=/pt-br/sobre/ aria-current=page' 1 'and in pt-br too'
-rule_sets '\.group-title' 'color:var\(--muted\)' 'archive year headings stay muted rather than accented'
+rule_sets '\.group-title' 'color:var\(--accent\)' 'the heading beside a list takes the Accent, a year of the archive'
+rule_sets '\.single \.content>h2:has\(~\.entry\)' 'color:var\(--accent\)' 'and a kind of talk or a part of the reading list, found by the Entries after it, not by a page'
 rule_lacks '\.single \.content h2' 'color:var\(--accent' 'section headings stay uncoloured'
 
 # Four networks, and no fifth: LoveIt's bumps kept switching on others nobody chose
@@ -1214,6 +1213,16 @@ contains "$PUBLIC/licenses.txt" 'Font Awesome Free' 'whoever drew them is credit
 contains "$PUBLIC/licenses.txt" 'DILLONZQ.COM' 'and LoveIt, for the styles that began there'
 
 echo 'Reading list'
+# The Shelf: the featured books, spines out, each opening what is said about it below.
+for page in "$EN_READING" "$PT_READING"; do
+    name=${page#"$PUBLIC"/}
+    same_count "$page" 'class=shelf__book' 'entry--featured' "a spine for every featured book ($name)"
+    for id in $(grep -oE 'class=shelf__book href=#[^ >]+' "$page" | sed 's/.*#//'); do
+        contains "$page" "id=$id>" "the spine $id opens its Entry ($name)"
+    done
+done
+for ground in sage sky blush sand; do contrast_of ink "$ground" 4.5 "a title reads on a $ground spine"; done
+contrast_of on-clay wall-depth 4.5 'and on the dark clay one'
 nowhere '[Book Title]' 'the placeholder entry appears nowhere'
 absent_from "$EN_READING" 'icon--star' 'no star ratings remain'
 absent_from "$EN_READING" '<h4' 'entry titles are h3, leaving no gap in the heading outline'
@@ -1234,8 +1243,7 @@ absent_from "$CSS" '.single .content>ul:first-of-type' 'no rule styles the first
 rule_sets ':where\(\.single \.content\) ul' 'list-style-type:disc' 'top-level lists keep their bullets site-wide'
 rule_lacks '(\.single \.content|:where\(\.single \.content\))[ >]ul' 'list-style:none' 'and nothing takes them off again'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type' 'display:flex' 'the reading list keeps its nav strip, behind its own Entries'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'content:"\\00B7"' 'with the dots between its links'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a' 'color:var\(--muted\)' 'its links are muted text, in both modes, still scoped to the reading list'
+rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a' 'color:var\(--accent\)' 'its links are links, still scoped to the reading list'
 rule_sets '\.single \.content:has\(\.entry--book\) h2\+p' 'color:var\(--muted\)' 'and so are its section lines, which have one rule and so one guard'
 # What the CSS is aimed away from: the ladder is a plain list in the page, in both
 # languages, on a page that renders no Entry.
@@ -1306,13 +1314,12 @@ absent_from "$PT_SPEAKING" '>Event<' 'pt-br has no English Event'
 # Upcoming is a list of Entries too, rendered through the same partial. It renders
 # nothing -- not even its heading -- while data/upcoming.yaml has no future date, which
 # is most of the time, so this asserts whichever half the data allows: with none, no
-# heading and no Entry; with one, the heading opens a list of Entries that carry a
-# calendar icon, a title and a date. (The general count matches above already require
+# heading and no Entry; with one, the heading opens a list of Entries that carry
+# a title and a date. (The general count matches above already require
 # each Upcoming Entry to have a title, a date and a venue.)
 for page in "$EN_SPEAKING" "$PT_SPEAKING"; do
     if grep -qF 'entry--upcoming' "$page"; then
         in_order "$page" '<h2 class=upcoming-title>[^<]+</h2><div class="entry entry--upcoming">' "an Upcoming heading opens its Entries (${page#"$PUBLIC"/})"
-        contains "$page" 'icon--calendar-day' 'and each carries the calendar icon'
     else
         absent_from "$page" 'upcoming-title' "with nothing upcoming there is no heading either (${page#"$PUBLIC"/})"
     fi
@@ -1336,7 +1343,7 @@ done
 # The two weights of a book, in the stylesheet: compact puts the author on the title's
 # line, featured gives it room. And neither has an edge of its own, in either mode.
 rule_sets '\.entry--book:not\(\.entry--featured\) \.entry__head' 'display:flex' "a compact book's author shares its title's line"
-rule_sets '\.entry--featured \.entry__title' 'font-size:1\.375rem' 'a featured title is a step up the scale'
+rule_sets '\.entry--book:not\(\.entry--featured\) \.entry__title' 'font-size:1\.1875rem' 'and is a step smaller than a featured one'
 rule_lacks '\.entry--featured.*' 'border-left' 'a featured Entry has no edge of its own: size and space say it is featured'
 
 # The stylesheet's half of "one": no per-page stylesheet restates an Entry's title, meta
@@ -1468,8 +1475,6 @@ token accent-hover '#7a2f16' '#f7c3ad' 'the Accent on hover'
 token accent-wash 'rgba(155,64,33,0.07)' 'rgba(236,161,131,0.1)' 'the tint under a hovered Entry'
 token selection 'rgba(155,64,33,0.22)' 'rgba(155,64,33,0.45)' 'the wash behind selected text'
 token selection-ink '#33261f' '#fff' 'text over a selection'
-token entry-podcast '#8e4aa8' '#bb8fce' 'the podcast icon'
-token entry-panel '#0f766e' '#5eead4' 'the panel icon'
 token ep-ink '#3d4f7a' '#9db0e0' 'the Episode ink'
 token on-ink '#fff' '#1c1d20' 'text on a filled ink'
 token ep-fill-1 '#e9e0d5' '#33271f' 'figure fill 1'
@@ -1514,8 +1519,6 @@ for ground in sand blush sage sky; do
     contrast_of muted "$ground" 4.5 "muted text on the $ground ground"
     contrast_of accent "$ground" 4.5 "the Accent on the $ground ground"
 done
-contrast_of entry-podcast paper 3 'the podcast icon, which is not text'
-contrast_of entry-panel paper 3 'the panel icon'
 contrast_of ep-ink paper 4.5 'the Episode ink on the page'
 contrast_of on-ink ep-ink 4.5 'text on a filled Episode ink'
 contrast_of ep-bar paper 3 'the guess bar, which is not text'
@@ -1555,26 +1558,15 @@ rule_sets '\.plate--hero' 'margin-top:0' 'a hero Plate sits straight under the m
 rule_sets '\.plate--spot' 'grid-template-columns:3fr 2fr' 'a spot Plate is three fifths of the Measure, its caption beside it'
 rule_sets '\.portrait__sizes a' 'border-bottom:1px solid var\(--hairline\)' 'the headshot links are underlined in the hairline'
 rule_sets '\.portrait__sizes a:hover' 'color:var\(--accent\)' 'and take the Accent when pointed at'
-rule_sets '\.entry \.entry__title a' 'color:var\(--accent\)' 'an Entry title, in the archive and on every list, is a link, so the Accent'
+rule_sets '\.entry \.entry__title a' 'text-decoration:underline' 'an Entry title that goes somewhere is underlined, on every list'
 rule_sets '\.entry \.entry__title a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
 rule_sets '\.entry \.entry__date' 'color:var\(--muted\)' 'Entry dates are muted'
-rule_sets '\.group-title' 'border-bottom:1px solid var\(--hairline\)' 'year headings sit on a hairline'
-rule_sets '\.single \.content>h2:has\(~\.entry\)' 'border-bottom:1px solid var\(--hairline\)' 'a heading above a list of Entries sits on a hairline, on the reading list and the speaking page alike: found by the Entries after it, not by a page'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'color:var\(--muted\)' 'the dots in the reading-list nav are muted'
-rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a:hover' 'color:var\(--accent\)' 'and its links take the Accent when pointed at'
+rule_sets '\.entry' 'border-top:1\.5px solid var\(--rule\)' 'a rule parts one Entry from the next'
 rule_sets '\.entry \.entry__note' 'color:var\(--ink\)' 'a note is body text'
-rule_sets '\.entry \.entry__icon' 'color:var\(--muted\)' 'an Entry icon is muted until its kind says otherwise'
 rule_sets '\.entry \.entry__meta' 'color:var\(--muted\)' 'the venue and the author are muted'
 rule_sets '\.entry \.entry__links a' 'color:var\(--accent\)' 'links on the meta line are links, so the Accent'
 rule_sets '\.entry \.entry__links a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
-rule_sets '\.entry--talk \.entry__icon' 'color:var\(--accent\)' 'a talk is the Accent'
-rule_sets '\.entry--host \.entry__icon' 'color:var\(--accent\)' 'so is a hosted show'
-rule_sets '\.entry--upcoming \.entry__icon' 'color:var\(--accent\)' 'and so is what is next, in both modes'
-rule_sets '\.entry--panel \.entry__icon' 'color:var\(--entry-panel\)' 'a panel is teal'
-rule_sets '\.entry--podcast \.entry__icon' 'color:var\(--entry-podcast\)' 'a podcast is purple'
-rule_sets '\.entry:hover' 'background-color:var\(--accent-wash\)' 'a hovered Entry is washed with the Accent, on every list'
-rule_sets '\.entry:hover' 'border-left-color:var\(--accent\)' 'and gains an Accent edge'
-rule_sets '\.entry:focus-within' 'background-color:var\(--accent-wash\)' 'a focused one gets the same'
+nowhere 'entry__icon' 'no kind of Entry has a colour or an icon of its own: terracotta is the one strong colour (ADR-0008)'
 rule_sets 'a:focus-visible' 'outline:2px solid var\(--accent\)' 'the focus ring is the Accent'
 rule_lacks '.*fixed-button.*' 'outline' 'and the button to the top does not take it off'
 rule_sets '::selection' 'color:var\(--selection-ink\)' 'selected text takes its colour from the token'
@@ -1711,8 +1703,8 @@ else
 fi
 # And a value only this site uses is written once. These were each written in the light
 # stylesheet and again for dark, and again for the dead [theme=auto] copy, up to 36 times.
-for value in '#9db0e0' '#bb8fce' '#5eead4' '#9a8575' '#1c1d20' '#cfc5ae' '#3e3027' '#564539' '#26343a' '#2d362b' \
-             '#8e4aa8' '#0f766e' '#fbf8f3' '#7d6a5c' '#efe7d4' '#c9bbab' '#d9e2e3' '#dbe0d3' '#9b4021' '#eca183'; do
+for value in '#9db0e0' '#9a8575' '#1c1d20' '#cfc5ae' '#3e3027' '#564539' '#26343a' '#2d362b' \
+             '#fbf8f3' '#7d6a5c' '#efe7d4' '#c9bbab' '#d9e2e3' '#dbe0d3' '#9b4021' '#eca183'; do
     occurs "$CSS" "$value" 1 "$value is written once"
 done
 
