@@ -682,7 +682,7 @@ echo 'Speaking page separates talks from podcasts'
 # When a group gets a newer Entry than the ones above it, move the group and this line.
 in_order "$EN_SPEAKING" '>Podcast Appearances<.*Roundtables<.*>Conference Talks<.*>The Critical Channel<' 'en groups are in order of their newest entry'
 in_order "$PT_SPEAKING" '>Participações em Podcasts<.*>Painéis e Mesas Redondas<.*>Palestras<.*>The Critical Channel<' 'and so are the pt-br ones'
-rule_sets '\.featured-image img' 'max-height:200px' 'the picture on a post keeps its strip'
+rule_sets '\.featured-image img' 'aspect-ratio:5 / 2' 'the picture on a post is a strip, cropped by ratio'
 absent_from "$EN_SPEAKING" '<img' 'the speaking page is a list: the stage photo is in the speaker kit'
 contains "$EN_SPEAKING" 'Conference Talks' 'en talks have their own heading'
 contains "$EN_SPEAKING" 'Podcast Appearances' 'en podcast appearances have their own heading'
@@ -1140,10 +1140,10 @@ contains "$PUBLIC/do-job-titles-matter/index.html" '👨‍⚖️ Democratic dec
 # entry, the tag icon, the arrows -- is asserted gone.
 echo 'The masthead and a post: stylesheet'
 rule_sets '\.masthead' 'max-width:800px' 'the masthead is the 800px Measure, so the headline starts on the prose edge'
-rule_sets '\.masthead__kicker' 'text-transform:uppercase' 'a kicker is small caps'
+rule_lacks '.*' 'text-transform:uppercase' 'nothing is set in small capitals: a kicker is a short line a step under the text'
 rule_sets '\.masthead__kicker' 'color:var\(--muted\)' 'in the muted colour'
-rule_sets '\.masthead__kicker a' 'color:var\(--heading\)' 'a category, which is the lead of its kicker, a step darker'
-rule_sets '\.masthead__kicker a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
+rule_sets '\.masthead__kicker a' 'color:var\(--accent\)' 'a category, which is the lead of its kicker, is the Accent: it is a link'
+rule_sets '\.masthead__kicker a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
 rule_sets '\.masthead__meta' 'font-size:\.875rem' 'the meta line is the scale'"'"'s ui step'
 rule_sets '\.masthead__line' 'display:block' 'and each line of it is its own block'
 rule_sets '\.masthead__meta a' 'border-bottom:1px solid var\(--hairline\)' 'the byline is a link on a hairline'
@@ -1153,7 +1153,6 @@ rule_sets '\.episode \.masthead__title' 'font-size:3\.75rem' 'an Episode page li
 rule_sets '\.episode \.masthead__title' 'font-weight:600' 'at the weight of every headline'
 rule_lacks '\.masthead.*' 'font-family:(Charter|Georgia)' 'no masthead rule spells out a stack'
 rule_lacks '.*toc.*::?before' 'content' 'a Contents entry has no amber mark before it'
-rule_sets '\.toc-title' 'text-transform:uppercase' 'the Contents title is a kicker'
 rule_sets '\.toc-content a' 'color:var\(--muted\)' 'its entries are muted'
 rule_sets '#toc-auto a\.active' 'color:var\(--accent\)' 'and the one you are reading, in the floating box, takes the Accent'
 rule_sets '#toc-auto' 'border-left:1px solid var\(--rule\)' 'the floating box has a hairline down its side'
@@ -1165,7 +1164,6 @@ rule_sets '\.post-tags li:not\(:last-child\)::after' 'content:"\\00B7"' 'tags ar
 rule_sets '\.post-tags a' 'color:var\(--muted\)' 'a tag is muted'
 rule_sets '\.post-tags a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
 rule_sets '\.post-share__links a' 'color:var\(--muted\)' 'a share link is muted'
-rule_sets '\.post-share__label' 'text-transform:uppercase' 'under a kicker label'
 rule_sets '\.post-nav a' 'color:var\(--heading\)' 'the neighbouring posts are titled in the heading colour'
 rule_sets '\.post-nav a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
 rule_lacks '.*\.post-nav::?(before|after)' 'content' 'nothing empty becomes a flex item beside them'
@@ -1413,12 +1411,11 @@ rule_sets ':where\(\.single \.content\) table' 'font-family:var\(--global-font-f
 rule_sets ':where\(\.single \.content\) figcaption' 'font-family:var\(--global-font-family\)' 'and so are figure captions'
 # What LoveIt decorated and this site does not. A blockquote was a blue box with a thick
 # blue bar -- a second accent unrelated to the palette (docs/adr/0001) -- and every heading
-# carried an amber "#" or "|" before it. A quote is set in italic behind a quiet rule;
-# a heading is just the words. An Episode page's quotes are its own, set upright.
-rule_lacks '.*blockquote' 'background' 'a blockquote is not a box, in either mode'
-rule_sets '\.single \.content blockquote' 'font-style:italic' 'it is italic, behind a rule'
-rule_sets '\.single \.content blockquote' 'border-left:2px solid var\(--rule\)' 'the bar is the rule colour, a grey and not an accent'
-rule_sets '\.episode \.content \.ep-moment blockquote' 'font-style:normal' 'an Episode quote stays upright'
+# carried an amber "#" or "|" before it. A quote is on one of the
+# site's own grounds; a heading is just the words. An Episode page's quotes are its own.
+rule_sets '\.single \.content blockquote' 'background:var\(--blush\)' 'a quotation is on the blush ground'
+rule_lacks '\.single \.content blockquote' 'border-left|font-style' 'with no bar beside it and no italic'
+rule_sets '\.episode \.content \.ep-moment blockquote' 'background:none' 'an Episode quote stays on the page'
 rule_lacks '.*[ >]h[1-6]::?before' 'content' 'headings carry no accent mark'
 nowhere 'header-mark' 'nor any markup for one'
 # What Markdown may write in the column is styled inside `:where()`, which weighs nothing,
@@ -1574,11 +1571,12 @@ rule_sets '::selection' 'color:var\(--selection-ink\)' 'selected text takes its 
 # The Episode pages, the largest single user of colour. Each is one rule for both modes.
 # The ruler is printed paper in both, so its ink is a constant, and its ticks are that
 # ink at an alpha.
-rule_sets '\.masthead__lead' 'color:var\(--heading\)' 'the lead of a kicker, a show or a category, is a heading colour'
+rule_sets '\.masthead__lead' 'color:var\(--accent\)' 'the lead of a kicker, a show or a category, is the Accent'
 rule_sets '\.masthead__meta' 'color:var\(--muted\)' 'the meta line is muted'
 rule_sets '\.masthead__meta strong' 'color:var\(--heading\)' 'with its figures a step up'
 rule_sets '\.episode \.ep-disclaimer' 'color:var\(--ink\)' 'the disclaimer is body text, not fine print'
-rule_sets '\.episode \.ep-disclaimer' 'border:1px solid var\(--rule\)' 'outlined in the rule colour'
+rule_sets '\.episode \.ep-disclaimer' 'background:var\(--sky\)' 'on a ground of its own'
+contrast_of ep-ink sky 4.5 'where the Episode ink reads too'
 rule_sets '\.episode \.ep-disclaimer strong' 'color:var\(--ep-ink\)' 'its emphasis in the Episode ink'
 rule_sets '\.episode \.ep-disclaimer a' 'color:var\(--accent\)' 'and its link, being a link, in the Accent'
 rule_sets '\.episode \.content \.ep-chapter' 'border-bottom:1px solid var\(--hairline\)' 'a chapter sits on a hairline'
@@ -1605,7 +1603,7 @@ rule_lacks '\.episode \.ep-timeline__moment(\.is-hot)?' 'var\(--ep-ink\)' 'and n
 contrast_of ep-ruler-ink ep-paper 3 'so the dot under the pointer stands out from the ruler it is printed on, in both modes'
 contains "$CSS" 'rgba(61,79,122,0.55)' 'its ticks are that ink at an alpha, computed from the one value'
 rule_sets '\.episode \.content \.ep-hl__lesson' 'background:var\(--ep-lesson\)' 'the lesson box is the lesson token'
-rule_sets '\.episode \.content \.ep-hl__lesson' 'border-left:3px solid var\(--ep-ink\)' 'with an ink edge'
+rule_lacks '\.episode \.content \.ep-hl__lesson' 'border-left' 'with no bar beside it'
 rule_sets '\.episode \.content \.ep-hl__lesson-kicker' 'color:var\(--ep-ink\)' 'and an ink kicker'
 rule_sets '\.episode \.content \.ep-viz' 'border-top:2px solid var\(--heading\)' 'a figure opens on a heavy rule'
 rule_sets '\.episode \.content \.ep-viz' 'border-bottom:1px solid var\(--rule\)' 'and closes on a hairline'
