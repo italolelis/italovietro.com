@@ -2,13 +2,12 @@
 // Typography: one voice for the whole site
 // ==============================
 //
-// Serif to read, sans to navigate (docs/adr/0006).
+// Serif to read, sans for everything else (docs/adr/0006, as docs/adr/0008 amends it).
 //
-// A headline, a dek and the running text of an article are set in a serif. Everything
-// you use to get around, or to scan -- the header, the footer, a kicker, a meta line,
-// a list of Entries, a table, a caption -- stays in the system sans. It is how a
-// newspaper feature sets a page: the reading is in one face and the furniture around
-// it is in another, so you can tell at a glance which is which.
+// The running text of an article is set in Literata, a serif made for reading on a screen.
+// A headline and everything you use to get around, or to scan -- the header, the footer, a
+// kicker, a meta line, a list of Entries, a table, a caption -- is in Wix Madefor Display.
+// So the serif means one thing: this is the part to read.
 //
 // This file owns the voice, and every page stylesheet reads from it:
 //
@@ -26,13 +25,11 @@
 // other files; the heading rules are all in here now and none are restated, so which
 // file comes last no longer decides one.
 //
-// No webfont is loaded (ADR-0002). Charter ships with macOS and iOS, Sitka and
-// Cambria with Windows, Bitstream Charter with most Linux desktops, and Georgia is
-// everywhere else. Typography stays at the mercy of the visitor's OS, which is the
-// trade that ADR already made for the sans.
+// Both faces are served from this site; the files, and what stands in for them until they
+// arrive, are in _values.scss.
 
 // --- The two stacks ------------------------------------------------------
-$serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", Georgia, serif;
+$serif: Literata, "Reading Fallback", Georgia, serif;
 
 // A custom property because the stack is long and every headline names it: pasted
 // into each rule it can drift by one family in one place and look identical in a
@@ -93,14 +90,14 @@ $measure: 800px;
 // --- Masthead pieces -----------------------------------------------------
 
 // The headline of a page or a post, and of the Greeting, which is the home page's.
-// Bold, tightly set, balanced: a title wraps into two even lines instead of one
+// Semibold, tightly set, balanced: a title wraps into two even lines instead of one
 // long one and a stranded word.
 @mixin headline($size: $text-headline, $small: $text-headline-small) {
-    @include serif;
+    @include sans;
     font-size: $size;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
 
     @media (max-width: 680px) {
@@ -109,14 +106,13 @@ $measure: 800px;
 }
 
 // The step above it, for a page that is the feature and not an entry in a list --
-// an Episode page. Larger, and at the regular weight: past about 3rem a serif at
-// bold shouts, and at regular it reads as set.
+// an Episode page. The same face and weight, larger and set a little tighter.
 @mixin display {
-    @include serif;
+    @include sans;
     font-size: $text-display;
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     text-wrap: balance;
 
     @media (max-width: 680px) {
@@ -124,12 +120,11 @@ $measure: 800px;
     }
 }
 
-// The line under a headline that says what the piece is. Italic, so it cannot be
-// taken for the first paragraph.
+// The line under a headline that says what the piece is. In the headline's face, so it
+// cannot be taken for the first paragraph, which is in the serif.
 @mixin dek {
-    @include serif;
+    @include sans;
     font-size: $text-subsection;
-    font-style: italic;
     line-height: 1.45;
     color: var(--heading);
     text-wrap: pretty;
@@ -342,7 +337,7 @@ $measure: 800px;
 // in from here is what made a page's rules lose to the site's on specificity, one
 // heading at a time.
 //
-// Serif, bold, no ornament. LoveIt prefixed every heading with a "#" or "|" in the
+// Sans, semibold, no ornament. LoveIt prefixed every heading with a "#" or "|" in the
 // accent; the "#" read as markdown that failed to render and was one of amber's four
 // jobs (docs/adr/0001), and the "|" is the same job again.
 //
@@ -355,8 +350,9 @@ $measure: 800px;
 .single .content > h4,
 .single .content > h5,
 .single .content > h6 {
-    @include serif;
-    font-weight: 700;
+    @include sans;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     text-wrap: balance;
 }
 
@@ -436,10 +432,8 @@ $measure: 800px;
 // --- Heading colour ------------------------------------------------------
 //
 // One token, `--heading`, for every headline: a title, an article's headings, and the
-// headings inside what a shortcode renders. Dark mode gives it a brighter value than
-// the body text under it. It used to share the body colour there, so hierarchy rested
-// on size alone and every page read flat; light never had the problem, its body text
-// being a near-black that is already the strongest thing on the page.
+// headings inside what a shortcode renders. It has the value of
+// the body text in both modes: a headline is told by its size and its face.
 //
 // Every heading in the column, not only the column's direct children: an Entry's title is
 // an h3 inside its header and the home page's section heading is inside a wrapper. Colour

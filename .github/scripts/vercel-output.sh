@@ -43,11 +43,16 @@ cp -r "$PUBLIC" "$OUT/static"
 # is none. The bare /apps/earthmarks gets its own redirect before "filesystem":
 # trailingSlash only adds the slash to paths that exist here, so without it the
 # link without a slash was a 404.
+# The stylesheet and the scripts carry a hash of their content in their names, and a font
+# its version, so what is behind one of those URLs never changes: a browser may keep it for
+# a year and not ask again. Vercel's default asks on every page. "continue" lets the
+# request go on to the file.
 cat > "$OUT/config.json" <<'JSON'
 {
   "version": 3,
   "trailingSlash": true,
   "routes": [
+    { "src": "/(css|js|fonts)/[^/]*\\.(css|js|woff2)", "headers": { "Cache-Control": "public, max-age=31536000, immutable" }, "continue": true },
     { "src": "/apps/earthmarks", "status": 308, "headers": { "Location": "/apps/earthmarks/" } },
     { "handle": "filesystem" },
     { "src": "/apps/earthmarks/(.*)", "dest": "https://earthmarks.vercel.app/$1" },

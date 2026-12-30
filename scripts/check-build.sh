@@ -1185,7 +1185,7 @@ rule_sets '\.masthead__meta a' 'border-bottom:1px solid var\(--hairline\)' 'the 
 rule_sets '\.masthead__meta a:hover' 'color:var\(--accent\)' 'which takes the Accent when pointed at'
 rule_sets '\.masthead__title' 'margin:0 0 1\.1rem' 'a headline inside a masthead takes no top margin of its own'
 rule_sets '\.episode \.masthead__title' 'font-size:3\.75rem' 'an Episode page lifts the headline to the display step'
-rule_sets '\.episode \.masthead__title' 'font-weight:400' 'at the regular weight, as it was'
+rule_sets '\.episode \.masthead__title' 'font-weight:600' 'at the weight of every headline'
 rule_lacks '\.masthead.*' 'font-family:(Charter|Georgia)' 'no masthead rule spells out a stack'
 rule_lacks '.*toc.*::?before' 'content' 'a Contents entry has no amber mark before it'
 rule_sets '\.toc-title' 'text-transform:uppercase' 'the Contents title is a kicker'
@@ -1238,7 +1238,7 @@ rule_sets '\.post-share__links a' 'min-height:2\.75rem' 'a share link is as tall
 
 # The icons are inline, and only the ones a page shows.
 echo 'Icons'
-fonts=$(find "$PUBLIC" -path '*fontawesome*' -o -name '*.woff*' -o -name '*.ttf' | head -1)
+fonts=$(find "$PUBLIC" -path '*fontawesome*' | head -1)
 if [ -z "$fonts" ]; then ok 'no icon font is published'; else bad "no icon font is published ($fonts)"; fi
 bare=$(grep -rlE --include='*.html' 'class="?[^">]*\bfa[srb]? fa-|<i class' "$PUBLIC" || true)
 if [ -z "$bare" ]; then ok 'no page asks for one'; else bad "no page asks for one: $(echo $bare)"; fi
@@ -1397,8 +1397,8 @@ rule_sets '\.entry__title' 'font-weight:600' 'and has one weight, so a title is 
 # The serif existed on the two Episode pages and nowhere else, declared in the last
 # stylesheet imported, so no other page could reach it; a post's title was the
 # theme's 1.6rem sans while the Episode title above a near-identical masthead was a
-# 60px serif. These assert the rule rather than any one page: every headline takes
-# the one stack, running text takes it, and what you navigate by does not.
+# 60px serif. These assert the rule rather than any one page: running text takes the
+# serif, and nothing else does, headlines included (ADR-0008).
 #
 # The stack is a custom property, written once, and every use is `var(--font-serif)`.
 # That is what makes "a post title, the archive title and an Episode title compile
@@ -1406,21 +1406,22 @@ rule_sets '\.entry__title' 'font-weight:600' 'and has one weight, so a title is 
 # one family name in one place, and look identical in a diff. The sans is
 # `--global-font-family`.
 echo 'One type voice: serif to read, sans to navigate'
-occurs "$CSS" 'Bitstream Charter' 1 'the serif stack is written once'
-rule_sets ':root' '--font-serif: ?Charter' 'and named as a custom property, for every use to read'
-absent_from "$CSS" 'font-family:system-ui,-apple-system,Segoe UI,Roboto,Emoji' 'no page stylesheet spells out the sans stack either'
-# Headlines: a post, the archive and an Episode page each say `var(--font-serif)`,
+occurs "$CSS" 'Literata,Reading Fallback' 1 'the serif stack is written once'
+rule_sets ':root' '--font-serif: ?Literata' 'and named as a custom property, for every use to read'
+occurs "$CSS" 'Display Fallback' 2 'the sans stack is written once too: its stand-in is named by its @font-face and by the stack'
+# Headlines: a post, the archive and an Episode page each say `var(--global-font-family)`,
 # and that is one stack, so the three cannot disagree.
-rule_sets '\.single-title' 'font-family:var\(--font-serif\)' 'a title is set in the serif, a post'"'"'s and the archive'"'"'s'
-rule_sets '\.episode \.masthead__title' 'font-family:var\(--font-serif\)' 'and so is an Episode page title, from the same stack'
-rule_sets '\.home-greeting' 'font-family:var\(--font-serif\)' 'the Greeting is a headline, so it is serif too'
-rule_sets '\.single \.content>h2' 'font-family:var\(--font-serif\)' 'article section headings are serif'
-rule_sets '\.single \.content>h3' 'font-family:var\(--font-serif\)' 'and so are its subheadings'
+rule_sets '\.single-title' 'font-family:var\(--global-font-family\)' 'a title is set in the sans, a post'"'"'s and the archive'"'"'s'
+rule_sets '\.episode \.masthead__title' 'font-family:var\(--global-font-family\)' 'and so is an Episode page title, from the same stack'
+rule_sets '\.home-greeting' 'font-family:var\(--global-font-family\)' 'the Greeting is a headline, so it is sans too'
+rule_sets '\.single \.content>h2' 'font-family:var\(--global-font-family\)' 'article section headings are sans'
+rule_sets '\.single \.content>h3' 'font-family:var\(--global-font-family\)' 'and so are its subheadings'
 # Not the headings inside a shortcode: an Entry title is an h3 too, and it is a title
 # in a list, not a subhead. An article rule that reached it would also outrank the
 # Entry's own, which is how the speaking page's titles once grew to 1.375rem.
-rule_lacks '\.single \.content h[1-6]' 'font-family:var\(--font-serif\)' 'no article heading rule reaches into the markup of an Entry'
-rule_sets '\.masthead__dek' 'font-family:var\(--font-serif\)' 'a dek is serif'
+rule_lacks '\.single \.content h[1-6]' 'font-family' 'no article heading rule reaches into the markup of an Entry'
+rule_sets '\.home-beyond h2' 'font-family:var\(--global-font-family\)' 'and so is the one heading on the home page'
+rule_sets '\.masthead__dek' 'font-family:var\(--global-font-family\)' 'a dek is sans, so it is not taken for the first paragraph'
 # Running text. The paragraph has no rule of its own: it inherits from the column,
 # so a post, About and an Episode page read in the same face.
 rule_sets '\.single \.content' 'font-family:var\(--font-serif\)' 'running text on posts, About and Episode pages is serif'
@@ -1905,6 +1906,29 @@ nowhere 'G-KYX115R541' 'the retired Google measurement id appears nowhere'
 echo 'Fonts'
 nowhere 'fonts.googleapis.com' 'no reference to the external font host'
 nowhere 'fonts.gstatic.com' 'no reference to the external font CDN'
+# Two faces, served from here (ADR-0008), and what they weigh is part of the decision. A
+# font file is published only from static/fonts; the two every page is set in are preloaded
+# and stay under 45 KB together; and each has a stand-in of the same size, or the page
+# jumps when it arrives.
+strays=$(find "$PUBLIC" \( -name '*.woff*' -o -name '*.ttf' -o -name '*.otf' \) ! -path "$PUBLIC/fonts/*" | head -1)
+if [ -z "$strays" ]; then ok 'every font is in /fonts/'; else bad "every font is in /fonts/ ($strays)"; fi
+occurs "$EN_HOME" 'rel=preload href=/fonts/' 2 'two fonts are preloaded, and no more'
+weight=0
+for font in $(grep -oE '/fonts/[a-z0-9-]+\.woff2' "$EN_HOME" | sort -u); do
+    exists "$PUBLIC$font" "the preloaded $font is published"
+    contains "$CSS" "$font" 'and it is the one the stylesheet asks for'
+    weight=$((weight + $(wc -c < "$PUBLIC$font")))
+done
+if [ "$weight" -gt 0 ] && [ "$weight" -le 46080 ]; then ok "they weigh $weight bytes together, under 45 KB"; else bad "they weigh $weight bytes together, over 45 KB or nothing"; fi
+occurs "$CSS" 'font-display:swap' 4 'text is readable before any of them arrives'
+occurs "$CSS" '{font-family:"Display Fallback";src:local("Arial");size-adjust:' 1 'the sans has a stand-in cut to its size'
+occurs "$CSS" '{font-family:"Reading Fallback";src:local("Georgia");size-adjust:' 1 'and so has the serif'
+# What every page downloads besides its own HTML and pictures, compressed as it travels.
+# The limits leave room for the redesign, and none for a library.
+css_weight=$(gzip -9c "$CSS" | wc -c); js_weight=$(cat "$PUBLIC"/js/site.*.js | gzip -9c | wc -c)
+if [ "$css_weight" -le 16384 ]; then ok "the stylesheet travels as $css_weight bytes, under 16 KB"; else bad "the stylesheet travels as $css_weight bytes, over 16 KB"; fi
+if [ "$js_weight" -le 3072 ]; then ok "the script on every page travels as $js_weight bytes, under 3 KB"; else bad "the script on every page travels as $js_weight bytes, over 3 KB"; fi
+contains "$PUBLIC/licenses.txt" 'The Literata Project Authors' 'and whoever drew them is credited'
 
 # Every asset is served from this origin. Outbound <a href> links in content are
 # untouched by these -- they are destinations a visitor chooses, not resources
