@@ -1,0 +1,32 @@
+{{- /*
+    The link to this page in the site's other language, for both headers.
+
+    It was the theme's: a globe icon with a <select> laid over it at zero opacity,
+    inside an <a> that went nowhere. A keyboard met two stops for one control, and the
+    one that worked was invisible, focus ring included; a screen reader met a select
+    with no name. There are two languages here, so there is one other page to go to, and
+    going to a page is what a link is for. It says the language in that language, and
+    works without JavaScript.
+
+    Called with `page` and `full` (the whole name, for the menu on a phone; the
+    desktop bar has room for the code). A page with no translation prints nothing; the
+    404 page, which has none, links to the other language's home.
+*/ -}}
+{{- $page := .page -}}
+{{- $full := .full -}}
+{{- $targets := slice -}}
+{{- if eq $page.Kind "404" -}}
+    {{- range hugo.Sites -}}
+        {{- if ne .Language.Lang $page.Language.Lang -}}
+            {{- $targets = $targets | append (dict "url" .Home.RelPermalink "lang" .Language) -}}
+        {{- end -}}
+    {{- end -}}
+{{- else -}}
+    {{- range $page.Translations -}}
+        {{- $targets = $targets | append (dict "url" .RelPermalink "lang" .Language) -}}
+    {{- end -}}
+{{- end -}}
+{{- range $targets -}}
+    {{- $code := index (split .lang.Lang "-") 0 | upper -}}
+    <a class="menu-item language" href="{{ .url }}" lang="{{ .lang.Locale }}" hreflang="{{ .lang.Locale }}"{{ if not $full }} title="{{ .lang.Label }}" aria-label="{{ $code }}, {{ .lang.Label }}"{{ end }}>{{ cond $full .lang.Label $code }}</a>
+{{- end -}}

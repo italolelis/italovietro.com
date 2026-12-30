@@ -170,8 +170,8 @@
 // pointed at. The row is the same on a post and on an Episode page.
 .post-share {
     display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
+    align-items: center;
+    gap: 0.25rem;
 }
 
 .single > .post-share {
@@ -182,8 +182,20 @@
     @include kicker;
 }
 
-.post-share__links a + a {
-    margin-left: 0.4rem;
+// Padded to a thumb's width and height. The icons are 18 by 16px, and drawn that size
+// with 6px between them they were the smallest targets on the site.
+.post-share__links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    margin: -0.75rem -0.875rem -0.75rem 0; // the last icon, not its padding, meets the edge
+}
+
+.post-share__links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
 }
 
 // The post before and the post after. The theme floats the two links and clears them

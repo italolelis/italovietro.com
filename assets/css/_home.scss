@@ -68,13 +68,8 @@
 // being the column's direct children: an article's rhythm and headings are set on
 // those (_typography.scss), and none of them reaches this page. Its one heading,
 // "Beyond the Code", is an h2 inside `section.home-beyond`, so it is not an article's
-// h2: no rule of ours is written for it, and it is set by the theme's heading rule for
-// anything in `.content` (the serif and the bold are the column's own): 28.5px, 1.2rem
-// above and below, no hairline under it. It is that on purpose, and it was before the
-// layout (#327): read from the computed style of the page built at be6f2ea and of this
-// one, in light and in dark, on a desktop and on a phone, the two are the same. (An
-// earlier version of this comment said the page "has always had its own, one step
-// smaller" style. It has none.) The layout draws the wrapper (layouts/index.html); it
+// h2: its size is the theme's heading rule for anything in `.content` (28.5px, no
+// hairline), and its margins are set below. The layout draws the wrapper (layouts/index.html); it
 // used to be a div typed into the Markdown.
 //
 // Close to the line above it. The opening line is a greeting rather than a standalone
@@ -93,11 +88,10 @@
 // and then wondered why it read washed out. Muting is for metadata -- dates, authors,
 // section labels -- not for the paragraph a visitor is meant to read.
 //
-// Smaller than running text, and a step below the Greeting: at 1.25rem it outweighed
-// the line above it. It is a wrapper around the Markdown's first paragraphs, so the
-// paragraphs take its size and colour; their spacing is the theme's.
+// The body size, like the paragraph under "Beyond the Code". It was a step smaller, and
+// the Signpost another step on a phone, so one page of prose came in two sizes that
+// were too close to look meant.
 .home-intro {
-    font-size: 1.125rem;
     color: var(--ink);
 }
 
@@ -117,20 +111,26 @@
 // Links need no rules of their own: inside .single .content they already take the
 // accent.
 //
-// Same size as the intro and a looser leading, since it is a sentence of links. It
-// had `margin: 0 0 2.5rem`, which never applied: the theme's `.single .content p`
+// It had `margin: 0 0 2.5rem`, which never applied: the theme's `.single .content p`
 // is two classes and an element, and wins, so the gap under it has always been the
-// theme's 0.5rem. Dropped rather than carried across, so this says what renders.
-.home-signpost {
-    font-size: 1.125rem;
-    line-height: 1.7;
+// theme's 0.5rem. It takes the prose rhythm now, with the paragraphs around it.
+//
+// --- Invitation ----------------------------------------------------------
+//
+// How to book him, in the reading column and above the fold. The address was only in the
+// footer here, on the page an organiser lands on first (ADR-0005: contact is
+// first-class). A sentence like the ones above it, not a button: it is the end of the
+// introduction, and it is his voice.
+.home .home-content .home-intro p,
+.home .home-content .home-signpost,
+.home .home-content .home-invitation {
+    margin: 0 0 1.1em;
+    text-wrap: pretty;
 }
 
-// --- Mobile --------------------------------------------------------------
-@media (max-width: 680px) {
-    .home-signpost {
-        font-size: 1.0625rem;
-    }
+// More room above the heading than below it, so it belongs to its own paragraph.
+.home .home-content .home-beyond h2 {
+    margin: 2.5rem 0 1rem;
 }
 
 // The desk.

@@ -65,7 +65,11 @@
                         {{- errorf "speaker kit %s: bio.%s is missing" $.File.Path . -}}
                     {{- end }}
                     <div class="kit__bio">
-                        <h3 class="kit__label">{{ T (printf "kit.%s" .) }} <span class="kit__count">{{ T "kit.words" (dict "Count" (countwords $text)) }}</span></h3>
+                        <div class="kit__row">
+                        <h3 class="kit__label" id="kit-{{ . }}">{{ T (printf "kit.%s" .) }} <span class="kit__count">{{ T "kit.words" (dict "Count" (countwords $text)) }}</span></h3>
+                        <button type="button" class="kit__copy" aria-describedby="kit-{{ . }}" hidden>{{ T "kit.copy" }}</button>
+                        <span class="kit__copied" role="status" data-done="{{ T "kit.copied" }}"></span>
+                        </div>
                         {{ $text | $.Page.RenderString (dict "display" "block") }}
                     </div>
                 {{- end }}
@@ -100,4 +104,9 @@
             </section>
         </div>
     </div>
+
+    {{- with resources.Get "js/kit.js" }}
+    {{- $js := . | js.Build (dict "minify" true "target" "es2018") | fingerprint "sha256" }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{- end }}
 {{- end -}}

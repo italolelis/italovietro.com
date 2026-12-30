@@ -14,8 +14,8 @@
 
         {{- /* Featured image */ -}}
         {{- with .Params.featuredimage -}}
-            <div class="featured-image">
-                <img src="{{ . }}" alt="{{ $.Title }}">
+            <div class="featured-image featured-image--stage">
+                <img src="{{ . }}" alt="{{ $.Params.featuredimagealt | default $.Title }}">
             </div>
         {{- end -}}
 

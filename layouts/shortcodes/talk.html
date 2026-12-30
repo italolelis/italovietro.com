@@ -39,6 +39,12 @@
 {{- $title     := .Get "title" -}}
 {{- $event     := .Get "event" -}}
 {{- $date      := .Get "date" -}}
+{{- /* "2026-08" is written out in the page's language ("August 2026", "agosto de 2026").
+       Content used to write the month itself, and the Portuguese page said "August
+       2026". Anything else ("2025", "2020–2023") is text and prints as it is. */ -}}
+{{- if findRE `^\d{4}-\d{2}$` $date -}}
+    {{- $date = time.AsTime (printf "%s-01" $date) | time.Format (T "entry.monthYear") -}}
+{{- end -}}
 {{- $type      := .Get "type" | default "talk" -}}
 {{- $videoUrl  := .Get "video_url" | default "" -}}
 {{- $slidesUrl := .Get "slides_url" | default "" -}}

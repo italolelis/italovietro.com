@@ -81,6 +81,37 @@
     }
 }
 
+// The header's controls. They are buttons, and take the look of the items beside them
+// rather than the browser's own.
+button.menu-item,
+button.menu-toggle {
+    appearance: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
+#header-mobile button.menu-item {
+    width: 100%;
+}
+
+// 44px square, pulled back so the three bars stay on the page's right edge.
+#header-mobile .header-container .header-wrapper button.menu-toggle {
+    padding: 0.7rem 0.625rem;
+    margin-right: -0.625rem;
+    line-height: 0;
+}
+
+@media (hover: hover) {
+    button.menu-item:hover {
+        color: var(--accent);
+    }
+}
+
 // The footer sizes to its contents.
 //
 // The theme sets `footer { height: 2rem }` -- a fixed height, written when the

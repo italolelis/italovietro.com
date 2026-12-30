@@ -13,6 +13,9 @@
                        a link to a section goes. Each becomes a link to the menu entry
                        with that identifier, to its URL and in its label, lower-cased.
                        The menu holds the URLs; the sentence only says where they fall.
+         Invitation    `invitation` in front matter: how to book Italo to speak, with the
+                       address. A paragraph of its own and not part of the Signpost,
+                       whose links are the menu's and nothing else.
          section       the body from its first heading on ("Beyond the Code", and
                        whatever follows: its paragraph, and the Plate, which is a
                        shortcode in the body and so comes last).
@@ -62,6 +65,9 @@
                 <div class="home-content">
                     <div class="home-intro">{{ $intro | safeHTML }}</div>
                     <p class="home-signpost">{{ $signpost | safeHTML }}</p>
+                    {{- with .Params.invitation }}
+                    <p class="home-invitation">{{ $.RenderString (dict "display" "inline") . }}</p>
+                    {{- end }}
                     {{- with $section }}
                     <section class="home-beyond">{{ . | safeHTML }}</section>
                     {{- end }}

@@ -15,6 +15,9 @@ other = "By {{ . }}"
 other = "{{ . }} min read"
 ["masthead.updated"]
 other = "Updated {{ . }}"
+# On a post whose text is in English while the page is not (`textlang` in front matter).
+["masthead.inEnglish"]
+other = "In English"
 ["masthead.and"]
 other = " and "
 ["masthead.basedOn"]
@@ -103,6 +106,9 @@ other = "Event"
 # own order. Used with `time.Format`, which writes the month name in the page's language.
 ["entry.dayMonth"]
 other = "January 2"
+# A month and a year, for a talk whose `date` is written "2026-08" (shortcodes/talk.html).
+["entry.monthYear"]
+other = "January 2006"
 
 # The speaker kit (layouts/speaking/kit.html): a bio and photos for event organisers.
 ["kit.facts"]
@@ -131,3 +137,17 @@ other = "{{ .Count }} words"
 other = "Photos"
 ["kit.download"]
 other = "Download JPEG · {{ .W }} × {{ .H }} · {{ .KB }} KB"
+["kit.copy"]
+other = "Copy"
+["kit.copied"]
+other = "Copied"
+
+# The site header and the 404 page.
+["site.menu"]
+other = "Menu"
+["site.home"]
+other = "Home"
+["site.notFound"]
+other = "Page not found"
+["site.notFoundText"]
+other = "There is nothing at this address. It may have moved, or the link may be wrong. These are the ways back in:"

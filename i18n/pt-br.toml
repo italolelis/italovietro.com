@@ -12,6 +12,9 @@ other = "Por {{ . }}"
 other = "{{ . }} min de leitura"
 ["masthead.updated"]
 other = "Atualizado em {{ . }}"
+# On a post whose text is in English while the page is not (`textlang` in front matter).
+["masthead.inEnglish"]
+other = "Em inglês"
 ["masthead.and"]
 other = " e "
 ["masthead.basedOn"]
@@ -98,6 +101,9 @@ other = "Evento"
 # Usado com `time.Format`, que escreve o nome do mês no idioma da página.
 ["entry.dayMonth"]
 other = "2 de January"
+# A month and a year, for a talk whose `date` is written "2026-08" (shortcodes/talk.html).
+["entry.monthYear"]
+other = "January de 2006"
 
 # O kit do palestrante (layouts/speaking/kit.html): bio e fotos para quem organiza.
 ["kit.facts"]
@@ -126,3 +132,17 @@ other = "{{ .Count }} palavras"
 other = "Fotos"
 ["kit.download"]
 other = "Baixar JPEG · {{ .W }} × {{ .H }} · {{ .KB }} KB"
+["kit.copy"]
+other = "Copiar"
+["kit.copied"]
+other = "Copiado"
+
+# The site header and the 404 page.
+["site.menu"]
+other = "Menu"
+["site.home"]
+other = "Início"
+["site.notFound"]
+other = "Página não encontrada"
+["site.notFoundText"]
+other = "Não há nada neste endereço. Ele pode ter mudado, ou o link pode estar errado. Estes são os caminhos de volta:"

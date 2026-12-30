@@ -1,5 +1,5 @@
 ---
-title: What I'm Reading
+title: What I’m Reading
 slug: recommended-reading
 aliases: ["/my-reading-list/"]
 socialImage: /media/image-2.jpg

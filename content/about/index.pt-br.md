@@ -7,7 +7,7 @@ draft: false
 
 {{< portrait alt="Italo Vietro, de óculos e blusa escura, com um risco de luz em prisma na parede atrás dele." caption="Foto:" >}}
 
-Sou VP of Engineering na **[Parloa](https://parloa.com)**. Comecei consertando computadores em João Pessoa, migrei para software, e passei os últimos 18 anos construindo times e sistemas pela Europa.
+Sou VP of Engineering na **[Parloa](https://parloa.com)**. Comecei consertando computadores em João Pessoa, migrei para software, e há 18 anos construo times e sistemas, primeiro no Brasil e depois pela Europa.
 
 ## O que aprendi sobre pessoas
 
@@ -32,3 +32,7 @@ Meu pensamento sobre sistemas começou no Brasil, construindo sistemas de alta c
 Seu organograma é sua arquitetura. Isso é a [Lei de Conway](https://martinfowler.com/bliki/ConwaysLaw.html), e eu vi isso se repetir em todo lugar. Nenhum documento de design supera uma estrutura de time que puxa na direção errada.
 
 Na **Babbel** como VP de Plataforma, liderei 120+ pessoas em Core Platform, Infraestrutura, Reliability e Enterprise Ops. Ler [Team Topologies](https://teamtopologies.com/) me deu o vocabulário, mas a lição real veio de ver acontecer na prática: times de plataforma falham quando operam como service desk e funcionam quando habilitam os times de produto a serem autônomos. Implementamos FinOps pra que os times fossem donos dos seus próprios custos de cloud e introduzimos Shift-Left Testing pra pegar problemas antes de chegarem em produção.
+
+---
+
+Se quiser que eu fale no seu evento ou no seu podcast, escreva para [me@italovietro.com](mailto:me@italovietro.com). O que já fiz está em [Palestras](/pt-br/palestras/), e bio e fotos estão no [kit do palestrante](/pt-br/palestras/kit/).

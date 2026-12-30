@@ -63,7 +63,7 @@
         {{- end }}
     {{- end }}
 
-    <h1 class="single-title masthead__title">{{ .Title | emojify }}</h1>
+    <h1 class="single-title masthead__title"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>{{ .Title | emojify }}</h1>
 
     {{- /* The dek, unless it is only the opening paragraph said again: a description
            that equals the first paragraph, or is the start of it, printed that sentence
@@ -74,7 +74,7 @@
         {{- $opening := "" -}}
         {{- with findRE `(?s)<p>.*?</p>` (string $.Content) 1 }}{{ $opening = partial "plain-text.html" (index . 0) }}{{ end -}}
         {{- if not (and $dek (hasPrefix $opening $dek)) }}
-    <p class="masthead__dek">{{ . | markdownify }}</p>
+    <p class="masthead__dek"{{ with $.Params.textlang }} lang="{{ . }}"{{ end }}>{{ . | markdownify }}</p>
         {{- end }}
     {{- end }}
 
@@ -97,6 +97,12 @@
             {{- /* Written out, with the day machine-readable beside it. */ -}}
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time><span class="masthead__sep" aria-hidden="true">·</span>
             {{- T "masthead.readingTime" .ReadingTime -}}
+            {{- /* A post that was never translated says so before it is read, and its
+                   text carries `lang`, or a screen reader set to Portuguese reads
+                   English with Portuguese sounds. */ -}}
+            {{- if eq .Params.textlang "en" -}}
+                <span class="masthead__sep" aria-hidden="true">·</span>{{ T "masthead.inEnglish" }}
+            {{- end -}}
             {{- /* `.Params.lastmod` is the raw front matter, a string, when the page
                    sets one. When it does not, Hugo fills the key in with the resolved
                    `.Lastmod` (the last commit, with enableGitInfo), a time.Time, and

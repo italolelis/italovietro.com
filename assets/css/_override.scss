@@ -133,3 +133,9 @@ $transition-base: 0.2s ease;
 // render-blocking request, and one of its two families was referenced
 // nowhere in the codebase.
 $code-font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+// Code, in light. The theme's red (#e74c3c) measures 3.50:1 on the code background
+// (#f5f5f5), under the 4.5:1 text needs, and it is the colour of an error. The body ink
+// is 17.12:1 there; the monospace face is what says it is code. Dark keeps the
+// theme's sand, which passes.
+$code-color: #161209;

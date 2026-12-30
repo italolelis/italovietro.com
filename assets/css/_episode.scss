@@ -983,9 +983,16 @@
 // ---- Small screens -----------------------------------------------------------------
 
 @media (max-width: 680px) {
-    // The mobile header slides away on scroll, so the timeline pins to the very
-    // top and the header covers it when it slides back.
+    // The mobile header slides away on scroll down and back on scroll up. The timeline
+    // sits under it when it is there and takes the top of the window when it is not.
+    // Pinned to the top always, it lost its clock and chapter name under the header
+    // every time a reader scrolled back. The class is the theme's, set on the header by
+    // its scroll handler, and stays until the next change of direction.
     .episode .ep-timeline {
+        transition: top $transition-base;
+    }
+
+    body:has(#header-mobile.animate__fadeOutUp) .episode .ep-timeline {
         top: 0;
     }
 

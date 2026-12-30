@@ -302,6 +302,47 @@ $measure: 800px;
     border-top: 1px solid var(--hairline);
 }
 
+// --- Links in running text -----------------------------------------------
+//
+// Underlined, thin and in the link's own colour. The Accent alone told a link from the
+// sentence around it by hue: in dark the two measure 1.09:1 against each other, so to a
+// reader who does not see the amber there was no link. (Light is 3.7:1.) Only where a
+// link sits inside a sentence: an Entry's title, a list of links and the furniture
+// say what they are by where they are, and keep no line.
+.single .content > p a,
+.single .content > ul li a,
+.single .content > ol li a,
+.single .content blockquote a,
+.single .content .home-content p a,
+.single .content .entry__note a,
+.single .content .imprint p a,
+.single .content .kit__facts dd a,
+.single .content .ep-hl__summary p a,
+.single .ep-disclaimer a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+}
+
+.single .content > p a:hover,
+.single .content > ul li a:hover,
+.single .content > ol li a:hover,
+.single .content .home-content p a:hover {
+    text-decoration-thickness: 2px;
+}
+
+// --- Text in a code box ---------------------------------------------------
+//
+// A fence marked `text` holds words, not code: a career ladder, a sentence to copy. It
+// wraps, where code scrolls, because half of it was off the right edge with nothing to
+// say so.
+.single .content .code-block:has(> .language-text) .chroma,
+.single .content .code-block:has(> .language-text) .cl {
+    white-space: pre-wrap;
+    line-break: auto; // the theme breaks code anywhere, "Engineerin/g" included
+    overflow-wrap: break-word;
+}
+
 // --- Heading colour ------------------------------------------------------
 //
 // One token, `--heading`, for every headline: a title, an article's headings, and the

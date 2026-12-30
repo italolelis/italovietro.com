@@ -332,16 +332,20 @@ ignoreLogs = ['shortcode-twitter-getremote']
     # renamed Twitter to X. Both new ones are off for the same reason as before: a
     # network nobody chose is not a choice. `Twitter = true` still drives the
     # button, which now renders as X -- same decision, the theme's key just kept
-    # its old name.
+    # its old name. Telegram was a third one, on by default and missed until 2026-12.
+    #
+    # LinkedIn is on because it is where the people this site is for (ADR-0005:
+    # organisers, hosts, peers) pass a link to each other.
     [params.page.share]
       enable = true
       Twitter = true
       Facebook = true
-      Linkedin = false
+      Linkedin = true
       Whatsapp = false
       Pinterest = false
       Tumblr = false
       HackerNews = true
+      Telegram = false
       Reddit = false
       VK = false
       Buffer = false
