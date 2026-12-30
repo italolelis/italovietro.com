@@ -69,3 +69,17 @@
     padding-top: 0;
     border-top: 0;
 }
+
+// Paper has no clay behind it: a browser leaves backgrounds out, and the pale text of the
+// band printed as pale grey on white.
+@media print {
+    .footer {
+        padding-top: 2rem;
+        background: none;
+        color: var(--ink);
+    }
+
+    .footer-social {
+        border-color: var(--rule);
+    }
+}

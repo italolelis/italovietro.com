@@ -221,5 +221,6 @@
     .entry .entry__date {
         grid-column: 1;
         grid-row: auto;
+        white-space: normal; // a host and a long month are wider than a 320px screen
     }
 }

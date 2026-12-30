@@ -46,7 +46,6 @@
 //   --ground-line    a rule on one of the grounds          18% ink    18% ink
 //   --accent         the Accent (ADR-0008)                 #9b4021    #eca183
 //   --accent-hover   the Accent, hovered                   #7a2f16    #f7c3ad
-//   --accent-wash    the tint under a hovered Entry        7% accent  10% accent
 //   --selection      the wash behind selected text         22% accent 45% accent
 //   --selection-ink  text over a selection                 #33261f    #fff
 //   --ep-ink         the Episode pages' ink                #3d4f7a    #9db0e0
@@ -164,7 +163,6 @@ $accent-dark: #eca183;
     // 8.23:1 in dark, and 4.90:1 and 5.97:1 on the ground where it is weakest.
     --accent: #{$accent};
     --accent-hover: #7a2f16;
-    --accent-wash: #{rgba($accent, 0.07)};
 
     // Selected text. Measured as a composite, because a translucent background is only as
     // readable as what it lands on: 22% over the light page resolves to #e0c9bd, and 45%
@@ -280,7 +278,6 @@ $accent-dark: #eca183;
 
     --accent: #{$accent-dark};
     --accent-hover: #f7c3ad;
-    --accent-wash: #{rgba($accent-dark, 0.1)};
     --selection: #{rgba($accent, 0.45)};
     --selection-ink: #fff;
 

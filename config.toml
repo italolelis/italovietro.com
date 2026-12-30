@@ -63,16 +63,15 @@ enableEmoji = true
         tileColor = "#a84826"
       # Home page config
       #
-      # The page is layouts/index.html, and it reads none of the theme's `home.profile`
-      # or `home.posts`: those blocks configured the theme's profile block and its list
-      # of posts, and neither is drawn any more. What they decided is recorded here,
-      # because the reasons outlive the keys.
+      # The page is layouts/index.html, and what is on it is the front matter of
+      # content/_index. It reads none of LoveIt's `home.profile` or `home.posts`: what
+      # those keys decided is recorded here, because the reasons outlive them.
       #
       # The Greeting is `greeting` in each language's own content/_index file, not
-      # config. It is "Hey 👋" / "Oi 👋" and not the aphorism that used to sit there --
+      # config. It says hello and a name, and is not the aphorism that used to sit there --
       # "The hardest problems aren't technical" read as a slogan, and a slogan is a
       # claim about yourself made before you have said anything. The paragraph under it
-      # does the introducing, which is why it can be two words. It is the page's h1.
+      # does the introducing, which is why it can be that short. It is the page's h1.
       #
       # No portrait on the home page (the theme's `avatarURL`, kept empty). Only 2 of
       # the 14 sites surveyed in .planning/research/minimal-personal-site-patterns.md
@@ -89,8 +88,8 @@ enableEmoji = true
       # 14 sites surveyed does that; 7 have none on the home page at all. The links are
       # text in the footer.
       #
-      # No list of posts (`home.posts.enable = false`): writing is its own page, and the
-      # Signpost routes to it.
+      # A short list of posts and one of talks, and not every post: the archive is its own
+      # page, and the heading of each list leads to it (layouts/index.html).
       [languages.en.params.home]
         # amount of RSS pages
         rss = 10
@@ -112,8 +111,8 @@ enableEmoji = true
         name = "Leituras"
         url = "/leituras-recomendadas/"
         weight = 2
-      # Identifiers are the same in both languages (this one was "palestras"): the home
-      # page's Signpost names a section by identifier, in each language's own file.
+      # Identifiers are the same in both languages (this one was "palestras"),
+      # so one name means one section whichever the language.
       [[languages.pt-br.menu.main]]
         identifier = "speaking"
         name = "Palestras"

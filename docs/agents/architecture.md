@@ -24,7 +24,7 @@ italovietro.com/
 ├── assets/
 │   ├── css/                     # 10 SCSS partials, see below
 │   ├── images/                  # logo.svg, the Plates; the portrait is the speaker kit's headshot
-│   ├── js/site.js               # every page: the theme switch, the phone menu, what moves on scroll
+│   ├── js/site.js               # every page: the theme switch, the light on the home page's floor, the button to the top
 │   ├── js/post.js               # a post: the Contents box, and code that opens and copies
 │   ├── js/kit.js                # the speaker kit's copy buttons
 │   ├── js/episode.js            # the episode page's timeline; no dependencies
@@ -252,7 +252,7 @@ The partials:
 | `_icon.scss`, `_motion.scss` | An inline icon; what moves (the button to the top) |
 | `_code.scss` | Code in a sentence, a block of code and its bar, the syntax colours |
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
-| `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
+| `_home.scss` | Home page, all of it: the Greeting beside the wall, the light on the floor, the Panels, the quotes, the lists |
 | `_band.scss` | A band: a part of a page the width of the window, on a ground. About, Homelab and Coffee are made of them |
 | `_about.scss` | About's hello and portrait |
 | `_homelab.scss`, `_coffee.scss` | The rack with its machines named beside the photo, and what runs on it; the words beside a photo, and the V60's recipe and bar |
@@ -278,16 +278,16 @@ There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing 
 | --- | --- | --- | --- |
 | `--paper` | the page | `--accent` | **the Accent** (ADR-0001): one token, so its roles are countable with `grep -o 'var(--accent)'` |
 | `--header` | the timeline's bar | `--accent-hover` | the Accent, hovered |
-| `--ink` | body text | `--accent-wash` | the tint under a hovered Entry |
+| `--ink` | body text | `--selection` | the wash behind selected text |
 | `--heading` | headlines, brighter than `--ink` in dark | `--selection-ink` | text over a selection |
 | `--muted` | dates, labels, captions | | |
 | `--hairline` | the faint divider under a heading | `--ep-ink`, `--on-ink` | the Episode ink, and text on a fill of it |
 | `--rule`, `--ground-line` | a visible rule: a quote's bar, a box; the same on one of the grounds | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
 | `--code-paper`, `--code-ink`, `--code-bar`, `--code-bar-shut`, `--code-label`, `--code-mark` | code, the bar over a block of it, and a highlighted line | `--table-paper`, `--table-head`, `--table-line` | a table |
 | `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the archive's page numbers, scrollbars |
-| `--selection` | the wash behind selected text | `--clay`, `--on-clay`, `--clay-line` | a filled area of clay (the footer), and what goes on it |
-| `--wall`, `--wall-joint`, `--wall-depth` | a Block of the wall | `--behind-top`, `--behind-mid`, `--behind-low` | what is seen through it: sky by day, a lit room by night |
-| `--plate-filter` | how a Plate is dimmed (the one rule that reads it is in `_plate.scss`) | `--ep-paper`, `--ep-ruler-ink` | the timeline's ruler: paper, and the ink on it, which is the same in both modes |
+| `--wall`, `--wall-joint`, `--wall-depth` | a Block of the wall | `--clay`, `--on-clay`, `--clay-line` | a filled area of clay (the footer), and what goes on it |
+| `--plate-filter` | how a Plate is dimmed (the one rule that reads it is in `_plate.scss`) | `--behind-top`, `--behind-mid`, `--behind-low` | what is seen through the wall: sky by day, a lit room by night |
+| | | `--ep-paper`, `--ep-ruler-ink` | the timeline's ruler: paper, and the ink on it, which is the same in both modes |
 
 Adding or changing a colour:
 

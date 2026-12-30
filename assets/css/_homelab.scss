@@ -155,3 +155,19 @@
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+// A grid that crosses from one sheet to the next printed the second heading over the last
+// line of the first list.
+@media print {
+    .runs {
+        display: block;
+
+        > * + * {
+            margin-top: 2.75rem;
+        }
+
+        div {
+            break-inside: avoid;
+        }
+    }
+}

@@ -410,7 +410,6 @@ $measure: 800px;
 .single .content > ul li a,
 .single .content > ol li a,
 .single .content blockquote a,
-.single .content .home-content p a,
 .single .content .entry__note a,
 .single .content .imprint p a,
 .single .content .kit__facts dd a,
@@ -423,8 +422,7 @@ $measure: 800px;
 
 .single .content > p a:hover,
 .single .content > ul li a:hover,
-.single .content > ol li a:hover,
-.single .content .home-content p a:hover {
+.single .content > ol li a:hover {
     text-decoration-thickness: 2px;
 }
 
