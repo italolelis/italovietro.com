@@ -7,7 +7,6 @@ featuredimagealt: "Italo Vietro no palco, de boina e microfone de cabeça, no me
 slug: "palestras"
 aliases: ["/pt-br/talks/"]
 
-lightgallery: false
 
 math:
   enable: false

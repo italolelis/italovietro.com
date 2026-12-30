@@ -20,7 +20,6 @@ tags:
 
 categories: ["Reading-List"]
 
-lightgallery: true
 ---
 
 I was finally able to build the [fourkeys](/posts/cto-reading-list-1) project I mentioned in my last article. I will soon share some metrics for Lykon on how this project is helping us become a more efficient tech department. Maybe I can also open source it in case someone would be interested in checking it out.
@@ -44,7 +43,7 @@ Let’s dive into this week’s picks. ✍️
 
 📚[Grokking Algorithms](https://amzn.to/2IFpL91)
 
-![https://images-na.ssl-images-amazon.com/images/I/51cV560hqBL._SX396_BO1,204,203,200_.jpg](https://images-na.ssl-images-amazon.com/images/I/51cV560hqBL._SX396_BO1,204,203,200_.jpg)
+![The cover of Grokking Algorithms](grokking-algorithms.jpg)
 
 > Ah, the beauty of algorithms. This week I started re-reading this amazing piece of art. Doesn't matter if you are an experienced developer, or just started studying Computer Science, or a curious person. This books is for everyone. You'll have the opportunity to learn about the Big O notation, and how to properly use it. You'll dive into the mysteries of graphs, and trees.
 The book is very didactic and easy to follow. Go ahead and read it, you'll love it!

@@ -30,10 +30,6 @@ The legal basis is a legitimate interest in knowing what gets read and whether t
 
 If you switch between the light and dark themes, your browser remembers the choice in its own storage. It is never sent anywhere, and clearing the site's data removes it.
 
-## Pictures from other sites
-
-A few older posts show images that load from Amazon, Barnes & Noble or GitHub. When you open one of those posts, that company receives your IP address, as it would if you visited its site.
-
 ## If you write
 
 The Impressum also links to a contact form. That form is on the site of Online-Impressum.de (Clear-Media UG, Germany), which passes the message on and has [its own privacy policy](https://www.online-impressum.de/datenschutzerklaerung/).

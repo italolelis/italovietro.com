@@ -1,0 +1,25 @@
+{{- /*
+    A picture in the text of a post: `![alt](file.jpg "caption")`.
+
+    The browser loads it lazily, at a size it knows before the file arrives. With a
+    caption it is a figure, and the picture links to its own file; there is no overlay
+    (ADR-0007).
+
+    It has to be one of the page's own files. A picture on someone else's server hands
+    them the reader's address, and goes when they move it: two of the four this site had
+    were gone. And it has to say what it shows: LoveIt put the alt text in `title` and the
+    path of the file in `alt`, so a screen reader spelled out a file name.
+*/ -}}
+{{- $image := .Page.Resources.Get (.Destination | safeURL) -}}
+{{- if not $image -}}
+    {{- errorf "%s: the picture %q is not a file beside the page" .Page.File.Path .Destination -}}
+{{- else if not .PlainText -}}
+    {{- errorf "%s: the picture %q has no alt text" .Page.File.Path .Destination -}}
+{{- else -}}
+    {{- $img := printf `<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">` $image.RelPermalink (.PlainText | htmlEscape) $image.Width $image.Height | safeHTML -}}
+    {{- with .Title -}}
+        <figure><a href="{{ $image.RelPermalink }}">{{ $img }}</a><figcaption class="image-caption">{{ . }}</figcaption></figure>
+    {{- else -}}
+        {{- $img -}}
+    {{- end -}}
+{{- end -}}

@@ -73,16 +73,13 @@
     <article class="page single">
         {{- partial "masthead.html" . -}}
 
-        {{- /* Featured image */ -}}
-        {{- $image := $params.featuredimage -}}
-        {{- with .Resources.GetMatch "featured-image" -}}
-            {{- $image = .RelPermalink -}}
-        {{- end -}}
-        {{- with $image -}}
+        {{- /* The picture at the top. It sets a mood and says nothing, so its alt is empty;
+               it is on the first screen, so it is not lazy. */ -}}
+        {{- with .Resources.GetMatch "featured-image*" -}}
             <div class="featured-image">
-                {{- dict "Src" . "Title" $.Description "Resources" $.Resources | partial "plugin/img.html" -}}
+                <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}">
             </div>
-        {{- end -}}
+        {{- end }}
 
         {{- /* Static TOC */ -}}
         {{- if $tocHTML -}}

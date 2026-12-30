@@ -18,7 +18,6 @@ tags:
 
 categories: ["Reading-List"]
 
-lightgallery: true
 ---
 
 Wow, what an interesting year wasn't it? I realized that after reading the [Octoverse 2020 report](https://octoverse.github.com/). You know... even with COVID-19, and a lot of other challenges everybody went through this year, we were able to make such an amazing progress in the tech community.
@@ -42,7 +41,7 @@ Let’s dive into this week’s picks. ✍️
 
 📚[Software Engineering at Google](https://amzn.to/37rwCLQ)
 
-![https://amzn.to/37rwCLQ](https://images-na.ssl-images-amazon.com/images/I/41oiI3x67dL._SX379_BO1,204,203,200_.jpg)
+![The cover of Software Engineering at Google](software-engineering-at-google.jpg)
 
 > This is a great book if you are into to understanding how software development works in depth. The author was able to make the reading relevant to small, medium and big companies. I really enjoyed how they talk about CI/CD, Testing & Quality, and code reviews.
 

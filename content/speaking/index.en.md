@@ -7,7 +7,6 @@ featuredimagealt: "Italo Vietro on stage, in a flat cap and a headset microphone
 slug: "speaking"
 aliases: ["/talks/"]
 
-lightgallery: false
 
 math:
   enable: false
