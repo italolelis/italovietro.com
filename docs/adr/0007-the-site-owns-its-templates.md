@@ -4,7 +4,7 @@
 
 Accepted — 2026-12-30
 
-Carried out in steps, one pull request each, with LoveIt installed until the last of them. Until then `themes/LoveIt/` is still a submodule and still not edited.
+Carried out in steps, one pull request each (#337 to the one that removed `themes/LoveIt/`). One is left: joining each rule in `assets/css/base/` with the rule of ours that undoes it.
 
 ## Context
 
@@ -37,4 +37,4 @@ The site was built on LoveIt, a general-purpose Hugo theme, and changed by overr
 - Bugs in the header, the Contents box or the code blocks are ours to fix. There is no upstream to wait for.
 - A Hugo deprecation has to be fixed here. `scripts/build.sh` fails on the warning, so it is found at the upgrade.
 - **Theme** means the reader's light or dark choice from now on, and nothing else (see `CONTEXT.md`). LoveIt is called LoveIt.
-- While the work lasts, `scripts/compare/compare.sh` compares the site with the last build before it (`7010fc7`). It goes when LoveIt does.
+- While the work lasted, a script (`scripts/compare/`) compared the site with the build before it, by screenshot and by behaviour. It went when LoveIt did; it is in the git history if a change this size comes again.

@@ -5,9 +5,9 @@ Detail split out of `AGENTS.md` so the always-loaded file stays small. Read this
 ## Stack
 
 - **Hugo extended** — pinned once, in `.hugo-version`, which both workflows and `vercel.json` read; `scripts/check-build.sh` notes when the Hugo that built the output differs. Every build goes through `scripts/build.sh`: it empties `public/` first and fails on any Hugo warning (`--panicOnWarning`, with missing translations and duplicate paths reported). The standard (non-extended) build cannot compile the SCSS. **0.158 is the floor**: the templates use `hugo.Sites`, `hugo.Data`, `.Site.Language.Locale` and `.Language.Label`, and `config.toml` uses the `locale`/`label` language keys, all of which replaced deprecated names in 0.156–0.158. A new warning now fails the build rather than waiting to be noticed.
-- **LoveIt theme** — git submodule at `themes/LoveIt`, no longer part of the build and about to be removed (ADR-0007). What the site used of it is in `layouts/` and `assets/css/base/`.
+- **No Hugo theme** (ADR-0007). What the site used of LoveIt is in `layouts/` and `assets/css/base/`.
 - **Goldmark** markdown, **SCSS** via Hugo Pipes, **TOML** config (~570 lines, heavily commented).
-- **No npm dependencies at the site root.** The workflows run `npm ci` only if a root `package-lock.json` exists; it doesn't. The lockfile under `themes/LoveIt/` is the theme's own tooling and plays no part in building this site.
+- **No npm dependencies.** Hugo bundles the scripts.
 - **No CDN.** Everything a page loads comes from this origin; why is in `config.toml`, above `[params.social]`.
 
 ## Directory map
@@ -19,7 +19,7 @@ italovietro.com/
 │   │   ├── deploy-vercel.yml    # master → build, assert, deploy prod
 │   │   └── pr-checks.yml        # PR → build, assert, deploy preview
 │   ├── scripts/vercel-output.sh # Build Output API packaging
-│   └── dependabot.yml           # monthly: actions, docker, submodule
+│   └── dependabot.yml           # monthly: actions, docker
 ├── .planning/                   # GSD planning artifacts
 ├── assets/
 │   ├── css/                     # 10 SCSS partials, see below
@@ -39,10 +39,8 @@ italovietro.com/
 ├── layouts/                     # every template, all ours
 ├── scripts/
 │   ├── check-build.sh           # THE BUILD GATE (~670 lines)
-│   ├── compare/                 # screenshots against the last build before LoveIt came out (ADR-0007); by hand, temporary
 │   └── watercolour/             # paints the Plates, one script each, each naming its own DEST; not run in CI
 ├── static/                      # favicons, manifest, og-card.jpg
-├── themes/LoveIt/               # submodule — do not edit
 ├── CONTEXT.md                   # domain glossary — read before naming things
 ├── config.toml
 └── vercel.json
@@ -419,7 +417,7 @@ Params: `alt`, `caption` (both required; `caption` is the translated label befor
 | `deploy-vercel.yml` | push to `master`, manual | build → assert → `vercel deploy --prebuilt --prod` |
 | `pr-checks.yml` | PR to `master` | build → assert → preview deploy |
 
-Both check out submodules recursively with `fetch-depth: 0` (needed for `enableGitInfo`), cache `resources/`, and package output through `.github/scripts/vercel-output.sh`. Preview deploys are skipped rather than failed when `VERCEL_TOKEN` is absent, so the build check still works without deploy access.
+Both check out with `fetch-depth: 0` (needed for `enableGitInfo`), cache `resources/`, and package output through `.github/scripts/vercel-output.sh`. Preview deploys are skipped rather than failed when `VERCEL_TOKEN` is absent, so the build check still works without deploy access.
 
 Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. `vercel.json` sets `trailingSlash: true`. There is no `static/_redirects` — that was Netlify-era.
 

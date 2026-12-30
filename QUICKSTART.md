@@ -13,14 +13,8 @@ This guide will help you get the italovietro.com project running locally on your
 ### 1. Clone the Repository
 
 ```bash
-git clone --recurse-submodules https://github.com/italolelis/italovietro.com.git
+git clone https://github.com/italolelis/italovietro.com.git
 cd italovietro.com
-```
-
-If you already cloned without submodules, initialize them:
-
-```bash
-git submodule update --init --recursive
 ```
 
 ### 2. Install Hugo Extended
@@ -83,11 +77,6 @@ touch content/posts/my-new-post/index.en.md
 touch content/posts/my-new-post/index.pt-br.md
 ```
 
-### Update Theme
-```bash
-git submodule update --remote themes/LoveIt
-```
-
 ### Clean Generated Resources
 ```bash
 rm -rf resources/_gen/
@@ -102,10 +91,9 @@ italovietro.com/
 │   ├── consulting/  # Consulting page
 │   ├── talks/       # Talks page
 │   └── my-reading-list/  # Reading list
-├── layouts/         # Custom layout overrides
+├── layouts/         # Every template
 ├── assets/          # CSS, images, music
 ├── static/          # Static files (favicons, etc.)
-├── themes/LoveIt/   # Theme (git submodule)
 └── config.toml      # Main configuration
 ```
 
@@ -116,10 +104,8 @@ All blog posts must have both English and Portuguese versions:
 - `index.en.md` - English
 - `index.pt-br.md` - Portuguese
 
-### Theme Modifications
-**Never modify files in `themes/LoveIt/` directly.** Instead:
-- Override layouts in `layouts/`
-- Override CSS in `assets/css/_custom.scss`
+### Templates and styles
+There is no Hugo theme: every template is in `layouts/`, every style in `assets/css/`.
 
 ### Generated Files
 **Do not commit these directories:**
@@ -127,11 +113,6 @@ All blog posts must have both English and Portuguese versions:
 - `resources/_gen/` - Generated SCSS
 
 ## Troubleshooting
-
-### Theme Not Loading
-```bash
-git submodule update --init --recursive
-```
 
 ### CSS Changes Not Appearing
 ```bash
@@ -162,7 +143,6 @@ Ensure you have Hugo Extended (v0.100.0+)
 ## Need Help?
 
 - Hugo Documentation: https://gohugo.io/documentation/
-- LoveIt Theme Docs: https://hugoloveit.com/
 - Project AGENTS.md: See `AGENTS.md` for detailed information
 
 ## License

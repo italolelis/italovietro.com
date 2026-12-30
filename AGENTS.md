@@ -7,8 +7,7 @@ The unusual thing about this repo: **a post-build assertion script decides wheth
 ## Commands
 
 ```bash
-# Clone with the theme submodule
-git clone --recurse-submodules https://github.com/italolelis/italovietro.com.git
+git clone https://github.com/italolelis/italovietro.com.git
 
 # Dev server, drafts included. In memory: by default it writes into public/,
 # which is where the gate reads.
@@ -16,10 +15,6 @@ hugo server -D --renderToMemory   # http://localhost:1313
 
 # Production build + the gate -- RUN THIS BEFORE CALLING ANY CHANGE DONE
 ./scripts/build.sh && ./scripts/check-build.sh public
-
-# Theme submodule repair / update
-git submodule update --init --recursive
-git submodule update --remote
 
 # Clear SCSS cache if styles look stale
 rm -rf resources/ && hugo server -D --renderToMemory
@@ -29,7 +24,7 @@ Hugo must be the **extended** build, at the version in `.hugo-version` (CI and V
 
 ## Hard rules
 
-- **Never edit `themes/LoveIt/`** — it's a submodule. Mirror the path under `layouts/` instead.
+- **Never add a Hugo theme, or a CSS or JavaScript library**, without an ADR (ADR-0007).
 - **Never add a webfont or Google Fonts import** — ADR-0002.
 - **Never add a third-party asset host** — the gate fails on jsDelivr, cdnjs, unpkg.
 - **Never reintroduce Google Analytics or the cookie banner** without asking first.
@@ -52,9 +47,9 @@ This repo documents its own decisions. Before anything non-trivial:
   - `0004-one-800px-measure.md` — one column width, site-wide
   - `0005-the-site-serves-inbound.md` — **read this before any content or layout work.** It decides what the site is for, and therefore what wins: contact is first-class, sharing is part of the product, **what is next outranks what happened**, and every claim about currency must be true because the audience is checking.
   - `0006-serif-to-read-sans-to-navigate.md` — **read this before touching type.** Serif for headlines, the dek and running text; sans for the header, footer, nav, kickers, meta lines, Entry lists, tables and captions. One module, `_typography.scss`, owns the stacks, the scale and the Measure, and no page stylesheet sets a `font-family` of its own.
-  - `0007-the-site-owns-its-templates.md` — **read this before touching a template, a script or anything LoveIt supplies.** LoveIt is being removed in steps, and no third-party library comes in without an ADR.
+  - `0007-the-site-owns-its-templates.md` — **read this before touching a template, a script or a stylesheet.** The site was built on LoveIt and no longer is; no third-party library comes in without an ADR. A comment that says "the theme's" rule means LoveIt's, now in `assets/css/base/`.
 - **`docs/agents/architecture.md`** — directory map, content and routing map, stylesheets, shortcode contracts, deployment, analytics. Split out of this file to keep it small; read it when you need the layout of things.
-- **Source comments** — `config.toml`, `scripts/check-build.sh` and the layout overrides carry long comments explaining why each non-obvious choice was made, including rejected alternatives. They are the most reliable source in the repo. Read them before "simplifying" anything.
+- **Source comments** — `config.toml`, `scripts/check-build.sh` and the layouts carry long comments explaining why each non-obvious choice was made, including rejected alternatives. They are the most reliable source in the repo. Read them before "simplifying" anything.
 
 **This file is the single source of agent context.** There is deliberately no `CLAUDE.md`; it was removed after drifting badly. If tooling recreates it, delete it again or reduce it to a pointer here. Do not maintain two descriptions of this repo.
 
@@ -64,7 +59,7 @@ This repo documents its own decisions. Before anything non-trivial:
 
 It asserts on **compiled output** — what a browser actually receives — not on how the source is authored, so it survives file reorganisation and only fails when something a visitor experiences has regressed. A *Post-build assertion* is deliberately not called a test; see `CONTEXT.md`.
 
-Many assertions are **negative** (`nowhere`, `absent_from`), guarding against regressions a theme bump or careless revert could reintroduce invisibly — a superseded job title, a returning cookie banner, a third-party host, a re-added `"Panel: "` prefix.
+Many assertions are **negative** (`nowhere`, `absent_from`), guarding against regressions a careless revert could reintroduce invisibly — a superseded job title, a returning cookie banner, a third-party host, a re-added `"Panel: "` prefix.
 
 **When you add something visible, add its assertion.** That is the established pattern here, and the reason the negative ones exist.
 
@@ -126,4 +121,4 @@ Where prose does exist (home page, About, reading list, post bodies) it is first
 
 ---
 
-**Hugo:** extended, pinned in `.hugo-version`; 0.158 or later is required · **Theme:** LoveIt 0.2.11 (submodule) · **Maintainer:** Italo Vietro
+**Hugo:** extended, pinned in `.hugo-version`; 0.158 or later is required · **Maintainer:** Italo Vietro
