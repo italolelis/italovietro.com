@@ -7,35 +7,35 @@ draft: false
 
 {{< portrait alt="Italo Vietro, de óculos e blusa escura, com um risco de luz em prisma na parede atrás dele." caption="Foto:" >}}
 
-Sou VP of Engineering na **[Parloa](https://parloa.com)**. Comecei consertando computadores em João Pessoa, migrei para software, e há 18 anos construo times e sistemas, primeiro no Brasil e depois pela Europa.
+Sou VP of Engineering na **[Parloa](https://parloa.com)**. Comecei consertando computadores em João Pessoa e depois fui pra software. Isso faz 18 anos, e desde então eu construo times e sistemas, primeiro no Brasil e depois pela Europa.
 
 ## O que aprendi sobre pessoas
 
-Na **N26**, liderei 40 engenheiros nos sistemas bancários principais e empurrei forte pela autonomia dos squads: "you build it, you run it, you own it." Fácil de falar, difícil de fazer funcionar de verdade. Só funciona quando as pessoas se sentem seguras pra assumir seus erros, não só seus acertos.
+Na **N26** eu tinha 40 engenheiros nos sistemas bancários principais, e insisti muito pra que cada squad fosse dono do próprio trabalho: "you build it, you run it, you own it." Falar é fácil. Pra funcionar de verdade, as pessoas precisam se sentir seguras quando alguma coisa dá errado. A gente só aprende errando, pra ser bem sincero.
 
-Na **HelloFresh**, com o time crescendo rápido, muita gente entrou que não estava lá quando a cultura se formou. Os que mais cresceram não eram os com melhor skill técnico. Eram os que faziam boas perguntas, davam feedback honesto, e não tinham medo de dizer "não sei." Ajudar engenheiros assim a crescerem para leads me ensinou mais sobre liderança do que qualquer livro.
+A **HelloFresh** cresceu tão rápido que muita gente entrou quando a cultura já existia. Quem mais cresceu geralmente não era quem tinha o melhor nível técnico. Era quem fazia boas perguntas, dava feedback honesto e não tinha problema em dizer "não sei". Ajudei algumas dessas pessoas a virarem leads, e isso me ensinou mais sobre liderança do que qualquer livro. Em algum momento, o sucesso do meu time virou o meu próprio sucesso.
 
-Sempre volto à ideia de que as melhores culturas de engenharia são construídas com confiança, não com processo. Processo ajuda, mas sem confiança é só burocracia.
+Continuo achando que as melhores culturas de engenharia são construídas com confiança, não com processo. Algum processo você precisa, com certeza, mas sem confiança é só burocracia.
 
 ## O que aprendi sobre times
 
-Na **HelloFresh**, fiz parte da jornada de 13 engenheiros para 300+ como Director of Engineering. Substituímos um monolito PHP por serviços Go cloud-native. A migração técnica foi a parte mais direta. O verdadeiro desafio foi crescer sem ficar mais lento. Adicionar pessoas não te faz mais rápido. Tornar as pessoas eficazes, sim.
+Quando entrei na **HelloFresh**, a área de tecnologia tinha só 13 pessoas. Quando saí, três anos e meio depois, como Director of Engineering, a gente era por volta de 300. Também saímos de um monolito enorme em PHP pra serviços em Go, e essa foi a parte fácil. Crescer sem ficar mais lento foi bem mais difícil. Adicionar pessoas não te faz mais rápido. Tornar as pessoas eficazes, sim.
 
-No **Urban Sports Club**, ajudei a construir um TechHub na Espanha. Sem manual, sem time pré-existente, só o desafio de entregar mais rápido. O que funcionou não foi trabalhar mais. Foi trocar heroísmo improvisado por metas compartilhadas e progresso consistente e previsível.
+No **Urban Sports Club**, ajudei a montar um TechHub na Espanha. A gente não tinha time lá nem manual, e precisava entregar mais rápido. O que ajudou foi parar de depender de heróis, combinar metas em comum e melhorar um pouco a cada vez. Esse assunto é tão importante pra mim que eu [escrevi sobre ele (em inglês)](https://yeka.substack.com/p/why-you-shouldnt-encourage-heroism).
 
-Na **Lykon**, fui de Head of Technology a CTO e construí um time de engenharia do zero num setor de saúde altamente regulado. Construir uma plataforma de 40+ microsserviços enquanto navegava expectativas de investidores e compliance de saúde me ensinou que inovação e regulação não são opostos. Você só precisa ser mais intencional com os dois.
+Fui pra **Lykon** porque queria construir uma organização do zero. Comecei como Head of Technology, virei CTO, e a gente construiu o time e uma plataforma com 40+ microsserviços. A área de saúde tinha muita coisa que eu não esperava. A regulação é muito pesada, mais até do que em fintech, e ainda tem os investidores. Dá pra inovar mesmo assim, mas você tem que pensar nas duas coisas desde o começo. Foi um caminho difícil, e eu gostei muito.
 
 ## O que aprendi sobre sistemas
 
-Meu pensamento sobre sistemas começou no Brasil, construindo sistemas de alta carga que lidavam com o registro de empresas pro governo federal. Quando milhões de negócios dependem da sua plataforma pra se constituírem, você aprende sobre arquitetura orientada a eventos e escalabilidade na marra. Isso moldou como eu penso sobre confiabilidade e design até hoje.
+Isso começou no Brasil. Trabalhei nos sistemas que cuidavam do registro de empresas pro governo federal, com milhões de negócios dependendo deles. Foi ali que aprendi arquitetura orientada a eventos e escalabilidade, na marra, e até hoje é assim que eu penso em confiabilidade.
 
-Seu organograma é sua arquitetura. Isso é a [Lei de Conway](https://martinfowler.com/bliki/ConwaysLaw.html), e eu vi isso se repetir em todo lugar. Nenhum documento de design supera uma estrutura de time que puxa na direção errada.
+Seu organograma é sua arquitetura. O nome disso é [Lei de Conway](https://martinfowler.com/bliki/ConwaysLaw.html), e eu vi acontecer em todo lugar onde trabalhei. Se os times puxam pro lado errado, nenhum documento de design te salva.
 
-Na **Babbel** como VP de Plataforma, liderei 120+ pessoas em Core Platform, Infraestrutura, Reliability e Enterprise Ops. Ler [Team Topologies](https://teamtopologies.com/) me deu o vocabulário, mas a lição real veio de ver acontecer na prática: times de plataforma falham quando operam como service desk e funcionam quando habilitam os times de produto a serem autônomos. Implementamos FinOps pra que os times fossem donos dos seus próprios custos de cloud e introduzimos Shift-Left Testing pra pegar problemas antes de chegarem em produção.
+Na **Babbel** eu era VP de Plataforma, com 120+ pessoas em Core Platform, Infraestrutura, Reliability e Enterprise Ops. O [Team Topologies](https://teamtopologies.com/) me deu o vocabulário, mas eu só entendi mesmo quando vi acontecer. Se um time de plataforma funciona como service desk, dá errado. Se os times de produto conseguem fazer as coisas sem ficar esperando por você, dá certo. A gente também fez os times cuidarem dos próprios custos de cloud e testarem mais cedo, pra pegar os problemas antes de produção.
 
 ## Além do Código
 
-Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando [meu homelab](/pt-br/homelab/) (clusters Kubernetes, self-hosting de tudo), [preparando café](/pt-br/cafe/) com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&D é onde eu aceito que até os melhores planos desmoronam.
+Quando não estou trabalhando, provavelmente estou mexendo no [meu homelab](/pt-br/homelab/), onde rodo quase tudo por conta própria em Kubernetes, ou [preparando café](/pt-br/cafe/) com uma precisão que minha família acha excessiva. Também jogo D&D. Passo um tempão pensando na estratégia, e aí o plano desmorona do mesmo jeito. E, acima de tudo, sou pai e marido.
 
 {{< plate src="images/plates/desk.webp" alt="Uma aquarela de uma escrivaninha em Berlim ao entardecer: um pequeno homelab com luzes piscando, uma chaleira e um coador sobre uma balança, um dado de vinte lados e um caderno. Na parede, um desenho infantil de uma família de três e um cartão-postal de uma praia tropical; pela janela, a Fernsehturm contra um céu alaranjado." >}}
 

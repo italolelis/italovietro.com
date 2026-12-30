@@ -7,35 +7,35 @@ draft: false
 
 {{< portrait alt="Italo Vietro, in glasses and a dark sweater, with a prism streak of light on the wall behind him." caption="Headshot:" >}}
 
-I'm VP of Engineering at **[Parloa](https://parloa.com)**. I started fixing computers in João Pessoa, Brazil, moved into software, and have spent 18 years building teams and systems, first in Brazil and then across Europe.
+I'm VP of Engineering at **[Parloa](https://parloa.com)**. I started fixing computers in João Pessoa, Brazil, and then moved into software. That was 18 years ago, and I've been building teams and systems since then, first in Brazil and later across Europe.
 
 ## What I've learned about people
 
-At **N26**, I led 40 engineers across core banking and pushed hard for squad ownership: "you build it, you run it, you own it." Easy to say, hard to make real. It only works when people actually feel safe owning their failures, not just their successes.
+At **N26** I had 40 engineers across core banking, and I pushed a lot for squads to own their work: "you build it, you run it, you own it." It's easy to say. To make it real, people need to feel safe when something fails. We all only learn by failing, to be very honest.
 
-At **HelloFresh**, as the team grew fast, a lot of people joined who hadn't been there when the culture was forming. The ones who grew the most weren't the ones with the best technical skills. They were the ones who asked good questions, gave honest feedback, and weren't afraid to say "I don't know." Helping engineers like that grow into leads taught me more about leadership than any book.
+**HelloFresh** grew so fast that a lot of people joined when the culture was already there. The ones who grew the most were usually not the strongest technically. They asked good questions, gave honest feedback, and were fine saying "I don't know." I helped some of them become leads, and that taught me more about leadership than any book. At some point, the success of my team became my own success.
 
-I keep coming back to the idea that the best engineering cultures are built on trust, not process. Process helps, but without trust it's just paperwork.
+I still think the best engineering cultures are built on trust, not process. You need some process, for sure, but without trust it's just paperwork.
 
 ## What I've learned about teams
 
-At **HelloFresh**, I was part of the journey from 13 engineers to 300+ as Director of Engineering. We replaced a monolithic PHP codebase with cloud-native Go services. The technical migration was the straightforward part. The real challenge was growing without getting slower. Adding people doesn't make you faster. Making people effective does.
+When I joined **HelloFresh**, tech was only 13 people. When I left as Director of Engineering, three and a half years later, we were around 300. We also moved from a big PHP monolith to Go services, and that was the easy part. Growing without getting slower was much harder. Adding people doesn't make you faster. Making people effective does.
 
-At **Urban Sports Club**, I helped build a TechHub in Spain. No playbook, no prior team, just a mandate to ship faster. What worked wasn't working harder. It was replacing ad-hoc heroics with shared goals and compounding, predictable progress.
+At **Urban Sports Club** I helped build a TechHub in Spain. We had no team there and no playbook, and we needed to ship faster. What helped was to stop depending on heroes, agree on shared goals, and get a bit better every time. I care about this one so much that I [wrote about it](https://yeka.substack.com/p/why-you-shouldnt-encourage-heroism).
 
-At **Lykon**, I went from Head of Technology to CTO and grew an engineering team from scratch in a highly regulated health sector. Building a 40+ microservice platform while navigating investor expectations and healthcare compliance taught me that innovation and regulation aren't opposites. You just have to be more intentional about both.
+I went to **Lykon** because I wanted to build an organization from scratch. I started as Head of Technology, became CTO, and we built the team and a platform with 40+ microservices. Health tech had a lot of things I was not expecting. The regulation is really heavy, even more than in fintech, and you have investors to answer to as well. You can still innovate there, but you have to think about both from the start. It was a hard road, and I enjoyed it a lot.
 
 ## What I've learned about systems
 
-My systems thinking started in Brazil, building high-load systems that handled company registration for the Brazilian government. When millions of businesses depend on your platform to incorporate, you learn about event-driven architecture and scalability the hard way. That shaped how I think about reliability and design to this day.
+This one started in Brazil. I worked on the systems that handled company registration for the government, with millions of businesses depending on them. That's where I learned event-driven architecture and scalability, the hard way, and it's still how I think about reliability today.
 
-Your org chart is your architecture. That's [Conway's Law](https://martinfowler.com/bliki/ConwaysLaw.html), and I've seen it play out everywhere. No amount of design documents will overcome a team structure that pulls in the wrong direction.
+Your org chart is your architecture. It's called [Conway's Law](https://martinfowler.com/bliki/ConwaysLaw.html), and I've seen it everywhere I worked. If your teams are pulling in the wrong direction, no design document will save you.
 
-At **Babbel** as VP of Platform, I led 120+ people across Core Platform, Infrastructure, Reliability, and Enterprise Ops. Reading [Team Topologies](https://teamtopologies.com/) gave me the language, but the real lesson came from seeing it play out: platform teams fail when they operate as a service desk and succeed when they enable product teams to be autonomous. We pushed FinOps so teams owned their own cloud costs and introduced Shift-Left Testing to catch problems before they reached production.
+At **Babbel** I was VP of Platform, with 120+ people across Core Platform, Infrastructure, Reliability, and Enterprise Ops. [Team Topologies](https://teamtopologies.com/) gave me the words, but I only really got it when I saw it happen. If a platform team works like a service desk, it fails. If product teams can do things without waiting for you, it works. We also got teams to own their cloud costs, and to test earlier, so we could catch problems before production.
 
 ## Beyond the Code
 
-When I'm not thinking about distributed systems, you'll find me managing [my homelab](/homelab/) (Kubernetes clusters, self-hosted everything), [brewing coffee](/coffee/) with an amount of precision that my family finds unreasonable, strategizing over D&D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&D is where I accept that even the best-laid plans fall apart.
+When I'm not working, I'm probably playing with [my homelab](/homelab/), where I self-host pretty much everything on Kubernetes, or [brewing coffee](/coffee/) with an amount of precision that my family finds unreasonable. I also play D&D. I spend a lot of time on strategy, and then the plan falls apart anyway. And most of all, I'm a dad and a husband.
 
 {{< plate src="images/plates/desk.webp" alt="A watercolour of a desk in Berlin at dusk: a small homelab with blinking lights, a kettle and a pour-over on a scale, a twenty-sided die and a notebook. On the wall, a child’s drawing of a family of three and a postcard from a tropical beach; through the window, the Fernsehturm against an orange sky." >}}
 

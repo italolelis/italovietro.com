@@ -538,9 +538,10 @@ QUOTES
 contains "$EN_ABOUT" 'the best engineering cultures are built on trust, not process.' 'and the one that opens a sentence only on the home page'
 contains "$PT_ABOUT" 'as melhores culturas de engenharia são construídas com confiança, não com processo.' 'in Portuguese too'
 matches "$CSS" '\.home-floor__light\{[^}]*skewX\(var\(--lean,' 'the light on the floor turns with the hour'
-# "Beyond the Code" moved to About, whole, with its Plate.
-text_has "$EN_ABOUT" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
-text_has "$PT_ABOUT" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
+# "Beyond the Code" is on About, with its Plate. Rewritten in Italo's own voice with the
+# rest of the page, so what is held here is that it is there and links on, not each word.
+text_has "$EN_ABOUT" 'or brewing coffee with an amount of precision that my family finds unreasonable. I also play D&amp;D.' 'the en Beyond the Code paragraph, in plain words'
+text_has "$PT_ABOUT" 'ou preparando café com uma precisão que minha família acha excessiva. Também jogo D&amp;D.' 'the pt-br Além do Código paragraph too'
 # The wall's story: at the foot of About, and one link to it in every footer (ADR-0008).
 for f in "$EN_ABOUT" "$PT_ABOUT"; do
     in_order "$f" '<section class="band band--sand band--wall">.*<svg class="cobogo".*<h2 id=cobogo>.*<em>cobogó</em>.*1929.*</section></div></main>' "About ends on where the wall comes from (${f#"$PUBLIC"/})"
