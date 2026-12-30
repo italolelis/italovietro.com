@@ -56,6 +56,10 @@ _Avoid_: Illustration, image, hero image, graphic
 The page at `/speaking/kit/` an event organiser takes things from: the facts a call for papers asks for (name, role, topics, contact), a short bio and a long one in the third person, and photos offered as JPEG downloads with their real sizes. Linked from the speaking page's invitation; not in the archive or the feeds. Its bios say only what About and the speaking page already state, and name Italo rather than use a pronoun.
 _Avoid_: Press kit, media kit, EPK, bio page
 
+**App panel**:
+One of Italo's own apps on the Apps page: its icon, its name, a sentence, where it stands, and the top of one real screen, painted in the app's own colour. Not an Entry: there are few apps and each has a look of its own. An app gets a panel once its own site is live, never as a placeholder.
+_Avoid_: App card, tile, product, project
+
 **Post-build assertion**:
 A check in `scripts/check-build.sh` run against the generated HTML and compiled CSS, not against source. It asserts what a browser receives, so it survives reorganisation of content and stylesheets.
 _Avoid_: Test, lint, smoke test

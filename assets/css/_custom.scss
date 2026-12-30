@@ -70,6 +70,17 @@
     }
 }
 
+// Five sections in the desktop header, just above the width where the mobile one takes
+// over. The theme's half-rem either side of each item left the site title too little
+// room between 681 and 716px, and it was cut to "Italo Vie…". Closer items there, and
+// nowhere else.
+@media (min-width: 681px) and (max-width: 760px) {
+    #header-desktop .header-wrapper .menu .menu-inner .menu-item {
+        margin-left: 0.25rem;
+        margin-right: 0.25rem;
+    }
+}
+
 // The footer sizes to its contents.
 //
 // The theme sets `footer { height: 2rem }` -- a fixed height, written when the
@@ -143,5 +154,6 @@ footer {
 @import "reading-list";
 @import "speaking";
 @import "kit";
+@import "apps";
 @import "episode";
 @import "interactions";

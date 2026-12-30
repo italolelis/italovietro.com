@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5EA"/><stop offset="1" stop-color="#EADCC4"/></linearGradient>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="turbulence" baseFrequency="0.04" numOctaves="2" seed="3" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="7" result="n"/>
+<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.75" result="holes"/>
+<feComposite in="d" in2="holes" operator="in"/></filter></defs><rect width="200" height="200" fill="url(#bg)"/>
+<g filter="url(#ink)"><g transform="rotate(-14 100 100)">
+<g fill="none" stroke="#B4502C" stroke-linecap="round">
+<circle cx="100" cy="100" r="68" stroke-width="7.5"/><circle cx="100" cy="100" r="52" stroke-width="3"/>
+<circle cx="100" cy="100" r="31" stroke-width="6"/><ellipse cx="100" cy="100" rx="12.5" ry="31" stroke-width="5"/>
+<path d="M69 100 H131 M73 85 Q100 91 127 85 M73 115 Q100 109 127 115" stroke-width="4.5"/></g>
+<g fill="#B4502C"><polygon points="42.0,94.5 43.5,98.0 47.2,98.3 44.4,100.8 45.2,104.4 42.0,102.5 38.8,104.4 39.6,100.8 36.8,98.3 40.5,98.0"/><polygon points="158.0,94.5 159.5,98.0 163.2,98.3 160.4,100.8 161.2,104.4 158.0,102.5 154.8,104.4 155.6,100.8 152.8,98.3 156.5,98.0"/><circle cx="100" cy="40" r="4"/><circle cx="100" cy="160" r="4"/></g></g></g></svg>

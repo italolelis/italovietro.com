@@ -51,6 +51,23 @@
                 </div>
             {{- end -}}
 
+            {{- /* Legal pages, on a line of their own under the ways to reach him: a
+                   different kind of link, and the row above is already four. Looked up by
+                   page, so each language gets its own path and label, and a page that
+                   does not exist prints nothing. The imprint joins this list when it has
+                   an address to print. */ -}}
+            {{- $legal := slice -}}
+            {{- range slice "/privacy" -}}
+                {{- with site.GetPage . -}}
+                    {{- $legal = $legal | append (printf `<a href="%v">%v</a>` .RelPermalink .Title) -}}
+                {{- end -}}
+            {{- end -}}
+            {{- with $legal -}}
+                <div class="footer-line footer-social footer-legal">
+                    {{- delimit . " · " | safeHTML -}}
+                </div>
+            {{- end -}}
+
             {{- /* Hugo and LoveIt */ -}}
             {{- if ne .Site.Params.footer.hugo false -}}
                 <div class="footer-line">

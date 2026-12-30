@@ -47,6 +47,16 @@ ignoreLogs = ['shortcode-twitter-getremote']
         url = "/speaking/"
         title = ""
         weight = 3
+      # Italo's own apps. Flat, like its neighbours: grouping it with About under one
+      # label was considered, and there is no one word that says both.
+      [[languages.en.menu.main]]
+        identifier = "apps"
+        pre = ""
+        post = ""
+        name = "Apps"
+        url = "/apps/"
+        title = ""
+        weight = 4
       # The biography that used to run down the home page lives here now. Labels
       # stay one word per item in both languages, so the row reads as a set.
       [[languages.en.menu.main]]
@@ -56,7 +66,7 @@ ignoreLogs = ['shortcode-twitter-getremote']
         name = "About"
         url = "/about/"
         title = ""
-        weight = 4
+        weight = 5
     [languages.en.pagination]
       disableAliases = true
       pagerSize = 12
@@ -138,13 +148,21 @@ ignoreLogs = ['shortcode-twitter-getremote']
         title = ""
         weight = 3
       [[languages.pt-br.menu.main]]
+        identifier = "apps"
+        pre = ""
+        post = ""
+        name = "Apps"
+        url = "/apps/"
+        title = ""
+        weight = 4
+      [[languages.pt-br.menu.main]]
         identifier = "about"
         pre = ""
         post = ""
         name = "Sobre"
         url = "/sobre/"
         title = ""
-        weight = 4
+        weight = 5
     [languages.pt-br.pagination]
       disableAliases = true
       pagerSize = 12
