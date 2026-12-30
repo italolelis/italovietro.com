@@ -7,16 +7,6 @@ enableRobotsTXT = true
 enableGitInfo = true
 enableEmoji = true
 
-# What is left of LoveIt: its stylesheets, which assets/css/ still builds on. Only its
-# assets are mounted, so no template, string or setting of its can reach a page (ADR-0007).
-[module]
-  [[module.imports]]
-    path = "LoveIt"
-    ignoreConfig = true
-    [[module.imports.mounts]]
-      source = "assets"
-      target = "assets"
-
 [languages]
   [languages.en]
     weight = 1

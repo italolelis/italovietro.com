@@ -1,0 +1,55 @@
+// Browsers, made to agree. The parts of modern-normalize 3.0.1 the site has elements for
+// (MIT, static/licenses.txt).
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%; // iOS enlarges text when the phone is turned
+    tab-size: 4;
+}
+
+body {
+    margin: 0;
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+code,
+pre {
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 1em;
+}
+
+// A raised figure (a footnote's, a tag's count) must not push its line apart.
+sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+    top: -0.5em;
+}
+
+table {
+    border-color: currentcolor;
+}
+
+button,
+input {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: 1.15;
+    margin: 0;
+}
+
+button {
+    -webkit-appearance: button;
+}

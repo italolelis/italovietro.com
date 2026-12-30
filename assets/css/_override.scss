@@ -3,10 +3,10 @@
 // 覆盖变量
 // ==============================
 //
-// The palette's Sass inputs live here. This file is imported after the theme's own
-// variables but before anything that consumes them, so a plain reassignment
-// wins over the theme's `!default` value and every component that already
-// reads these variables picks up the new value without being touched.
+// The palette's Sass inputs live here. This file is imported right after
+// base/_variables.scss and before anything that reads either, and the two share no name:
+// what is set here has no default there. "The theme" in the notes below is LoveIt, whose
+// rules are in base/.
 //
 // These are the values the theme reads at compile time, in its own light and dark
 // rules. The site's own components do not read them: they read the colour tokens in
