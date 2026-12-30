@@ -2,10 +2,7 @@ name: PR Checks
 
 on:
   pull_request:
-    # cobogo is where the redesign gathers before it ships in one merge (ADR-0008), and
-    # its steps are pull requests stacked on each other's branches. Both are taken out by
-    # the pull request that brings it to master.
-    branches: ["master", "cobogo", "*/cobogo-*"]
+    branches: ["master"]
 
 # Cancel in-progress runs when a new workflow with the same group name is triggered
 concurrency:
