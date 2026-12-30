@@ -43,10 +43,9 @@
         summary.setAttribute('aria-expanded', String(fixed.classList.toggle('open')));
     });
 
-    const page = document.querySelector('.page');
+    const text = document.getElementById('content');
     const footer = document.getElementById('post-footer');
-    const bar = document.getElementById('header-desktop');
-    const narrow = matchMedia('(max-width: 960px)');
+    const narrow = matchMedia('(max-width: 1240px)');
     const GAP = 20;
     const entries = [...list.querySelectorAll('a')].map((link) => ({
         link,
@@ -56,16 +55,15 @@
 
     const follow = () => {
         if (narrow.matches) return;
-        const under = bar.offsetHeight + GAP;
-        // It starts level with the text, stays under the header, and stops at the footer.
+        // It starts level with the text, stays in sight, and stops at the footer.
         const end = footer.offsetTop - floating.offsetHeight;
-        const top = Math.min(Math.max(home, window.scrollY + under), end);
-        const stuck = top === window.scrollY + under;
+        const top = Math.min(Math.max(home, window.scrollY + GAP), end);
+        const stuck = top === window.scrollY + GAP;
         floating.style.position = stuck ? 'fixed' : 'absolute';
-        floating.style.top = `${stuck ? under : top}px`;
+        floating.style.top = `${stuck ? GAP : top}px`;
 
-        // The section being read is the last whose heading has passed under the header.
-        const read = entries.filter((entry) => entry.heading.getBoundingClientRect().top <= under).pop() ?? entries[0];
+        // The section being read is the last whose heading has reached the top of the window.
+        const read = entries.filter((entry) => entry.heading.getBoundingClientRect().top <= GAP * 3).pop() ?? entries[0];
         list.querySelectorAll('.active, .has-active').forEach((el) => el.classList.remove('active', 'has-active'));
         if (!read) return;
         read.link.classList.add('active');
@@ -76,9 +74,8 @@
         const box = document.getElementById(narrow.matches ? 'toc-content-static' : 'toc-content-auto');
         if (list.parentElement !== box) box.append(list);
         if (narrow.matches) return;
-        const { left, right } = page.getBoundingClientRect();
-        // Once, before it is moved: read back after a move, it can still be on its way.
-        home ||= floating.offsetTop;
+        const { left, right } = text.getBoundingClientRect();
+        home = text.getBoundingClientRect().top + window.scrollY;
         floating.style.left = `${right + GAP}px`;
         floating.style.maxWidth = `${left - GAP}px`;
         floating.style.visibility = 'visible';
@@ -88,6 +85,6 @@
     place();
     addEventListener('resize', place);
     // The text settles after the window does, and grows when a picture arrives.
-    new ResizeObserver(place).observe(page);
+    new ResizeObserver(place).observe(text);
     addEventListener('scroll', follow, { passive: true });
 })();

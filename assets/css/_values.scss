@@ -76,11 +76,8 @@
 // itself read it.
 $global-font-family: "Wix Madefor Display", "Display Fallback", system-ui, Emoji, sans-serif;
 
-$header-height: 3.5rem;
-
 :root {
     --global-font-family: #{inspect($global-font-family)};
-    --header-height: #{$header-height};
 }
 
 // --- Motion -------------------------------------------------------------

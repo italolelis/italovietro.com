@@ -7,41 +7,6 @@
 // voice is the site's (ADR-0006): the bios are serif, because they are reading;
 // the labels, the facts' names and the download links are sans, because they are
 // furniture.
-//
-// The head sits outside `.content`, like every page title, so it takes the Measure
-// itself to keep the kicker and the dek on the title's left edge (ADR-0004).
-
-.kit__head {
-    @include measure;
-    padding-top: 2.5rem;
-    margin-bottom: 2.5rem;
-}
-
-.kit__kicker {
-    @include kicker;
-    margin: 0 0 0.875rem;
-}
-
-// The type module gives `.single-title` a top margin to clear the header;
-// here the head's padding does that, and the kicker sits right above the title, as
-// in the masthead (_masthead.scss).
-.kit__head .single-title {
-    margin: 0;
-}
-
-.kit__kicker a {
-    color: var(--muted);
-    text-decoration: none;
-}
-
-.kit__kicker a:hover {
-    color: var(--accent);
-}
-
-.kit__dek {
-    @include dek;
-    margin: 0.75rem 0 0;
-}
 
 .kit__section + .kit__section {
     margin-top: 3rem;

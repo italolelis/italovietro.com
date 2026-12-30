@@ -1,60 +1,25 @@
-{{- /* Desktop header */ -}}
-<header class="desktop" id="header-desktop">
-    <div class="header-wrapper">
-        {{- partial "header-title.html" . -}}
-        <div class="menu">
-            <div class="menu-inner">
-                {{- range .Site.Menus.main -}}
-                    {{- $url := .URL | relLangURL -}}
-                    {{- with .Page -}}
-                        {{- $url = .RelPermalink -}}
-                    {{- end -}}
-                    <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}">
-                         {{ .Name }} 
-                    </a>
-                {{- end -}}
-                <span class="menu-item delimiter"></span>
+{{- /*
+    The header: the mark and the name, the five sections, the theme switch and the other
+    language. One header for every width. LoveIt had two, a fixed bar and one for a phone
+    that hid the sections behind a button; five short words fit on a line of their own, so
+    on a phone they are simply there, and nothing waits for a script.
 
-                <button type="button" class="menu-item theme-switch" title="{{ T "site.switchTheme" }}" aria-label="{{ T "site.switchTheme" }}">
-                    {{ partial "icon.html" "theme" }}
-                </button>
-                {{- partial "language-link.html" (dict "page" . "full" false) -}}
-            </div>
-        </div>
-    </div>
-</header>
-
-{{- /* Mobile header */ -}}
-<header class="mobile" id="header-mobile">
-    <div class="header-container">
-        <div class="header-wrapper">
-            {{- partial "header-title.html" . -}}
-            {{- /* A button. The theme's was a <div> with a click handler: no name, no role
-                   and no tab stop, so on a phone-width screen the navigation could not be
-                   opened from a keyboard or found by a screen reader. assets/js/site.js
-                   keeps aria-expanded true to the menu's class. */ -}}
-            <button type="button" class="menu-toggle" id="menu-toggle-mobile" aria-label="{{ T "site.menu" }}" aria-expanded="false" aria-controls="menu-mobile">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-        <div class="menu" id="menu-mobile">
-            {{- range .Site.Menus.main -}}
-                {{- $url := .URL | relLangURL -}}
-                {{- with .Page -}}
-                    {{- $url = .RelPermalink -}}
-                {{- end -}}
-                {{- /* Same active test the desktop header uses. Without it the
-                       mobile menu marked nothing, so on a phone -- where the menu
-                       is a list you have opened deliberately -- there was no sign
-                       of which section you were already in. */ -}}
-                <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}">
-                    {{- .Name -}}
-                </a>
-            {{- end -}}
-            <button type="button" class="menu-item theme-switch" title="{{ T "site.switchTheme" }}" aria-label="{{ T "site.switchTheme" }}">
-                {{ partial "icon.html" "theme" }}
-            </button>
-            {{- partial "language-link.html" (dict "page" . "full" true) -}}
-        </div>
+    It scrolls away with the page (_header.scss).
+*/ -}}
+<header class="site-header" id="site-header">
+    {{- partial "header-title.html" . -}}
+    <nav class="menu" aria-label="{{ T "site.menu" }}">
+        {{- range .Site.Menus.main -}}
+            {{- $url := .URL | relLangURL -}}
+            {{- with .Page }}{{ $url = .RelPermalink }}{{ end -}}
+            {{- $here := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (eq $.RelPermalink $url) -}}
+            <a class="menu-item{{ if $here }} active{{ end }}" href="{{ $url }}"{{ if eq $.RelPermalink $url }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end -}}
+    </nav>
+    <div class="site-header__tools">
+        {{- partial "language-link.html" . -}}
+        <button type="button" class="menu-item theme-switch" title="{{ T "site.switchTheme" }}" aria-label="{{ T "site.switchTheme" }}">
+            {{- partial "icon.html" "theme" -}}
+        </button>
     </div>
 </header>

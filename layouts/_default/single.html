@@ -3,15 +3,8 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    <div class="page single special">
-        <h1 class="single-title title-arrives">
-            {{- .Title -}}
-        </h1>
-
-        {{- with .Params.subtitle -}}
-            <h2 class="single-subtitle">{{ . }}</h2>
-        {{- end -}}
-
+    {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
+    <div class="page single special opens-on-wall">
         <div class="content" id="content">
             {{- .Content -}}
         </div>

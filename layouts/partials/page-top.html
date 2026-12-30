@@ -1,0 +1,18 @@
+{{- /*
+    The top of a section's page: its title and a line under it, beside a wall of that
+    section's Block (partials/cobogo.html, ADR-0008).
+
+    Called with `page`, and `dek` for the line, as HTML or text; without one there is only
+    the title. `kicker` is a line above the title, as HTML; `title` stands in
+    for the page's own.
+*/ -}}
+<div class="page-top">
+    <div class="page-top__text">
+        {{- with .kicker }}<p class="page-top__kicker">{{ . }}</p>{{ end }}
+        <h1 class="single-title">{{ .title | default (.page.Title | emojify) }}</h1>
+        {{- with .dek }}<p class="page-top__dek">{{ . }}</p>{{ end }}
+    </div>
+    <div class="page-top__wall">
+        {{- partial "cobogo.html" (dict "page" .page "cols" 4 "rows" 2) -}}
+    </div>
+</div>
