@@ -1,8 +1,8 @@
 {{- /*
     A picture in the text of a post: `![alt](file.jpg "caption")`.
 
-    The browser loads it lazily, at a size it knows before the file arrives. With a
-    caption it is a figure, and the picture links to its own file; there is no overlay
+    partials/picture.html sizes it. With a caption it is a figure, and the picture links to
+    the original file; there is no overlay
     (ADR-0007).
 
     It has to be one of the page's own files. A picture on someone else's server hands
@@ -16,7 +16,7 @@
 {{- else if not .PlainText -}}
     {{- errorf "%s: the picture %q has no alt text" .Page.File.Path .Destination -}}
 {{- else -}}
-    {{- $img := printf `<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async">` $image.RelPermalink (.PlainText | htmlEscape) $image.Width $image.Height | safeHTML -}}
+    {{- $img := partial "picture.html" (dict "image" $image "alt" .PlainText "lazy" true) -}}
     {{- with .Title -}}
         <figure><a href="{{ $image.RelPermalink }}">{{ $img }}</a><figcaption class="image-caption">{{ . }}</figcaption></figure>
     {{- else -}}

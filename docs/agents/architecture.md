@@ -112,6 +112,7 @@ layouts/
 │   ├── episode/                  # timeline, chapters, chapter-heading, moment, clock, seconds
 │   ├── entry.html                # THE Entry: every list's items, one markup (see its contract below)
 │   ├── plate.html                # a Plate: page, src, alt, role (see Plates); every page that has one
+│   ├── picture.html              # the <img> of a picture in a post, sized for the Measure
 │   ├── head/seo.html             # theme mirror: .Site.Language.Locale
 │   ├── header.html               # theme mirror: the menu and theme switches are buttons
 │   ├── language-link.html        # the link to this page in the other language, for both headers
