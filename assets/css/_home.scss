@@ -123,6 +123,9 @@
 
 // More room above the heading than below it, so it belongs to its own paragraph.
 .home-beyond h2 {
+    @include sans;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     margin: 2.5rem 0 1rem;
 }
 

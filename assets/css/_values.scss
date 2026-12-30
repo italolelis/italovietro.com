@@ -14,9 +14,67 @@
     unicode-range: U+1F000-1F644, U+203C-3299;
 }
 
-// The sans, which is the visitor's own. A custom property, because the `sans` mixin
-// (_typography.scss) and the page itself read it.
-$global-font-family: system-ui, -apple-system, Segoe UI, Roboto, Emoji, Helvetica, Arial, sans-serif;
+// The two faces of the site (ADR-0008), served from static/fonts and cut to Latin, which
+// covers English and Portuguese. SIL Open Font Licence, credited in static/licenses.txt.
+//
+// A browser downloads a face when a page uses it. Every page uses the first two, so
+// partials/head/link.html preloads them, 41 KB in all. The other two wait for a page with a
+// bold word or an italic one in its running text. A file's name ends in its version, because
+// it is cached for a year: a new cut is a new name, here and in the preload.
+@font-face {
+    font-family: "Wix Madefor Display";
+    src: url("/fonts/wix-madefor-display-v12.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Literata;
+    src: url("/fonts/literata-400-v40.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Literata;
+    src: url("/fonts/literata-600-v40.woff2") format("woff2");
+    font-weight: 600 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Literata;
+    src: url("/fonts/literata-400-italic-v40.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+}
+
+// What stands in until they arrive: a font the visitor has, scaled to take up the same
+// room, so the lines do not move when the real one swaps in. The numbers are the ratio of
+// the two fonts' average widths and the ascent and descent that go with it, from the
+// published metrics of each (@capsizecss/metrics).
+@font-face {
+    font-family: "Display Fallback";
+    src: local("Arial");
+    size-adjust: 104.3%;
+    ascent-override: 96.6%;
+    descent-override: 24.2%;
+    line-gap-override: 0%;
+}
+
+@font-face {
+    font-family: "Reading Fallback";
+    src: local("Georgia");
+    size-adjust: 107.7%;
+    ascent-override: 109.3%;
+    descent-override: 28.6%;
+    line-gap-override: 0%;
+}
+
+// The sans. A custom property, because the `sans` mixin (_typography.scss) and the page
+// itself read it.
+$global-font-family: "Wix Madefor Display", "Display Fallback", system-ui, Emoji, sans-serif;
 
 $header-height: 3.5rem;
 

@@ -8,7 +8,7 @@
 //
 // This page used to be the only one with a typographic voice of its own, and it
 // declared it here. The voice is the whole site's now and lives in _typography.scss
-// (docs/adr/0006): a serif for the reading and the headline, the system sans for
+// (docs/adr/0006): a serif for the reading, the sans for the headline and for
 // everything that is furniture -- kickers, captions, the timeline, the chapter
 // list. What stays in this file is what only an Episode page has: the timeline, the
 // chapter list, the quotes, the figures, and the masthead's one step up in size.
@@ -39,8 +39,7 @@
 }
 
 // A post's title is the headline step; this page is the feature, so it takes the
-// step above, `display`: larger, and at the regular weight, which is what lets a
-// serif look set rather than shouted.
+// step above, `display`.
 .episode .masthead__title {
     @include display;
 }
@@ -467,7 +466,7 @@
 
 .episode .content .ep-viz__title {
     display: block;
-    @include serif;
+    @include sans;
     font-size: 1.375rem;
     line-height: 1.3;
     font-weight: 700;
@@ -592,7 +591,7 @@
 }
 
 .episode .content .ep-guess__readout {
-    @include serif;
+    @include sans;
     font-size: 1.75rem;
     font-weight: 700;
     margin: 0.75rem 0 0.9rem;
@@ -774,7 +773,7 @@
 }
 
 .episode .content .ep-model__readout {
-    @include serif;
+    @include sans;
     font-size: 1.1875rem;
     font-weight: 700;
     margin: 1rem 0 0;
