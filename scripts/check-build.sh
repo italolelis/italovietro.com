@@ -1734,6 +1734,14 @@ contains "$PT_SPEAKING" 'Fico feliz em falar no seu evento' 'the pt-br speaking 
 contains "$EN_HOME" '/images/og-card.jpg' 'the preview card is the og:image'
 exists "$PUBLIC/images/og-card.jpg" 'and the card is actually published'
 nowhere 'Apple-Devices-Preview' 'the theme demo mockup is referenced nowhere'
+# LoveIt's sample tag pages in Chinese and French were published, and in the sitemap,
+# at addresses like /tags/content/_index.fr/. Its search index was published too, for a
+# search the site does not have.
+absent_from "$PUBLIC/en/sitemap.xml" '/_index.' 'no sample page is in the sitemap'
+missing "$PUBLIC/tags/content/_index.fr/index.html" 'nor published'
+missing "$PUBLIC/index.json" 'no search index is published'
+missing "$PUBLIC/pt-br/index.json" 'in either language'
+nowhere 'id=view-comments ' 'no comments button waits on a page without comments'
 nowhere '"xxxx"' 'the theme placeholder publisher name is gone'
 absent_from "$EN_HOME" 'images/logo.svg" />' 'og:image is not an SVG, which no platform renders'
 

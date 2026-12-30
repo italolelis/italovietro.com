@@ -1,6 +1,7 @@
-{{- /* Mirrors themes/LoveIt/layouts/_default/baseof.html with one change: `.Site.LanguageCode`, deprecated
-       in Hugo 0.158, is `.Site.Language.Locale`. Everything else is the theme's.
-       Re-copy from the theme, and re-apply the change, if a theme bump touches it. */ -}}
+{{- /* Mirrors themes/LoveIt/layouts/_default/baseof.html with two changes: `.Site.LanguageCode`, deprecated
+       in Hugo 0.158, is `.Site.Language.Locale`, and the hidden "view comments" button is
+       gone, since no page has comments. Everything else is the theme's.
+       Re-copy from the theme, and re-apply the changes, if a theme bump touches it. */ -}}
 {{- partial "init.html" . -}}
 
 <!DOCTYPE html>
@@ -37,13 +38,6 @@
             {{- /* top button */ -}}
             <a href="#" id="back-to-top" class="fixed-button" title="{{ T `backToTop` }}">
                 <i class="fas fa-arrow-up fa-fw" aria-hidden="true"></i>
-            </a>
-        </div>
-
-        <div id="fixed-buttons-hidden">
-            {{- /* comment button */ -}}
-            <a href="#" id="view-comments" class="fixed-button" title="{{ T `viewComments` }}">
-                <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
             </a>
         </div>
 
