@@ -77,7 +77,7 @@
                it is on the first screen, so it is not lazy. */ -}}
         {{- with .Resources.GetMatch "featured-image*" -}}
             <div class="featured-image">
-                <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}">
+                {{- partial "picture.html" (dict "image" . "alt" "" "lazy" false) -}}
             </div>
         {{- end }}
 

@@ -1936,7 +1936,8 @@ nowhere '/lib/lightgallery' 'no overlay library is loaded'
 nowhere '/lib/lazysizes' 'nor one for what loading=lazy does'
 missing "$PUBLIC/svg/loading.min.svg" 'no picture starts as a spinner'
 FIVE_WAYS="$PUBLIC/5-ways-to-keep-coding-being-an-engineering-manager/index.html"
-matches "$FIVE_WAYS" '<figure><a href=[^ >]*/books\.jpg><img [^>]*alt="A stack of' 'a captioned picture links to its own file'
+occurs "$FIVE_WAYS" '.webp srcset=' 4 'its four photos come sized for the Measure, not as they were taken'
+matches "$FIVE_WAYS" '<figure><a href=[^ >]*/books\.jpg><img [^>]*alt="A stack of' 'a captioned picture links to the original'
 
 # Presence only. These assert the rules survive a refactor or a theme bump --
 # they say nothing about whether the result looks right, which is why the

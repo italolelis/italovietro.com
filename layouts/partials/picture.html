@@ -1,0 +1,22 @@
+{{- /*
+    The <img> of a picture in a post, sized for where it is shown.
+
+      image   the resource
+      alt     what it shows; empty when it says nothing
+      lazy    false for one on the first screen
+
+    The Measure is 800px, so a wider file is offered at 800 and at 1600 for a dense
+    screen, never larger than the original, as WebP. The photos of one post were 1.5 MB as
+    they came. A file no wider than the Measure is served as it is.
+*/ -}}
+{{- $image := .image -}}
+{{- $src := $image -}}
+{{- $srcset := "" -}}
+{{- if gt $image.Width 800 -}}
+    {{- $wide := math.Min $image.Width 1600 | int -}}
+    {{- $src = $image.Resize "800x webp q82" -}}
+    {{- $large := $image.Resize (printf "%dx webp q82" $wide) -}}
+    {{- $srcset = printf "%s 800w, %s %dw" $src.RelPermalink $large.RelPermalink $wide -}}
+{{- end -}}
+<img src="{{ $src.RelPermalink }}"{{ with $srcset }} srcset="{{ . }}" sizes="(max-width: 832px) calc(100vw - 32px), 800px"{{ end }} alt="{{ .alt }}" width="{{ $image.Width }}" height="{{ $image.Height }}"{{ if .lazy }} loading="lazy" decoding="async"{{ end }}>
+{{- /**/ -}}
