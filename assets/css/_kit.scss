@@ -10,10 +10,6 @@
 //
 // The head sits outside `.content`, like every page title, so it takes the Measure
 // itself to keep the kicker and the dek on the title's left edge (ADR-0004).
-//
-// Selectors that compete with the theme's `[theme=dark] .single .content a` and
-// `h3` rules (0,3,1) carry a type, to tie them and win on order (this file loads
-// after the theme), rather than win in one theme mode and lose in the other.
 
 .kit__head {
     @include measure;
@@ -26,19 +22,19 @@
     margin: 0 0 0.875rem;
 }
 
-// The type module gives `.single .single-title` a top margin to clear the header;
+// The type module gives `.single-title` a top margin to clear the header;
 // here the head's padding does that, and the kicker sits right above the title, as
 // in the masthead (_masthead.scss).
-.single .kit__head .single-title {
+.kit__head .single-title {
     margin: 0;
 }
 
-.single .kit__kicker a {
+.kit__kicker a {
     color: var(--muted);
     text-decoration: none;
 }
 
-.single .kit__kicker a:hover {
+.kit__kicker a:hover {
     color: var(--accent);
 }
 
@@ -83,7 +79,7 @@
     border-top: 1px solid var(--hairline);
 }
 
-.single .content h3.kit__label {
+.kit__label {
     @include kicker;
     margin: 0 0 0.75rem;
     color: var(--heading);
@@ -105,7 +101,7 @@
 // landscape photo takes a row of its own.
 // The download link says the format, the pixel size and the weight, read from the
 // file, so an organiser knows what they are getting before clicking.
-.single .content ul.kit__photos {
+.kit__photos {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -113,11 +109,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 1.5rem;
     align-items: start;
-}
-
-.single .content ul.kit__photos li {
-    margin: 0;
-    padding: 0;
 }
 
 // A landscape photo spans both columns (the layout marks it `--wide`).
@@ -146,10 +137,10 @@
     font-size: $text-ui;
     font-weight: 600;
     color: var(--heading);
-    margin: 0.75rem 0 0.25rem;
+    margin: 0.5rem 0;
 }
 
-.single .content a.kit__download {
+a.kit__download {
     @include sans;
     font-size: $text-caption;
     color: var(--muted);
@@ -158,7 +149,7 @@
     transition: color $transition-base;
 }
 
-.single .content a.kit__download:hover {
+a.kit__download:hover {
     color: var(--accent);
 }
 
@@ -201,7 +192,7 @@
         margin-top: 0.75rem;
     }
 
-    .single .content ul.kit__photos {
+    .kit__photos {
         grid-template-columns: 1fr;
     }
 }

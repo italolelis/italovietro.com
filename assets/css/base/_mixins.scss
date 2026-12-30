@@ -1,34 +1,5 @@
 // From LoveIt (MIT, static/licenses.txt).
 
-// The colours of links, at rest and hovered: the text's own, or the Accent's.
-@mixin link($rest, $rest-dark, $hover, $hover-dark) {
-    a, a::before, a::after {
-        text-decoration: none;
-        color: $rest;
-
-        [theme=dark] & {
-            color: $rest-dark;
-        }
-    }
-
-    a:active,
-    a:hover {
-        color: $hover;
-
-        [theme=dark] & {
-            color: $hover-dark;
-        }
-    }
-}
-
-@mixin quiet-links {
-    @include link($global-link-color, $global-link-color-dark, $global-link-hover-color, $global-link-hover-color-dark);
-}
-
-@mixin accent-links {
-    @include link($single-link-color, $single-link-color-dark, $single-link-hover-color, $single-link-hover-color-dark);
-}
-
 // What is behind the open menu on a phone (assets/js/site.js puts `blur` on the body).
 @mixin blur {
     .blur & {

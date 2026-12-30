@@ -4,7 +4,6 @@
 //
 // Three short blocks, one per language, ruled off from each other. The headings are
 // small: this page is looked up, not read, and what matters on it is the address.
-// Their selectors carry the tag to tie the theme's dark heading rule (0,3,1).
 
 .imprint {
     margin-top: 2rem;
@@ -16,14 +15,14 @@
     border-top: 1px solid var(--hairline);
 }
 
-.single .content .imprint h2 {
+.imprint h2 {
     font-size: $text-section;
     font-weight: 700;
     line-height: 1.15;
     margin: 0 0 1.25rem;
 }
 
-.single .content .imprint h3 {
+.imprint h3 {
     @include sans;
     font-size: $text-ui;
     font-weight: 600;
@@ -36,11 +35,11 @@
     font-style: normal;
 }
 
-.single .content .imprint p {
+.imprint p {
     margin: 0;
 }
 
-.single .content .imprint p.imprint__scope {
+.imprint p.imprint__scope {
     @include sans;
     margin-top: 1.25rem;
     font-size: $text-ui;

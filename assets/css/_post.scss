@@ -9,16 +9,10 @@
 // there to navigate by, and every colour is a token, so there is nothing to switch for
 // dark.
 //
-// The theme drew all of it in a second voice of its own: a grey box with a darker title
+// LoveIt drew all of it in a second voice of its own: a grey box with a darker title
 // bar for the Contents, an amber "|" before every entry in it, a thick pale bar down the
 // side of the floating one, a tag icon, and a pair of arrows for the neighbouring posts.
 // None of that is on the page now.
-//
-// Specificity, once, here. The theme draws the Contents box's fills at `[theme=dark]`
-// specificity, and the rules for them are its own. Ours cannot restate a colour under
-// `[theme=dark]` (the gate fails on one), so each rule below that has to beat one of
-// them names `.single` and the box's id as well, which ties it, and ours is the later
-// stylesheet.
 
 // --- The Contents box ------------------------------------------------------
 //
@@ -29,86 +23,104 @@
 // Accent while the floating box tracks it, as the active item of a navigation is
 // (ADR-0001).
 
-.toc .toc-title {
+.toc-title {
     @include kicker;
-    font-size: $text-kicker;
-    font-weight: 600;
 }
 
-.toc .toc-content {
+.toc-content {
     font-size: $text-ui;
     line-height: 1.45;
+
+    // The entries start on the same edge as the title above them, with no mark before
+    // them, and a sub-list steps in by one plain indent.
+    ul {
+        padding-left: 0;
+        list-style: none;
+    }
+
+    ul ul {
+        padding-left: 1rem;
+    }
+
+    a {
+        color: var(--muted);
+    }
+
+    a:hover {
+        color: var(--accent);
+    }
 }
 
-// The theme starts every entry with an amber "|". It is the mark ADR-0006 took off the
-// headings, and a use of the Accent on this page for nothing. With it goes the hanging
-// indent it needed, so the entries start on the same edge as the title above them, and
-// a sub-list steps in by one plain indent.
-.toc .toc-content ul a:first-child::before {
-    content: none;
-}
-
-.toc .toc-content ul {
-    text-indent: 0;
-    padding-left: 0;
-}
-
-.toc .toc-content ul ul {
-    padding-left: 1rem;
-}
-
-.toc .toc-content a {
-    color: var(--muted);
-}
-
-.toc .toc-content a:hover {
-    color: var(--accent);
-}
-
-// The floating box. A hairline down its side, where the theme drew a 4px bar. Written
-// `.toc#toc-auto` (1,1,0), not `#toc-auto` (1,0,0): the theme recolours that bar under
-// [theme=dark] with `[theme=dark] #toc-auto { border-left-color }` (1,1,0), so the bare id
-// lost its colour in dark (the theme's #363636 there, not --rule) while winning the width
-// and the style. The box is outside `.single`, so the class that ties it is its own.
-.toc#toc-auto {
+// The floating box, with a hairline down its side. assets/js/post.js gives it its place,
+// its width and its visibility, so it is out of sight until then.
+#toc-auto {
+    position: absolute;
+    top: 10rem;
+    left: 0;
+    width: 10000px;
+    max-width: 0;
+    padding: 0 .8rem;
     border-left: 1px solid var(--rule);
-}
+    visibility: hidden;
+    @include blur;
 
-#toc-auto .toc-title {
-    margin: 0.8rem 0 0.4rem;
-}
+    @media only screen and (max-width: 960px) {
+        display: none;
+    }
 
-#toc-auto .toc-content a.active {
-    color: var(--accent);
+    .toc-title {
+        margin: 0.8rem 0 0.4rem;
+    }
+
+    .toc-content > nav > ul {
+        margin: .625rem 0;
+    }
+
+    // Only the section being read shows what is under it.
+    ul ul {
+        display: none;
+    }
+
+    .has-active > ul {
+        display: block;
+    }
+
+    a.active {
+        font-weight: bold;
+        color: var(--accent);
+    }
 }
 
 // The box inside the article. Ruled above and below instead of filled, and the title
 // is the row you press to open it.
-.single #toc-static {
+#toc-static {
+    display: none;
     margin: 0 0 2rem;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
-}
 
-.single #toc-static.toc .toc-title {
-    padding: 0.75rem 0;
-    line-height: 1.4;
-    background: none;
-    color: var(--muted);
+    @media only screen and (max-width: 960px) {
+        display: block;
+    }
+
     // A button, so it opens from a keyboard, without a button's look.
-    width: 100%;
-    border: 0;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-}
+    .toc-title {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0.75rem 0;
+        border: 0;
+        background: none;
+        font-family: inherit;
+        line-height: 1.4;
+        text-align: left;
+        cursor: pointer;
+    }
 
-.single #toc-static .toc-content {
-    background: none;
-}
-
-.single #toc-static .toc-content > nav > ul {
-    padding: 0 0 0.75rem;
+    .toc-content > nav > ul {
+        margin: 0;
+        padding: 0 0 0.75rem;
+    }
 }
 
 // --- The foot of a post ------------------------------------------------------
@@ -117,7 +129,7 @@
 // posts either side of this one. The Episode page keeps only the share links, which
 // sit directly under its article and take the same rule.
 
-.single .post-footer,
+.post-footer,
 .single > .post-share {
     @include measure;
     margin-top: 3.5rem;
@@ -125,7 +137,7 @@
     border-top: 1px solid var(--rule);
 }
 
-.single .post-footer {
+.post-footer {
     margin-bottom: 1rem;
 }
 
@@ -139,12 +151,7 @@
 }
 
 // Tags: muted links with a middle dot between them, which three words do not need a
-// border for. The theme's icon is gone with the rest of them, and so is its 65% cap on
-// the row, which was there to leave room for the "Back | Home" beside it.
-.single .post-footer .post-tags {
-    max-width: none;
-}
-
+// border for.
 .post-tags {
     display: flex;
     flex-wrap: wrap;
@@ -172,7 +179,7 @@
     color: var(--accent);
 }
 
-// The share links: a label in the kicker voice and the theme's buttons, quiet until
+// The share links: a label in the kicker voice and the networks' icons, quiet until
 // pointed at. The row is the same on a post and on an Episode page.
 .post-share {
     display: flex;
@@ -204,8 +211,7 @@
     min-height: 2.75rem;
 }
 
-// The post before and the post after. The theme floats the two links and clears them
-// with a pair of empty pseudo-elements, which a flex row would take for items.
+// The post before and the post after.
 .post-nav {
     display: flex;
     justify-content: space-between;
@@ -215,13 +221,6 @@
     border-top: 1px solid var(--hairline);
 }
 
-// Named as the theme names them (`.post-footer .post-nav`), which is the more specific
-// selector and would otherwise win.
-.single .post-footer .post-nav::before,
-.single .post-footer .post-nav::after {
-    content: none;
-}
-
 .post-nav a {
     display: block;
     flex: 0 1 48%;
@@ -229,15 +228,20 @@
     font-weight: 600;
     line-height: 1.35;
     color: var(--heading);
-}
-
-.post-nav a.prev,
-.post-nav a.next {
-    float: none;
+    transition: all 0.3s ease-out;
 }
 
 .post-nav a:hover {
     color: var(--accent);
+}
+
+// Each leans the way it goes.
+.post-nav .prev:hover {
+    transform: translateX(-4px);
+}
+
+.post-nav .next:hover {
+    transform: translateX(4px);
 }
 
 .post-nav .next {

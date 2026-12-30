@@ -36,8 +36,7 @@ $serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", 
 
 // A custom property because the stack is long and every headline names it: pasted
 // into each rule it can drift by one family in one place and look identical in a
-// diff. The sans needs no twin -- the theme already publishes its own as
-// `--global-font-family`.
+// diff. The sans has its own, `--global-font-family` (_values.scss).
 :root {
     --font-serif: #{$serif};
 }
@@ -56,7 +55,7 @@ $serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Iowan Old Style", 
 // text all read from it. The small steps (ui, caption, kicker) name the sizes the
 // meta lines, nav and Entries already use, and are taken up as those are reworked;
 // until then a page that sets 0.875rem itself is setting `$text-ui`. The `-small`
-// values are the same step on a phone (680px, aligned with the theme's own breakpoint).
+// values are the same step on a phone (680px, where the phone's header takes over).
 $text-display: 3.75rem; // an Episode page's headline
 $text-display-small: 2.5rem;
 $text-headline: 2.75rem; // a page or post title, and the Greeting
@@ -153,7 +152,7 @@ $measure: 800px;
 
 // Running text. Set on `.content`, so a paragraph has no rule of its own and a post,
 // About and an Episode page read in the same face and at the same size. 1.65 leading
-// is what a serif at this size wants; the theme's 1.5rem was written for the sans.
+// is what a serif at this size wants; the page's 1.5rem is for the sans.
 @mixin prose {
     @include serif;
     font-size: $text-body;
@@ -166,24 +165,27 @@ $measure: 800px;
 
 // --- Titles --------------------------------------------------------------
 //
-// The theme sizes `.single-title` at 1.6rem bold sans with 140% leading, set for
-// one-line post titles, and right-aligns it on `.special` pages and the archive. A
-// page title is a headline, and starts on the left edge of the text under it.
+// A page title is a headline, and starts on the left edge of the text under it.
 //
 // The title sits outside `.content`, so it took the full width of `.page` while the
 // prose sat in the Measure centred inside it, and started roughly 140px to its left
 // on a wide screen: the defect ADR-0004 records for the home page, on every other
 // page. Same number as the column, one left edge.
-.single .single-title,
-.archive .single-title {
+.single-title {
     @include headline;
-    text-align: left;
+    @include measure;
     margin-top: 2.5rem;
     margin-bottom: 1rem;
 }
 
-.single .single-title {
+// Under it, on a page whose front matter sets a `subtitle`. (A post's is its dek.)
+.single-subtitle {
     @include measure;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+    font-size: 1.2rem;
+    font-weight: normal;
+    line-height: 100%;
 }
 
 // --- The column ----------------------------------------------------------
@@ -192,37 +194,135 @@ $measure: 800px;
     @include prose;
 }
 
+// What Markdown may write in it, wherever it writes it: in the column itself, in a list, in
+// a quotation, in the text a shortcode renders.
+//
+// Inside `:where()`, which counts for nothing, so each of these is as weak as the bare tag
+// and any class on a component is enough to say otherwise. They used to weigh two classes
+// and a tag, three in dark, and that decided more than anyone meant it to: a talk's title
+// was 700 on one list and 600 on another, and the portrait's `margin: 0` never applied.
+// Every component answered with a longer selector. A default here must stay a default.
+:where(.single .content) {
+    a {
+        color: var(--accent);
+    }
+
+    a:active,
+    a:hover {
+        color: var(--accent-hover);
+    }
+
+    p,
+    ul,
+    ol {
+        margin: .5rem 0;
+    }
+
+    ul {
+        list-style-type: disc;
+    }
+
+    h2, h3, h4, h5, h6 {
+        margin: 1.2rem 0;
+    }
+
+    img {
+        max-width: 100%;
+        min-height: 1em;
+        height: auto;
+    }
+
+    // A figure starts on the column's left edge like everything else. The exception is a
+    // picture with a caption (layouts/_default/_markup/render-image.html), which is
+    // centred, the caption under it.
+    figure {
+        margin: 0;
+    }
+
+    figure:where(:has(> .image-caption)) {
+        margin: .5rem;
+        text-align: center;
+    }
+
+    :where(figure:has(> .image-caption)) img {
+        display: block;
+        margin: 0 auto;
+    }
+
+    :where(.image-caption) {
+        display: inline-block;
+        min-width: 20%;
+        max-width: 80%;
+        padding: .5rem;
+        font-size: $text-ui;
+        color: var(--muted);
+    }
+
+    :where(.footnotes) {
+        color: var(--muted);
+    }
+
+    :where(.footnotes) p {
+        margin: .25rem 0;
+    }
+
+    // Read across and down, not along, so sans, as a caption is: it labels the figure it
+    // sits under. In a serif column they would otherwise inherit its face.
+    table,
+    figcaption {
+        @include sans;
+    }
+
+    table {
+        width: 100%;
+        max-width: 100%;
+        margin: .625rem 0;
+        border-spacing: 0;
+        border-collapse: collapse;
+        background: var(--table-paper);
+        overflow-x: auto;
+    }
+
+    thead {
+        background: var(--table-head);
+    }
+
+    th,
+    td {
+        padding: .3rem 1rem;
+        border: 1px solid var(--table-line);
+    }
+}
+
 // The rhythm of prose: a paragraph or a list that is a direct child of the column,
 // which is what Markdown writes. Not every `p` inside it -- an Entry's description
 // is rendered Markdown too, and a paragraph there is spaced by the Entry.
-.single .content > p {
-    margin: 0 0 1.1em;
-    text-wrap: pretty;
+:where(.single .content) {
+    > p,
+    > ul,
+    > ol {
+        margin: 0 0 1.1em;
+    }
+
+    > p {
+        text-wrap: pretty;
+    }
+
+    > ul > li + li,
+    > ol > li + li {
+        margin-top: 0.35em;
+    }
 }
 
-.single .content > ul,
-.single .content > ol {
-    margin: 0 0 1.1em;
-}
-
-.single .content > ul > li + li,
-.single .content > ol > li + li {
-    margin-top: 0.35em;
-}
-
-// A quotation. The theme draws a blue box with a thick blue bar, a second accent that
-// belongs to nothing else here (docs/adr/0001 counts the accent's roles, and this is
-// not one of them). Set it as a newspaper does: italic, behind a quiet rule, in the
-// colour of the text around it. The rule is decoration, not information, so it has
-// no contrast to meet; it is the same grey the Episode page rules its quotes with
-// (`--rule`).
+// A quotation, set as a newspaper does: italic, behind a quiet rule, in the colour of the
+// text around it. (LoveIt drew a blue box with a thick blue bar, a second accent that
+// belongs to nothing else here: docs/adr/0001 counts the accent's roles, and this is not
+// one of them.) The rule is decoration, not information, so it has no contrast to meet; it
+// is the same grey the Episode page rules its quotes with (`--rule`).
 .single .content blockquote {
-    display: block;
     margin: 1.75rem 0;
     padding: 0 0 0 1.25rem;
-    border: 0;
     border-left: 2px solid var(--rule);
-    background: none;
     font-style: italic;
 }
 
@@ -234,13 +334,6 @@ $measure: 800px;
     margin-bottom: 0;
 }
 
-// Not prose: a table is read across and down, and a caption labels the figure it
-// sits under. Inside a serif column they would otherwise inherit its face.
-.single .content table,
-.single .content figcaption {
-    @include sans;
-}
-
 // --- Section headings ----------------------------------------------------
 //
 // An article's headings: the ones Markdown writes, which are direct children of the
@@ -249,9 +342,9 @@ $measure: 800px;
 // in from here is what made a page's rules lose to the site's on specificity, one
 // heading at a time.
 //
-// Serif, bold, no ornament. The theme prefixes every heading with a "#" or "|" in the
-// accent through `.header-mark`; the "#" read as markdown that failed to render and
-// was one of amber's four jobs (docs/adr/0001), and the "|" is the same job again.
+// Serif, bold, no ornament. LoveIt prefixed every heading with a "#" or "|" in the
+// accent; the "#" read as markdown that failed to render and was one of amber's four
+// jobs (docs/adr/0001), and the "|" is the same job again.
 //
 // The rule that used to sit under every h2 belongs to the pages whose h2 head a list
 // of Entries (the reading list and the speaking page), which declare it themselves.
@@ -292,11 +385,20 @@ $measure: 800px;
     margin: 2rem 0 0.5rem;
 }
 
-.single .content .header-mark {
-    display: none;
+// Code in a heading is a step under the words around it.
+.single .content > h2 code {
+    font-size: 1.25rem;
 }
 
-.single .content > hr {
+.single .content > h3 code {
+    font-size: 1.125rem;
+}
+
+.single .content > h4 code {
+    font-size: 1rem;
+}
+
+.single .content hr {
     margin: 2.5rem 0;
     border: none;
     border-top: 1px solid var(--hairline);
@@ -331,18 +433,6 @@ $measure: 800px;
     text-decoration-thickness: 2px;
 }
 
-// --- Text in a code box ---------------------------------------------------
-//
-// A fence marked `text` holds words, not code: a career ladder, a sentence to copy. It
-// wraps, where code scrolls, because half of it was off the right edge with nothing to
-// say so.
-.single .content .code-block:has(> .language-text) .chroma,
-.single .content .code-block:has(> .language-text) .cl {
-    white-space: pre-wrap;
-    line-break: auto; // the theme breaks code anywhere, "Engineerin/g" included
-    overflow-wrap: break-word;
-}
-
 // --- Heading colour ------------------------------------------------------
 //
 // One token, `--heading`, for every headline: a title, an article's headings, and the
@@ -351,11 +441,10 @@ $measure: 800px;
 // on size alone and every page read flat; light never had the problem, its body text
 // being a near-black that is already the strongest thing on the page.
 //
-// Every heading in the column, not only the column's direct children, because that is
-// how far the dark rule always reached: an Entry's title is an h3 inside its header and
-// the home page's section heading is inside a wrapper, and in light both inherited the
-// body colour, which is the same value. Colour is the one thing this reaches in to set.
-// Face, size and margin stay the Entry's own (see above).
+// Every heading in the column, not only the column's direct children: an Entry's title is
+// an h3 inside its header and the home page's section heading is inside a wrapper. Colour
+// is the one thing this reaches in to set. Face, size and margin stay the Entry's own (see
+// above).
 .single-title,
 .single .content h1,
 .single .content h2,
@@ -364,23 +453,4 @@ $measure: 800px;
 .single .content h5,
 .single .content h6 {
     color: var(--heading);
-}
-
-// --- Dark ----------------------------------------------------------------
-//
-// The two things the theme draws again under [theme=dark], at a specificity a light rule
-// cannot reach: a quotation's tinted box and blue bar, and the dashed rule across the
-// column. They are restated here, and they have no value of their own. The token
-// block in _tokens.scss is what switches the rest of the page.
-[theme=dark] .single .content blockquote {
-    border-left-color: var(--rule);
-    background-color: transparent;
-}
-
-// The rule's style as well as its colour: the theme's dark rule is `border-top: 1px
-// dashed`, a shorthand, so it restyles all of it, and recolouring alone left the rule solid
-// in light and dashed in dark.
-[theme=dark] .single .content > hr {
-    border-top-style: solid;
-    border-top-color: var(--hairline);
 }

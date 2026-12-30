@@ -12,7 +12,7 @@
 // face or a size of its own, except the meta line, which takes the scale's `ui` step.
 // Every colour is a token (_tokens.scss), so there is nothing to switch for dark.
 //
-// Before this, a post's title was the theme's 1.6rem sans with a byline and a word
+// Before this, a post's title was LoveIt's 1.6rem sans with a byline and a word
 // count under it, and the Episode page's masthead was styled in _episode.scss under
 // `.episode .ep-*` and could not be reached from anywhere else. Moving it here is what
 // lets a post have it.
@@ -51,10 +51,10 @@
     margin: 0 0.45em;
 }
 
-// The headline. The type module sizes `.single .single-title` as a headline and gives it
+// The headline. The type module sizes `.single-title` as a headline and gives it
 // a top margin to clear the header; inside a masthead the padding does that, and the
 // kicker, when there is one, is the first thing under it.
-.single .masthead__title {
+.masthead__title {
     margin: 0 0 1.1rem;
 }
 

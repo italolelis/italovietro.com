@@ -26,6 +26,7 @@
 // low strip across the Measure. What the stage photo needs on top is under its own class,
 // so its crop reaches no post.
 .featured-image {
+    margin: .5rem 0 1rem;
     overflow: hidden;
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -33,40 +34,31 @@
 
 .featured-image img {
     width: 100%;
+    height: auto;
     max-height: 200px;
     object-fit: cover;
     object-position: center 20%;
     display: block;
 }
 
-@media (max-width: 680px) {
-    .featured-image img {
-        height: 180px;
-    }
-}
-
 // The speaking page's banner photograph, from layouts/speaking/single.html.
-//
-// Named with `.single`: the theme's own rule for it is two classes, and its 0.5rem and
-// 1rem won over the margins written here.
-.single .featured-image--stage {
+.featured-image--stage {
     @include measure;
     margin-top: 1.5rem;
     margin-bottom: 2rem;
 }
 
-.single .featured-image--stage img {
+.featured-image--stage img {
     // A ratio and not a height. At 200px high the strip was right on a phone and, at the
     // full Measure, cut the top off his head. The photo is 16:9; this trims the empty
     // stage below him, and keeps the invitation above the fold on a laptop.
-    height: auto;
     max-height: none;
     aspect-ratio: 5 / 2;
     object-position: center 12%;
 }
 
 @media (max-width: 680px) {
-    .single .featured-image--stage img {
+    .featured-image--stage img {
         aspect-ratio: 16 / 9;
     }
 }

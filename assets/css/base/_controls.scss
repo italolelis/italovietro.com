@@ -1,4 +1,4 @@
-// What is laid over a page: the sheet behind the phone's menu, an icon, a box that opens, the button
+// What is laid over a page: the sheet behind the phone's menu, a box that opens, the button
 // to the top. From LoveIt (MIT, static/licenses.txt).
 
 #mask {
@@ -15,18 +15,6 @@
     .blur & {
         z-index: 100;
         background-color: rgba(0, 0, 0, .25);
-    }
-}
-
-// An inline icon (layouts/partials/icon.html). _icon.scss sizes the ones that differ.
-svg.icon {
-    display: inline-block;
-    width: 1.25em;
-    height: 1em;
-    text-align: center;
-
-    path {
-        fill: currentColor;
     }
 }
 
@@ -47,10 +35,7 @@ svg.icon {
     }
 }
 
-#fixed-buttons {
-    display: none;
-}
-
+// _motion.scss shows it once the page has scrolled.
 .fixed-button {
     display: block;
     z-index: 100;
@@ -60,31 +45,12 @@ svg.icon {
     font-size: 1rem;
     line-height: 1.3rem;
     padding: .6rem .6rem;
-    color: $global-font-secondary-color;
-    background: $header-background-color;
+    color: var(--faint);
+    background: var(--header);
     border-radius: 2rem;
-    transition: color 0.4s ease;
     @include blur;
 
     &:hover, &:active {
-        color: $global-font-color;
-        cursor: pointer;
-    }
-
-    &:active, &:focus, &:hover {
-        outline: none;
-    }
-
-    [theme=dark] & {
-        color: $global-font-secondary-color-dark;
-        background: $header-background-color-dark;
-
-        &:hover, &:active {
-            color: $global-font-color-dark;
-        }
-    }
-
-    &:nth-last-of-type(1) {
-        bottom: 1.5rem;
+        color: var(--ink);
     }
 }

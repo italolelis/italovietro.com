@@ -1,19 +1,9 @@
-// The writing archive, a tag's page, the indexes of tags and categories,
-// and the foot of the home page. From LoveIt (MIT, static/licenses.txt).
+// The indexes of tags and of categories (layouts/taxonomy/terms.html). From LoveIt (MIT,
+// static/licenses.txt).
 
 .archive {
-    .single-title {
-        text-align: right;
-    }
-
-    .group-title {
-        margin-top: 1.5rem;
-        margin-bottom: 1rem;
-    }
-
     .categories-card {
-        margin: 0 auto;
-        margin-top: 3rem;
+        margin: 3rem auto 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -31,6 +21,10 @@
             min-height: 10rem;
             padding: 0 2%;
             position: relative;
+
+            @media only screen and (max-width: 680px) {
+                width: 100%;
+            }
 
             .card-item-wrapper {
                 width: 100%;
@@ -56,7 +50,6 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-sizing: border-box;
         margin: .25rem 0 .25rem 1.5rem;
     }
 
@@ -65,19 +58,6 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
-
-        &:hover {
-            color: $global-link-hover-color;
-            background-color: transparent;
-        }
-
-        [theme=dark] & {
-            color: $global-link-color-dark;
-
-            &:hover {
-                color: $global-link-hover-color-dark;
-            }
-        }
     }
 
     .more-post {
@@ -86,13 +66,11 @@
 
     .tag-cloud-tags {
         margin: 10px 0;
-        @include quiet-links;
 
         a {
             display: inline-block;
             position: relative;
             margin: 5px 10px;
-            overflow-wrap: break-word;
             transition: all ease-out 0.3s;
 
             &:active,
@@ -102,16 +80,8 @@
             }
 
             sup {
-                color: $global-font-secondary-color;
-
-                [theme=dark] & {
-                    color: $global-font-secondary-color-dark;
-                }
+                color: var(--faint);
             }
         }
     }
-}
-
-.home {
-    padding-bottom: 5rem;
 }

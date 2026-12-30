@@ -1,5 +1,5 @@
 // Browsers, made to agree. The parts of modern-normalize 3.0.1 the site has elements for
-// (MIT, static/licenses.txt).
+// (MIT, static/licenses.txt). What it says of `html` is in _page.scss, with the rest.
 
 *,
 ::before,
@@ -7,23 +7,16 @@
     box-sizing: border-box;
 }
 
-html {
-    font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
-    line-height: 1.15;
-    -webkit-text-size-adjust: 100%; // iOS enlarges text when the phone is turned
-    tab-size: 4;
-}
-
 body {
     margin: 0;
 }
 
+// Not `bolder`, which is 900 inside something already set at 600.
 b,
 strong {
-    font-weight: bolder;
+    font-weight: bold;
 }
 
-code,
 pre {
     font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
     font-size: 1em;

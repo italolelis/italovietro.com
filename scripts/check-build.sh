@@ -36,9 +36,8 @@ contains() {
 # generated file, which catches partial edits that fix visible copy but leave
 # metadata, search indexes or alternate output formats stale.
 #
-# Sourcemaps are excluded: they embed the theme's original SCSS verbatim, so
-# they legitimately contain values that were overridden downstream. Including
-# them would make every override look like a failure.
+# Sourcemaps are excluded: they embed the SCSS verbatim, comments and all, and a
+# comment may name a value this checks is gone.
 nowhere() {
     local needle=$1 desc=$2 hits
     hits=$(grep -rlIF --exclude='*.map' -- "$needle" "$PUBLIC" 2>/dev/null || true)
@@ -477,13 +476,12 @@ contains "$PT_HOME" 'home-signpost' 'and so does the pt-br home page'
 # matter now, in each language's own file, rendered by layouts/index.html.
 matches "$EN_HOME" '<h1 class=home-greeting>Hey' 'the en home page opens with the greeting, as its h1'
 matches "$PT_HOME" '<h1 class=home-greeting>Oi' 'the pt-br home page opens with the greeting, as its h1'
-# While the Greeting was the theme's `.home-subtitle` div it had to be styled at the
-# theme's own specificity: one class short lost silently, and it rendered at 1rem with
-# 8px of padding while the stylesheet said 1.75rem for two commits. The layout draws
-# its own h1 now, so there is no theme rule to beat; what is asserted is that it is
-# the headline step, and that nothing pads it off the left edge.
-rule_sets '\.home \.home-greeting' 'font-size:2\.75rem' 'the greeting is the headline step'
-rule_lacks '\.home \.home-greeting' 'padding-left' 'and keeps the one left edge, with no side padding of its own'
+# While the Greeting was LoveIt's `.home-subtitle` div a rule of ours could lose to it
+# silently, and it rendered at 1rem with 8px of padding while the stylesheet said 1.75rem
+# for two commits. Nothing else styles it now; what is asserted is that it is the headline
+# step, and that nothing pads it off the left edge.
+rule_sets '\.home-greeting' 'font-size:2\.75rem' 'the greeting is the headline step'
+rule_lacks '(.* )?\.home-greeting' 'padding-left' 'and keeps the one left edge, with no side padding of its own'
 absent_from "$EN_HOME" 'home-route__name' 'the route list that mirrored the nav is gone'
 contains "$EN_HOME" 'href=/recommended-reading/' 'en home page reaches the reading list'
 contains "$EN_HOME" 'href=/speaking/' 'en home page reaches the speaking page'
@@ -551,7 +549,8 @@ rule_lacks '(.* )?\.home-(intro|signpost|invitation)( p)?' 'font-size' 'the home
 for f in "$EN_ABOUT" "$PT_ABOUT"; do
     in_order "$f" '<hr>.*href=mailto:me@italovietro.com.*speaking|<hr>.*href=mailto:me@italovietro.com.*palestras' "About ends on how to book him (${f#"$PUBLIC"/})"
 done
-rule_sets '\.single \.content figure\.portrait img\.portrait__img' 'margin:0' 'the portrait is on the left edge, over the rule of the theme that centres a figure (ADR-0004)'
+rule_sets ':where\(\.single \.content\) figure' 'margin:0' 'the portrait is on the left edge, with every other figure (ADR-0004)'
+rule_lacks '.*\.portrait(__img)?' 'text-align:center|margin:[^;]*auto' 'and nothing centres it'
 
 # The Signpost's links are the menu's: the set of hrefs inside the sentence is exactly
 # the set in the navigation, in each language. Typing a URL into the sentence, or a menu
@@ -594,7 +593,7 @@ done
 # descriptions depends on it: under flex each description started wherever its own
 # label ended, and `max-content` is what sizes the label track to the longest label
 # in whichever language is rendering.
-rule_sets '\.home \.home-greeting' 'max-width:800px' 'the greeting shares the 800px measure'
+rule_sets '\.home-greeting' 'max-width:800px' 'the greeting shares the 800px measure'
 absent_from "$EN_HOME" '<hr' 'no rule between the routes and the last section'
 absent_from "$PT_HOME" '<hr' 'nor on the pt-br home page'
 rule_sets '\.home-intro' 'color:var\(--ink\)' 'the intro paragraph is body colour, not muted'
@@ -612,7 +611,7 @@ rule_sets '\.portrait__sizes' 'color:var\(--muted\)' 'the headshot line is muted
 echo 'Headings outrank body text in dark'
 rule_sets '\.single-title' 'color:var\(--heading\)' 'a title takes the heading colour, which dark makes the brighter one'
 rule_sets '\.single \.content h2' 'color:var\(--heading\)' 'and so does a section heading, wherever it sits in the column'
-rule_sets '\.home \.home-greeting' 'color:var\(--heading\)' 'the greeting is treated as a heading, not body text'
+rule_sets '\.home-greeting' 'color:var\(--heading\)' 'the greeting is treated as a heading, not body text'
 if awk -v h="$(contrast "$(token_value dark heading)" "$(token_value dark paper)")" -v i="$(contrast "$(token_value dark ink)" "$(token_value dark paper)")" 'BEGIN { exit !(h + 0 > i + 0) }'; then
     ok 'in dark a heading is brighter than the body text under it'
 else
@@ -644,11 +643,9 @@ contains "$EN_HOME" '>About<' 'About appears in the en nav'
 contains "$PT_HOME" '>Sobre<' 'Sobre appears in the pt-br nav'
 contains "$EN_ABOUT" 'portrait__img' 'the portrait renders on About'
 contains "$EN_ABOUT" 'portrait__sizes' 'About offers the portrait at more than one resolution'
-# The size links are muted, not amber. They lost to the theme's own content-link
-# rule in dark mode -- three classes and a type against a bare class -- so the line
-# rendered as a grey label beside two amber links. The qualified selector is the
-# fix, and this asserts it stays qualified.
-rule_sets '\.single \.content \.portrait__sizes a' 'color:var\(--muted\)' 'the headshot line is one colour, label and links alike'
+# The size links are muted, not amber. In dark they once lost to the column's own link
+# colour, so the line rendered as a grey label beside two amber links.
+rule_sets '\.portrait__sizes a' 'color:var\(--muted\)' 'the headshot line is one colour, label and links alike'
 contains "$PT_ABOUT" 'portrait__img' 'the portrait renders on pt-br About too'
 
 # The photograph was a 428KB PNG of a 512x512 image -- 7x the bytes for no extra
@@ -720,7 +717,7 @@ echo 'Speaking page separates talks from podcasts'
 # When a group gets a newer Entry than the ones above it, move the group and this line.
 in_order "$EN_SPEAKING" '>Podcast Appearances<.*Roundtables<.*>Conference Talks<.*>The Critical Channel<' 'en groups are in order of their newest entry'
 in_order "$PT_SPEAKING" '>Participações em Podcasts<.*>Painéis e Mesas Redondas<.*>Palestras<.*>The Critical Channel<' 'and so are the pt-br ones'
-rule_sets '\.single \.featured-image--stage img' 'aspect-ratio:5 / 2' 'the stage photo is cropped by ratio: a fixed height cut the top off his head'
+rule_sets '\.featured-image--stage img' 'aspect-ratio:5 / 2' 'the stage photo is cropped by ratio: a fixed height cut the top off his head'
 rule_sets '\.featured-image img' 'max-height:200px' 'and only there: the picture on a post keeps its strip'
 contains "$EN_SPEAKING" 'alt="Italo Vietro on stage' 'and its alt text says what it shows'
 contains "$PT_SPEAKING" 'alt="Italo Vietro no palco' 'in both languages'
@@ -850,7 +847,7 @@ absent_from "$CSS" 'left:-100vmax' 'nothing on an episode page is laid out past 
 # One measure (docs/adr/0004). The masthead and hero sit outside .content and
 # take the cap explicitly; without it the title starts 140px left of the prose.
 matches "$CSS" '\.episode>\.ep-disclaimer\{max-width:800px' 'the disclaimer takes the 800px measure'
-rule_sets '\.single figure\.plate--hero' 'max-width:800px' 'and so does a hero Plate'
+rule_sets '\.plate--hero' 'max-width:800px' 'and so does a hero Plate'
 
 # Plates (partials/plate.html): one figure, `plate plate--<role>`, the role being hero,
 # spot or inline. The role decides the framing (one stylesheet, _plate.scss), the
@@ -1176,7 +1173,7 @@ contains "$PUBLIC/do-job-titles-matter/index.html" '👨‍⚖️ Democratic dec
 # The stylesheet behind it (_masthead.scss and _post.scss). The masthead is built from the
 # type module's pieces, so what is asserted here is that it reads them: the Measure, the
 # kicker, the headline step an Episode page lifts to the display step, and tokens for
-# every colour. What the theme drew in its own voice -- the amber "|" before each Contents
+# every colour. What LoveIt drew in its own voice -- the amber "|" before each Contents
 # entry, the tag icon, the arrows -- is asserted gone.
 echo 'The masthead and a post: stylesheet'
 rule_sets '\.masthead' 'max-width:800px' 'the masthead is the 800px Measure, so the headline starts on the prose edge'
@@ -1188,18 +1185,18 @@ rule_sets '\.masthead__meta' 'font-size:\.875rem' 'the meta line is the scale'"'
 rule_sets '\.masthead__line' 'display:block' 'and each line of it is its own block'
 rule_sets '\.masthead__meta a' 'border-bottom:1px solid var\(--hairline\)' 'the byline is a link on a hairline'
 rule_sets '\.masthead__meta a:hover' 'color:var\(--accent\)' 'which takes the Accent when pointed at'
-rule_sets '\.single \.masthead__title' 'margin:0 0 1\.1rem' 'a headline inside a masthead takes no top margin of its own'
-rule_sets '\.episode \.single-title\.masthead__title' 'font-size:3\.75rem' 'an Episode page lifts the headline to the display step'
-rule_sets '\.episode \.single-title\.masthead__title' 'font-weight:400' 'at the regular weight, as it was'
+rule_sets '\.masthead__title' 'margin:0 0 1\.1rem' 'a headline inside a masthead takes no top margin of its own'
+rule_sets '\.episode \.masthead__title' 'font-size:3\.75rem' 'an Episode page lifts the headline to the display step'
+rule_sets '\.episode \.masthead__title' 'font-weight:400' 'at the regular weight, as it was'
 rule_lacks '\.masthead.*' 'font-family:(Charter|Georgia)' 'no masthead rule spells out a stack'
-rule_sets '\.toc \.toc-content ul a:first-child::before' 'content:none' 'a Contents entry has no amber mark before it'
-rule_sets '\.toc \.toc-title' 'text-transform:uppercase' 'the Contents title is a kicker'
-rule_sets '\.toc \.toc-content a' 'color:var\(--muted\)' 'its entries are muted'
-rule_sets '#toc-auto \.toc-content a\.active' 'color:var\(--accent\)' 'and the one you are reading, in the floating box, takes the Accent'
-rule_sets '\.toc#toc-auto' 'border-left:1px solid var\(--rule\)' 'the floating box has a hairline down its side, not the theme'"'"'s 4px bar'
-rule_sets '\.single #toc-static' 'border-top:1px solid var\(--rule\)' 'the box inside the article is ruled above'
-rule_sets '\.single #toc-static' 'border-bottom:1px solid var\(--rule\)' 'and below, not filled'
-rule_sets '\.single \.post-footer' 'max-width:800px' 'the foot of a post is the Measure'
+rule_lacks '.*toc.*::?before' 'content' 'a Contents entry has no amber mark before it'
+rule_sets '\.toc-title' 'text-transform:uppercase' 'the Contents title is a kicker'
+rule_sets '\.toc-content a' 'color:var\(--muted\)' 'its entries are muted'
+rule_sets '#toc-auto a\.active' 'color:var\(--accent\)' 'and the one you are reading, in the floating box, takes the Accent'
+rule_sets '#toc-auto' 'border-left:1px solid var\(--rule\)' 'the floating box has a hairline down its side'
+rule_sets '#toc-static' 'border-top:1px solid var\(--rule\)' 'the box inside the article is ruled above'
+rule_sets '#toc-static' 'border-bottom:1px solid var\(--rule\)' 'and below, not filled'
+rule_sets '\.post-footer' 'max-width:800px' 'the foot of a post is the Measure'
 rule_sets '\.single>\.post-share' 'max-width:800px' 'and so is the share row an Episode page ends on'
 rule_sets '\.post-tags li:not\(:last-child\)::after' 'content:"\\00B7"' 'tags are separated by a middle dot that follows its tag'
 rule_sets '\.post-tags a' 'color:var\(--muted\)' 'a tag is muted'
@@ -1208,10 +1205,10 @@ rule_sets '\.post-share__links a' 'color:var\(--muted\)' 'a share link is muted'
 rule_sets '\.post-share__label' 'text-transform:uppercase' 'under a kicker label'
 rule_sets '\.post-nav a' 'color:var\(--heading\)' 'the neighbouring posts are titled in the heading colour'
 rule_sets '\.post-nav a:hover' 'color:var\(--accent\)' 'and the Accent when pointed at'
-rule_sets '\.single \.post-footer \.post-nav::before' 'content:none' 'the theme'"'"'s clearfix does not become a flex item'
+rule_lacks '.*\.post-nav::?(before|after)' 'content' 'nothing empty becomes a flex item beside them'
 
 # Two new jobs for amber: the nav item for the section you are in, and selected
-# text. Both were measured against the theme's real backgrounds -- 4.73:1 for the
+# text. Both were measured against the real backgrounds -- 4.73:1 for the
 # active item on the #f8f8f8 header, and 13.70:1 / 9.32:1 for text on the
 # composited selection background.
 #
@@ -1222,11 +1219,13 @@ rule_sets '\.single \.post-footer \.post-nav::before' 'content:none' 'the theme'
 echo 'Accent in its new roles'
 contains "$CSS" 'rgba(180,83,9,0.22)' 'selected text takes the accent in light'
 contains "$CSS" 'rgba(180,83,9,0.45)' 'selected text takes the accent in dark'
-absent_from "$CSS" 'rgba(53,166,247' 'theme default selection blue is gone'
-matches "$CSS" 'a\.active\{font-weight:900;color:#b45309\}' 'the active nav item takes the accent, and keeps a weight cue'
+absent_from "$CSS" 'rgba(53,166,247' 'and LoveIt'"'"'s selection blue is gone'
+rule_sets '::selection' 'background-color:var\(--selection\)' 'from the token, whichever mode it is in'
+rule_sets '#header-desktop \.menu-item\.active' 'color:var\(--accent\)' 'the active nav item takes the accent'
+rule_sets '#header-desktop \.menu-item\.active' 'font-weight:900' 'and keeps a weight cue'
 occurs "$EN_ABOUT" 'menu-item active' 2 'the current section is marked in both the desktop and mobile navs'
 occurs "$PT_ABOUT" 'menu-item active' 2 'and in pt-br too'
-rule_sets '\.archive \.group-title' 'color:var\(--muted\)' 'archive year headings stay muted rather than accented'
+rule_sets '\.group-title' 'color:var\(--muted\)' 'archive year headings stay muted rather than accented'
 rule_lacks '\.single \.content h2' 'color:var\(--accent' 'section headings stay uncoloured'
 
 # Four networks, and no fifth: LoveIt's bumps kept switching on others nobody chose
@@ -1267,7 +1266,8 @@ nowhere 'Must Read' 'the tier subheadings are gone from both languages'
 # reading list renders.
 echo 'Reading-list styles stay on the reading list'
 absent_from "$CSS" '.single .content>ul:first-of-type' 'no rule styles the first top-level list of every page'
-rule_lacks '\.single \.content>ul' 'list-style:none' 'top-level lists keep their bullets site-wide'
+rule_sets ':where\(\.single \.content\) ul' 'list-style-type:disc' 'top-level lists keep their bullets site-wide'
+rule_lacks '(\.single \.content|:where\(\.single \.content\))[ >]ul' 'list-style:none' 'and nothing takes them off again'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type' 'display:flex' 'the reading list keeps its nav strip, behind its own Entries'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'content:"\\00B7"' 'with the dots between its links'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a' 'color:var\(--muted\)' 'its links are muted text, in both modes, still scoped to the reading list'
@@ -1283,8 +1283,8 @@ done
 # and three stylesheets, each restating its title, its muted line, its date column and
 # its hover row, and the five had drifted: the writing archive's rows had no hover at
 # all, the tag page's title was an h2 and its dates an unstyled grey, and a talk's
-# title was 700 weight to a book's 600 because the theme's heading rule beat the
-# declared one on one page and not the other. One partial, layouts/partials/entry.html,
+# title was 700 weight to a book's 600 because a heading rule meant for prose beat
+# the declared one on one page and not the other. One partial, layouts/partials/entry.html,
 # renders all of them, and one stylesheet, _entry.scss, sets them.
 #
 # What is asserted is the shape a visitor sees, on each list in both languages: every
@@ -1371,7 +1371,7 @@ done
 # The two weights of a book, in the stylesheet: compact puts the author on the title's
 # line, featured gives it room. And neither has an edge of its own, in either mode.
 rule_sets '\.entry--book:not\(\.entry--featured\) \.entry__head' 'display:flex' "a compact book's author shares its title's line"
-rule_sets '\.entry--featured \.entry__head>h[23]\.entry__title' 'font-size:1\.375rem' 'a featured title is a step up the scale'
+rule_sets '\.entry--featured \.entry__title' 'font-size:1\.375rem' 'a featured title is a step up the scale'
 rule_lacks '\.entry--featured.*' 'border-left' 'a featured Entry has no edge of its own: size and space say it is featured'
 
 # The stylesheet's half of "one": no per-page stylesheet restates an Entry's title, meta
@@ -1391,8 +1391,8 @@ if [ "$(rules_with '.*entry__date' 'font-variant-numeric:tabular-nums')" -eq 1 ]
 else
     bad "one rule sets the date column in tabular figures (got $(rules_with '.*entry__date' 'font-variant-numeric:tabular-nums'))"
 fi
-rule_sets '\.entry \.entry__head>h[23]\.entry__title' 'margin:0' 'a title beats the theme'"'"'s heading margin, which would otherwise float it'
-rule_sets '\.entry \.entry__head>h[23]\.entry__title' 'font-weight:600' 'and its weight, so a title is the same on every list'
+rule_sets '\.entry__title' 'margin:0' 'a title takes no heading margin, which would float it'
+rule_sets '\.entry__title' 'font-weight:600' 'and has one weight, so a title is the same on every list'
 
 # One voice for the site -- see docs/adr/0006: serif to read, sans to navigate.
 #
@@ -1405,18 +1405,17 @@ rule_sets '\.entry \.entry__head>h[23]\.entry__title' 'font-weight:600' 'and its
 # The stack is a custom property, written once, and every use is `var(--font-serif)`.
 # That is what makes "a post title, the archive title and an Episode title compile
 # to the same serif" assertable at all: a stack pasted into each rule can drift by
-# one family name in one place, and look identical in a diff. The sans is the
-# theme's own `--global-font-family`.
+# one family name in one place, and look identical in a diff. The sans is
+# `--global-font-family`.
 echo 'One type voice: serif to read, sans to navigate'
 occurs "$CSS" 'Bitstream Charter' 1 'the serif stack is written once'
 rule_sets ':root' '--font-serif: ?Charter' 'and named as a custom property, for every use to read'
 absent_from "$CSS" 'font-family:system-ui,-apple-system,Segoe UI,Roboto,Emoji' 'no page stylesheet spells out the sans stack either'
 # Headlines: a post, the archive and an Episode page each say `var(--font-serif)`,
 # and that is one stack, so the three cannot disagree.
-rule_sets '\.single \.single-title' 'font-family:var\(--font-serif\)' 'a post title is set in the serif'
-rule_sets '\.archive \.single-title' 'font-family:var\(--font-serif\)' 'so is the archive title'
-rule_sets '\.episode \.single-title\.masthead__title' 'font-family:var\(--font-serif\)' 'and so is an Episode page title, from the same stack'
-rule_sets '\.home \.home-greeting' 'font-family:var\(--font-serif\)' 'the Greeting is a headline, so it is serif too'
+rule_sets '\.single-title' 'font-family:var\(--font-serif\)' 'a title is set in the serif, a post'"'"'s and the archive'"'"'s'
+rule_sets '\.episode \.masthead__title' 'font-family:var\(--font-serif\)' 'and so is an Episode page title, from the same stack'
+rule_sets '\.home-greeting' 'font-family:var\(--font-serif\)' 'the Greeting is a headline, so it is serif too'
 rule_sets '\.single \.content>h2' 'font-family:var\(--font-serif\)' 'article section headings are serif'
 rule_sets '\.single \.content>h3' 'font-family:var\(--font-serif\)' 'and so are its subheadings'
 # Not the headings inside a shortcode: an Entry title is an h3 too, and it is a title
@@ -1427,7 +1426,7 @@ rule_sets '\.masthead__dek' 'font-family:var\(--font-serif\)' 'a dek is serif'
 # Running text. The paragraph has no rule of its own: it inherits from the column,
 # so a post, About and an Episode page read in the same face.
 rule_sets '\.single \.content' 'font-family:var\(--font-serif\)' 'running text on posts, About and Episode pages is serif'
-rule_lacks '\.single \.content p' 'font-family' 'a paragraph inherits it rather than choosing'
+rule_lacks '(\.single \.content|:where\(\.single \.content\))[ >]p' 'font-family' 'a paragraph inherits it rather than choosing'
 # Furniture. The page itself is sans, so the header, nav, footer and every
 # post-meta line are without a declaration; what is asserted is that no rule
 # reaching them takes the serif, and that what sits inside the serif column but is
@@ -1437,22 +1436,28 @@ rule_lacks '.*(header|footer|menu|toc|post-meta|post-footer).*' 'font-family:var
 rule_sets '\.masthead__kicker' 'font-family:var\(--global-font-family\)' 'a kicker is sans'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type' 'font-family:var\(--global-font-family\)' 'the reading list nav is sans, though the column around it is serif'
 rule_sets '\.entry' 'font-family:var\(--global-font-family\)' 'Entries are sans, on every list: the speaking page, the writing lists, and the reading list'
-rule_sets '\.single \.content table' 'font-family:var\(--global-font-family\)' 'tables are sans'
-rule_sets '\.single \.content figcaption' 'font-family:var\(--global-font-family\)' 'and so are figure captions'
-# What the theme decorates, undone. A blockquote was a blue box with a thick blue bar
-# -- a second accent unrelated to the palette (docs/adr/0001) -- and every heading
+rule_sets ':where\(\.single \.content\) table' 'font-family:var\(--global-font-family\)' 'tables are sans'
+rule_sets ':where\(\.single \.content\) figcaption' 'font-family:var\(--global-font-family\)' 'and so are figure captions'
+# What LoveIt decorated and this site does not. A blockquote was a blue box with a thick
+# blue bar -- a second accent unrelated to the palette (docs/adr/0001) -- and every heading
 # carried an amber "#" or "|" before it. A quote is set in italic behind a quiet rule;
 # a heading is just the words. An Episode page's quotes are its own, set upright.
-rule_sets '\.single \.content blockquote' 'background:none' 'a blockquote is not the theme blue box'
+rule_lacks '.*blockquote' 'background' 'a blockquote is not a box, in either mode'
 rule_sets '\.single \.content blockquote' 'font-style:italic' 'it is italic, behind a rule'
-rule_sets '\[theme=dark\] \.single \.content blockquote' 'background-color:transparent' 'and in dark, where the theme tints it again'
-rule_sets '\[theme=dark\] \.single \.content blockquote' 'border-left-color:var\(--rule\)' 'and recolours its bar, which the theme draws again in dark'
 rule_sets '\.single \.content blockquote' 'border-left:2px solid var\(--rule\)' 'the bar is the rule colour, a grey and not an accent'
 rule_sets '\.episode \.content \.ep-moment blockquote' 'font-style:normal' 'an Episode quote stays upright'
-rule_sets '\.single \.content \.header-mark' 'display:none' 'headings carry no accent mark'
+rule_lacks '.*[ >]h[1-6]::?before' 'content' 'headings carry no accent mark'
+nowhere 'header-mark' 'nor any markup for one'
+# What Markdown may write in the column is styled inside `:where()`, which weighs nothing,
+# so one class on a component outranks it. At two classes and a tag these defaults reached
+# into Entries, Plates and the portrait, and each answered with a longer selector.
+for tag in a p ul ol img figure table; do
+    rule_lacks "\.single \.content[ >]$tag" '.' "the column's default for <$tag> outranks no component"
+done
+rule_lacks '\.single \.content h[1-6]' '(^|;)(margin|font)' 'and a heading inside one keeps its own margin and weight'
 # One measure, one number (docs/adr/0004): the column and the title above it.
 rule_sets '\.single \.content' 'max-width:800px' 'the column is the 800px measure'
-rule_sets '\.single \.single-title' 'max-width:800px' 'and the title above it starts on the same edge'
+rule_sets '\.single-title' 'max-width:800px' 'and the title above it starts on the same edge'
 # The module comes first. With the headings' rules in it, and none of them
 # restated later, which file was imported last no longer decides a heading.
 for marker in 'home-signpost' 'portrait__img' 'entry__head' 'entry__meta' 'masthead__kicker'; do
@@ -1462,7 +1467,7 @@ done
 # Colour is a set of tokens, switched once -- see docs/agents/architecture.md.
 #
 # Every colour the site chooses is a custom property on :root, overridden once on
-# [theme=dark] (the theme sets that attribute on <body>, from the visitor's choice or
+# [theme=dark] (baseof.html sets that attribute on <body>, from the visitor's choice or
 # their OS). A component reads `var(--ink)` and does not know which mode it is in, so
 # there is no dark copy of it to forget, and no value written twice. Before this, about
 # a seventh of the stylesheet restated colours per mode, three selectors to a rule, and
@@ -1482,6 +1487,7 @@ token rule '#d6d3d1' '#4b4d52' 'a visible rule'
 token accent '#b45309' '#f59e0b' 'the Accent'
 token accent-hover '#92400e' '#fbbf24' 'the Accent on hover'
 token accent-wash 'rgba(180,83,9,0.06)' 'rgba(245,158,11,0.1)' 'the tint under a hovered Entry'
+token selection 'rgba(180,83,9,0.22)' 'rgba(180,83,9,0.45)' 'the wash behind selected text'
 token selection-ink '#161209' '#fff' 'text over a selection'
 token entry-podcast '#9b59b6' '#bb8fce' 'the podcast icon'
 token entry-panel '#0f766e' '#5eead4' 'the panel icon'
@@ -1496,11 +1502,26 @@ token ep-tip '#fffdf7' '#34353a' 'the timeline preview'
 token ep-bar '#78716c' '#8a8c93' 'the guess bar'
 token ep-paper '#efe7d4' '#cfc5ae' 'the timeline ruler'
 token app-earthmarks '#eadcc4' '#2b2620' 'the Earthmarks panel'
+token code-paper '#f5f5f5' '#272c34' 'the paper behind code'
+token code-ink '#161209' '#e5bf78' 'code'
+token code-bar '#ededed' '#20252b' 'the bar over a block of code'
+token code-bar-shut '#e1e1e1' '#1a1d23' 'and over a closed one'
+token code-label '#9c9c9c' '#b1b0b0' 'what is written on it'
+token code-mark '#dcdcdc' '#1c2025' 'a highlighted line'
+token table-paper '#fff' '#272c34' 'a table'
+token table-head '#ededed' '#20252b' 'its first row'
+token table-line '#e8e8e8' '#1c2025' 'its lines'
+token faint '#a9a9b3' '#5d5d5f' 'what is nearly decoration'
+token menu-divider '#161209' '#363636' 'the line in the menu'
+token page-number-on '#000' '#fff' 'the page of the archive you are on'
 token plate-filter 'none' 'brightness(0.9)' 'plate dimming'
 # The ruler is a printed object, in both themes: the ink on it does not follow the mode.
 token_constant ep-ruler-ink '#3d4f7a' 'the ink printed on the ruler'
 # So is a phone.
 token_constant app-bezel '#1c1916' 'the bezel round an app screen'
+token_constant page-number '#bfbfbf' 'a page of the archive'
+token_constant scrollbar '#87878d' 'a scrollbar'
+token_constant scrollbar-on '#a9a9b3' 'and one under the pointer'
 # Dark carries one grey for text. It was #a8a29e against body text at #a9a9b3, 1% apart,
 # so a caption meant to read quieter than a paragraph read identically.
 if [ "$(token_value dark muted)" = "$(token_value dark ink)" ]; then
@@ -1528,6 +1549,9 @@ contrast_of heading ep-fill-4 4.5 'text on figure fill 4'
 contrast_of heading ep-tip 4.5 'text on the timeline preview'
 contrast_of heading app-earthmarks 4.5 'text on the Earthmarks panel'
 contrast_of muted app-earthmarks 4.5 'the status line on it'
+contrast_of code-ink code-paper 4.5 'code on its paper'
+contrast_of ink table-paper 4.5 'text in a table'
+contrast_of ink table-head 4.5 'and in its first row'
 contrast_of ep-ruler-ink ep-paper 4.5 'the ink printed on the ruler'
 
 # A component takes a token and says nothing about dark. Each rule below is the one rule
@@ -1537,26 +1561,25 @@ rule_sets '\.footer-social a' 'color:var\(--muted\)' 'footer links are muted tex
 rule_sets '\.footer-social a' 'border-bottom:1px solid var\(--hairline\)' 'on a hairline'
 rule_sets '\.footer-social a:hover' 'color:var\(--accent\)' 'that takes the Accent when pointed at'
 rule_sets '\.masthead__dek' 'color:var\(--heading\)' 'a dek is set in the heading colour'
-rule_sets '\.single \.content>hr' 'border-top:1px solid var\(--hairline\)' 'a rule across the column is the hairline'
-rule_sets '\[theme=dark\] \.single \.content>hr' 'border-top-color:var\(--hairline\)' 'and is recoloured in dark, where the theme draws its own'
-# The theme's `[theme=dark] .single .content hr { border-top: 1px dashed }` is what the
-# dark rule above answers, and answering its colour alone left its dashes: the rule was
-# solid in light and dashed in dark. Read in both modes with a computed-style probe.
-rule_sets '\[theme=dark\] \.single \.content>hr' 'border-top-style:solid' 'and stays solid there, not dashed as the theme draws it'
-rule_sets '\.single figure\.plate img' 'filter:var\(--plate-filter\)' 'a Plate, wherever it is, is dimmed by the token, not by a dark rule'
+rule_sets '\.single \.content hr' 'border-top:1px solid var\(--hairline\)' 'a rule across the column is the hairline, solid in both modes'
+rule_sets 'body' 'background-color:var\(--paper\)' 'the page is the paper'
+rule_sets 'body' '(^|;)color:var\(--ink\)' 'and its text the ink'
+rule_sets ':where\(\.single \.content\) a' 'color:var\(--accent\)' 'a link in the text is the Accent'
+rule_sets 'header' 'background-color:var\(--header\)' 'the header is its own bar'
+rule_sets '\.plate img' 'filter:var\(--plate-filter\)' 'a Plate, wherever it is, is dimmed by the token, not by a dark rule'
 occurs "$CSS" 'filter:var(--plate-filter)' 1 'and that is the one rule that dims a Plate, the home page'"'"'s and the Episode pages'"'"' alike'
 absent_from "$CSS" 'ep-plate' 'no Episode-page Plate rules: one stylesheet frames every Plate'
 absent_from "$CSS" 'home-plate' 'no home-page Plate rules either'
-rule_sets '\.single figure\.plate' 'margin:2\.5rem 0' 'every Plate has the same room above and below it'
-rule_sets '\.single figure\.plate--hero' 'margin-top:0' 'a hero Plate sits straight under the masthead'
-rule_sets '\.single figure\.plate--spot' 'grid-template-columns:3fr 2fr' 'a spot Plate is three fifths of the Measure, its caption beside it'
-rule_sets '\.single \.content \.portrait__sizes a' 'border-bottom:1px solid var\(--hairline\)' 'the headshot links are underlined in the hairline'
-rule_sets '\.single \.content \.portrait__sizes a:hover' 'color:var\(--accent\)' 'and take the Accent when pointed at'
+rule_sets '\.plate' 'margin:2\.5rem 0' 'every Plate has the same room above and below it'
+rule_sets '\.plate--hero' 'margin-top:0' 'a hero Plate sits straight under the masthead'
+rule_sets '\.plate--spot' 'grid-template-columns:3fr 2fr' 'a spot Plate is three fifths of the Measure, its caption beside it'
+rule_sets '\.portrait__sizes a' 'border-bottom:1px solid var\(--hairline\)' 'the headshot links are underlined in the hairline'
+rule_sets '\.portrait__sizes a:hover' 'color:var\(--accent\)' 'and take the Accent when pointed at'
 rule_sets '\.entry \.entry__title a' 'color:var\(--accent\)' 'an Entry title, in the archive and on every list, is a link, so the Accent'
 rule_sets '\.entry \.entry__title a:hover' 'color:var\(--accent-hover\)' 'a step darker when pointed at'
 rule_sets '\.entry \.entry__date' 'color:var\(--muted\)' 'Entry dates are muted'
 rule_sets '\.archive-intro p' 'color:var\(--muted\)' 'and so is the line under the archive title'
-rule_sets '\.archive \.group-title' 'border-bottom:1px solid var\(--hairline\)' 'year headings sit on a hairline'
+rule_sets '\.group-title' 'border-bottom:1px solid var\(--hairline\)' 'year headings sit on a hairline'
 rule_sets '\.single \.content>h2:has\(~\.entry\)' 'border-bottom:1px solid var\(--hairline\)' 'a heading above a list of Entries sits on a hairline, on the reading list and the speaking page alike: found by the Entries after it, not by a page'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li:not\(:first-child\)::before' 'color:var\(--muted\)' 'the dots in the reading-list nav are muted'
 rule_sets '\.single \.content:has\(\.entry--book\)>ul:first-of-type li a:hover' 'color:var\(--accent\)' 'and its links take the Accent when pointed at'
@@ -1574,9 +1597,10 @@ rule_sets '\.entry:hover' 'background-color:var\(--accent-wash\)' 'a hovered Ent
 rule_sets '\.entry:hover' 'border-left-color:var\(--accent\)' 'and gains an Accent edge'
 rule_sets '\.entry:focus-within' 'background-color:var\(--accent-wash\)' 'a focused one gets the same'
 rule_sets 'a:focus-visible' 'outline:2px solid var\(--accent\)' 'the focus ring is the Accent'
+rule_lacks '.*fixed-button.*' 'outline' 'and the button to the top does not take it off'
 rule_sets '::selection' 'color:var\(--selection-ink\)' 'selected text takes its colour from the token'
-rule_sets '#header-mobile \.menu \.menu-item\.active' 'color:var\(--accent\)' 'the active mobile nav item takes the Accent'
-rule_sets '#header-mobile \.menu \.menu-item\.active' 'border-left:3px solid var\(--accent\)' 'and its edge'
+rule_sets '#header-mobile \.menu-item\.active' 'color:var\(--accent\)' 'the active mobile nav item takes the Accent'
+rule_sets '#header-mobile \.menu-item\.active' 'border-left:3px solid var\(--accent\)' 'and its edge'
 
 # The Episode pages, the largest single user of colour. Each is one rule for both modes.
 # The ruler is printed paper in both, so its ink is a constant, and its ticks are that
@@ -1653,11 +1677,10 @@ rule_sets '\.episode \.content \.ep-colophon' 'color:var\(--muted\)' 'in muted t
 rule_sets '\.episode \.content \.ep-colophon__title' 'color:var\(--heading\)' 'under a heading-coloured title'
 
 echo 'Colour tokens: no dark copies'
-# No [theme=dark] rule restates a colour of ours. A rule that did would be a second place
-# to change one, and the one place that drifts. What is allowed under [theme=dark] is a
-# token block, and the rules that fight the theme's own dark rules at a specificity a
-# light rule cannot reach (a quotation's bar, a rule across the column, bold text), none
-# of which has a value of its own. The theme's rules are its own and are not asserted.
+# No [theme=dark] rule restates a colour. A rule that did would be a second place to change
+# one, and the one place that drifts. Under [theme=dark] there is the token block, and the
+# syntax colours of a block of code; 'switched once', below, asserts there is nothing else.
+# These name what each one would break.
 COLOUR_DECL='(color|background|border|outline|filter|shadow|animation)'
 dark_copy() { # dark_copy <description> <selector-regex>
     rule_lacks "\\[theme=dark\\] .*($2).*" "$COLOUR_DECL" "no dark copy of $1"
@@ -1674,40 +1697,40 @@ dark_copy 'an Entry, on any list' '\.entry'
 rule_lacks '\[theme=dark\] .*\.entry.*' '.' 'and no [theme=dark] rule touches an Entry, whatever it sets'
 dark_copy 'the focus ring or the active nav item' ':focus-visible|\.menu-item\.active'
 dark_copy 'an Episode page' '\.episode|\.ep-'
-# (Not the Contents box, the foot's wrapper or a bare `.post-tags`: the theme draws those under
-# [theme=dark] itself, for its home-page summaries too, and those rules are its own.)
-dark_copy 'the masthead, the share row and the tags' '\.masthead|\.post-share|\.post-nav__label|\.post-footer__row|\.single \.post-footer \.post-tags'
-# The theme paints the selection's background itself, under [theme=dark]; what is ours is
-# the text on it.
-rule_lacks '\[theme=dark\] ::selection' '(^|;)color:' 'no dark copy of the selected text colour'
+dark_copy 'the masthead, the share row and the tags' '\.masthead|\.post-share|\.post-nav__label|\.post-footer__row|\.post-tags'
+rule_lacks '\[theme=dark\] ::selection' '.' 'no dark copy of selected text'
 
 echo 'Colour tokens: switched once'
 # `[theme=auto]` was the third copy of every rule, and it never matched: nothing sets that
-# attribute. The theme sets `dark` on <body> from the visitor's choice or, by default, from
-# the OS, in baseof.html, once, before first paint. So the stylesheet never waits on the OS
+# attribute. baseof.html sets `dark` on <body> from the visitor's choice or, by default, from
+# the OS, once, before first paint. So the stylesheet never waits on the OS
 # itself, and there is no media query to write a rule under.
 absent_from "$CSS" 'theme=auto' 'no rule waits on [theme=auto], which nothing sets'
 absent_from "$CSS" 'prefers-color-scheme' 'and the stylesheet never reads the OS preference: the page does, once'
-# What is left under [theme=dark] reads a token and nothing else: the two rules the theme
-# draws again in dark at a specificity a light rule cannot reach (a quotation, and the
-# rule across the column). There was a third, the featured Entry's edge, which was more
-# specific than the Entry row's and so showed in dark only; the Entry rework decided it
-# belongs in neither mode and removed it. A third would be a place to restate a value, so
-# adding one is a decision, and this is where it is counted.
-if [ "$(rules_with '\[theme=dark\] .*' 'var\(--')" -eq 2 ]; then
-    ok 'only two [theme=dark] rules read a token, both undoing the theme'
+# The syntax colours are the one exception: a pair of lists a loop runs over (_values.scss),
+# 75 colours in each, which as tokens would be 150 names read once. While LoveIt's styles were
+# under ours there were three more rules here, each undoing one of its dark ones. A new one
+# would be a place to restate a value, so adding one is a decision, and this is where it is
+# counted.
+if [ "$(css_rules | grep -F '[theme=dark]' | grep -vE '^\[theme=dark\](\{--paper| \.highlight \.[a-z0-9]+\{color:)' | wc -l)" -eq 0 ]; then
+    ok 'only the tokens and the syntax colours are switched under [theme=dark]'
 else
-    bad "only two [theme=dark] rules read a token, both undoing the theme (got $(rules_with '\[theme=dark\] .*' 'var\(--'))"
+    bad "only the tokens and the syntax colours are switched under [theme=dark] (also: $(css_rules | grep -F '[theme=dark]' | grep -vE '^\[theme=dark\](\{--paper| \.highlight \.[a-z0-9]+\{color:)' | cut -d'{' -f1 | tr '\n' ' '))"
 fi
-# Everything after the token blocks is ours. None of it spells a hex colour: a component
-# takes a token, so the value exists in one place and is read from there. (What it may
-# spell is a translucent black for a shadow, and the ruler's ink at an alpha, which is the
-# same in both modes and so has no mode to switch.)
-hex_in_ours=$(css_rules | awk '/^\[theme=dark\]\{--paper/ { f = 1; next } f' | grep -cE '#[0-9a-fA-F]{3,8}\b' || true)
-if [ "$hex_in_ours" -eq 0 ]; then
-    ok 'no rule of ours spells a hex colour: each is a token'
+# The tokens are the first rules in the stylesheet, and no rule after them spells a hex
+# colour: a component takes a token, so the value exists in one place and is read from
+# there. (What it may spell is a translucent black for a shadow, and the ruler's ink at an
+# alpha, which is the same in both modes and so has no mode to switch.)
+if [ "$(head -c 13 "$CSS")" = ':root{--paper' ]; then
+    ok 'the tokens come first, so every rule is checked below'
 else
-    bad "no rule of ours spells a hex colour: each is a token ($hex_in_ours rules do)"
+    bad 'the tokens come first, so every rule is checked below'
+fi
+hex_in_ours=$(css_rules | awk '/^\[theme=dark\]\{--paper/ { f = 1; next } f' | grep -vE '^(\[theme=dark\] )?\.highlight \.[a-z0-9]+\{color:' | grep -cE '#[0-9a-fA-F]{3,8}\b' || true)
+if [ "$hex_in_ours" -eq 0 ]; then
+    ok 'no rule spells a hex colour: each is a token'
+else
+    bad "no rule spells a hex colour: each is a token ($hex_in_ours rules do)"
 fi
 # And a value only this site uses is written once. These were each written in the light
 # stylesheet and again for dark, and again for the dead [theme=auto] copy, up to 36 times.
@@ -1832,11 +1855,12 @@ absent_from "$EN_HOME" '#1aa3ff' 'theme default banner blue is gone'
 
 # Analytics is the one thing on the site with no visible symptom when it breaks:
 # a dropped script means silently zero data, discovered weeks later.
-# The theme gives the footer a fixed 2rem height, written when it held one line.
-# It holds two. Left alone, the overflow pushed the document past 100vh and made a
-# half-screen home page scroll -- a defect that only shows on the shortest page,
-# which is the one least likely to be checked for scrolling.
-matches "$CSS" 'footer\{height:auto' 'the footer sizes to its contents, not to a fixed 2rem'
+# LoveIt gave the footer a fixed 2rem height, written when it held one line. It holds two.
+# The overflow pushed the document past 100vh and made a half-screen home page scroll -- a
+# defect that only shows on the shortest page, which is the one least likely to be checked
+# for scrolling.
+rule_sets 'footer' 'padding:2rem 0 2\.5rem' 'the footer has room under its last line'
+rule_lacks 'footer' '(^|;)(max-)?height' 'the footer sizes to its contents, not to a fixed 2rem'
 
 # Nothing of LoveIt's that the site does not use comes back with its styles: it shipped
 # rules for search, comments, maps, music and code gists to every visitor.

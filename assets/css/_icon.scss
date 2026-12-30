@@ -6,6 +6,10 @@ svg.icon {
     height: 1em;
     vertical-align: -0.125em;
     overflow: visible;
+
+    path {
+        fill: currentColor;
+    }
 }
 
 svg.icon--snug {

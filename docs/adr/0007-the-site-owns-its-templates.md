@@ -4,7 +4,7 @@
 
 Accepted — 2026-12-30
 
-Carried out in steps, one pull request each (#337 to the one that removed `themes/LoveIt/`). One is left: joining each rule in `assets/css/base/` with the rule of ours that undoes it.
+Carried out in steps, one pull request each, from #337 to the one that joined each LoveIt style with the rule of ours that undid it.
 
 ## Context
 

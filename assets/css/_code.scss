@@ -1,22 +1,203 @@
-// The bar over a block of code (layouts/_default/_markup/render-codeblock.html). Its title
-// and its copy button are buttons, so they can be reached and pressed from a keyboard;
-// LoveIt's were spans. This takes a button's own look off them.
-.code-header .code-title,
-.code-header .copy {
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    line-height: inherit;
-    text-align: left;
+// ==============================
+// Code
+// ==============================
+//
+// A word of it in a sentence, and a block of it (layouts/_default/_markup/
+// render-codeblock.html), which opens and closes (assets/js/post.js). It began in LoveIt
+// (MIT, static/licenses.txt).
+
+// `:where` for the same reason as the rest of what Markdown writes: see _typography.scss.
+:where(.single .content) code {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0 .4rem;
+    line-break: anywhere;
+    font-size: 0.875rem;
+    font-family: $code-font-family;
+    color: var(--code-ink);
+    background: var(--code-paper);
+}
+
+:where(.single .content) pre {
+    margin: 0;
+    padding: 8px;
+    background: var(--code-paper);
+
+    code {
+        padding: 0;
+    }
+}
+
+.code-block {
+    line-height: 1.25rem;
+    margin: .5rem 0;
+}
+
+// --- The bar --------------------------------------------------------------
+//
+// Its title and its copy button are buttons, so they can be reached and pressed from a
+// keyboard; LoveIt's were spans. The second rule takes a button's own look off them.
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    @include sans;
+    font-weight: bold;
+    color: var(--code-label);
+    background: var(--code-bar-shut);
     cursor: pointer;
+
+    .code-title,
+    .copy {
+        padding: .4rem;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        line-height: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .code-title {
+        width: 100%;
+    }
+
+    .code-title::after {
+        padding-left: .2rem;
+        content: "Code";
+    }
+
+    @each $type, $text in $code-type-list {
+        &.#{$type} .code-title::after {
+            content: $text;
+        }
+    }
+
+    .arrow {
+        padding: 0 .2rem;
+        transition: transform 0.2s ease;
+    }
+
+    .ellipses {
+        padding: .4rem;
+    }
+
+    .copy {
+        display: none;
+    }
+
+    .copy:hover {
+        color: var(--accent);
+    }
+
+    .code-status {
+        flex: none;
+        font-size: $text-caption;
+    }
+
+    .code-status:not(:empty) {
+        padding: 0 0.4rem;
+    }
 }
 
-.code-header .code-status {
-    flex: none;
-    font-size: $text-caption;
+.code-block.open .code-header {
+    background: var(--code-bar);
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    .ellipses {
+        display: none;
+    }
+
+    .copy {
+        display: inline;
+    }
 }
 
-.code-header .code-status:not(:empty) {
-    padding: 0 0.4rem;
+// --- The code -------------------------------------------------------------
+
+// Shut until its bar opens it. Only inside a block with a bar: anything else highlighted
+// has nothing to open it with.
+.code-block .highlight {
+    position: relative;
+    max-height: 0;
+    overflow-y: hidden;
+    @include closing;
+}
+
+.code-block.open .highlight {
+    max-height: 20000px;
+    @include opening;
+}
+
+.highlight {
+    background: var(--code-paper);
+
+    .hl {
+        background-color: var(--code-mark);
+    }
+
+    code {
+        min-width: 100%;
+    }
+
+    .line {
+        display: block;
+        min-width: 100%;
+    }
+}
+
+.code-block:not(.open) ::-webkit-scrollbar {
+    height: 0;
+}
+
+// The number of a line, which a selection does not pick up.
+.code-line-numbers .line::before {
+    display: inline-block;
+    counter-increment: code-block;
+    content: counter(code-block);
+    min-width: 4ch;
+    text-align: right;
+    text-wrap: nowrap;
+    margin-right: 1rem;
+    color: var(--code-label);
+}
+
+// A fence marked `text` holds words, not code: a career ladder, a sentence to copy. It
+// wraps, where code scrolls, because half of it was off the right edge with nothing to
+// say so.
+.code-block:has(> .language-text) .chroma,
+.code-block:has(> .language-text) .cl {
+    white-space: pre-wrap;
+    line-break: auto; // code breaks anywhere, "Engineerin/g" included
+}
+
+// --- Syntax colours -------------------------------------------------------
+//
+// The one place a colour is not a token and a rule says which mode it is in: see the note
+// on the two lists in _values.scss.
+.highlight {
+    // Comments, of every kind.
+    .c, .ch, .cm, .c1, .cs, .cp, .cpf {
+        font-style: italic;
+    }
+
+    // Underlined.
+    .gl {
+        text-decoration: underline;
+    }
+
+    @each $class, $color in $code-highlight-color-map {
+        .#{$class} { color: $color; }
+    }
+
+    [theme=dark] & {
+        @each $class, $color in $code-highlight-color-map-dark {
+            .#{$class} { color: $color; }
+        }
+    }
 }
