@@ -105,6 +105,10 @@ layouts/
 ├── index.html                    # the home page: Greeting, wall, panels, quotes, lists (see The home page)
 ├── index.rss.xml, posts/rss.xml  # the feeds; a tag's or a category's is Hugo's own
 ├── robots.txt, sitemap.xml
+├── about/single.html             # About: the hello, then bands
+├── homelab/single.html           # the homelab: the rack with its machines named, what runs on it, then bands
+├── coffee/single.html            # the coffee: the espresso, the V60 and its recipe, the gear, then bands
+├── recommended-reading/single.html # the reading list: the Shelf over a plain page
 ├── apps/single.html              # the Apps page: one App panel per app
 ├── impressum/single.html         # the Impressum, three languages on one page
 ├── episodes/single.html          # episode pages
@@ -125,6 +129,8 @@ layouts/
 │   ├── header.html               # the header, one for every width; header-title.html is the mark and name in it
 │   ├── language-link.html        # the link to this page in the other language
 │   ├── page-top.html             # the top of a section: title and dek beside a wall of its Block
+│   ├── bands.html                # a page's Markdown as bands: each h2 beside its text, on a ground
+│   ├── photo.html                # a photo from a page's bundle, in two widths
 │   ├── cobogo.html               # the wall, and every Block: inline SVG, no script
 │   ├── footer.html               # the invitation, the links and the legal pages, on every page
 │   ├── assets.html               # the scripts at the foot of every page
@@ -247,7 +253,9 @@ The partials:
 | `_code.scss` | Code in a sentence, a block of code and its bar, the syntax colours |
 | `_plate.scss` | **Every Plate** (see *Plates*): the figure's framing, the room around it, the role's size (hero, spot, inline) and its dimming in dark, once. Imported before the page stylesheets, so a page asks for a Plate and styles nothing of it |
 | `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
-| `_about.scss` | About: the hello and the portrait, a band per part (`layouts/about/single.html` stands each heading beside its text), the wall and its story at `#cobogo` |
+| `_band.scss` | A band: a part of a page the width of the window, on a ground. About, Homelab and Coffee are made of them |
+| `_about.scss` | About's hello and portrait |
+| `_homelab.scss`, `_coffee.scss` | The rack with its machines named beside the photo, and what runs on it; the words beside a photo, and the V60's recipe and bar |
 | `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the one hover, and the grid that stands a heading (a year, a kind of talk) beside its Entries. No page stylesheet restates any of it |
 | `_kit.scss` | The speaker kit: the facts as a two-column list, the two bios, the photos two to a row with their downloads |
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |
@@ -274,7 +282,7 @@ There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing 
 | `--heading` | headlines, brighter than `--ink` in dark | `--selection-ink` | text over a selection |
 | `--muted` | dates, labels, captions | | |
 | `--hairline` | the faint divider under a heading | `--ep-ink`, `--on-ink` | the Episode ink, and text on a fill of it |
-| `--rule` | a visible rule: a quote's bar, a box | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
+| `--rule`, `--ground-line` | a visible rule: a quote's bar, a box; the same on one of the grounds | `--ep-fill-1..4`, `--ep-lesson`, `--ep-tip`, `--ep-bar` | Episode figures |
 | `--code-paper`, `--code-ink`, `--code-bar`, `--code-bar-shut`, `--code-label`, `--code-mark` | code, the bar over a block of it, and a highlighted line | `--table-paper`, `--table-head`, `--table-line` | a table |
 | `--faint` | nearly decoration: the button to the top, a tag's count. Not for text that has to be read | `--page-number`, `--page-number-on`, `--scrollbar`, `--scrollbar-on` | the archive's page numbers, scrollbars |
 | `--selection` | the wash behind selected text | `--clay`, `--on-clay`, `--clay-line` | a filled area of clay (the footer), and what goes on it |
@@ -414,6 +422,12 @@ A photo is a file in the bundle. The kit offers it as a JPEG, converting it if i
 ### `book` — reading list Entries
 
 Renders an Entry (contract below) with the shortcode's body as its **note**: the reading list is the one list whose Entries carry one. Params: `title`, `author`, `link` (required), `featured` (optional), and `type` (`book`\|`newsletter`\|`podcast`), which is read and no longer rendered: it was a modifier class no style used, and a `podcast` one would collide with the speaking page's. The content still sets it. **There is no rating param** — it was removed because every entry scored 4 or 5 out of 5, and a scale whose values all sit in the top 40% is decoration. Read the comment before reintroducing one.
+
+### Homelab and Coffee
+
+`content/homelab/` and `content/coffee/`, at `/homelab/`, `/pt-br/homelab/`, `/coffee/` and `/pt-br/cafe/`. Not in the menu: the home page's Panels and About lead there. What has a shape (the rack, what runs on it, the recipe) is front matter; the rest is the Markdown body. They are in Italo's first person, edited from Italo's own answers, and Italo approves every word (ADR-0008).
+
+**The homelab page must not say** an address, a machine's name, a domain, a version, or how the network is secured or reached. The gate looks for the shape of an address, an internal host name, a port and a version; it does not list the real names, because this repository is public. The photos are cropped and carry no metadata.
 
 ### `portrait` — About page
 

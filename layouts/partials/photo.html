@@ -1,0 +1,12 @@
+{{- /*
+    A photo from the page's own bundle, in two widths, for a place about half the container
+    wide:  partial "photo.html" (dict "page" . "src" "rack.webp" "alt" "…" "lazy" true)
+
+    The files are cropped and carry no metadata: a photo of a home says where it was taken.
+    A missing file or alt text stops the build.
+*/ -}}
+{{- $img := .page.Resources.Get .src -}}
+{{- if not $img }}{{ errorf "photo.html: %s has no %q in its bundle" .page.Path .src }}{{ end -}}
+{{- if not .alt }}{{ errorf "photo.html: %q on %s has no alt text" .src .page.Path }}{{ end -}}
+{{- $small := $img.Resize "560x webp q82" -}}
+<img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 560w, {{ $img.RelPermalink }} {{ $img.Width }}w" sizes="(max-width: 820px) 100vw, 560px" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}" decoding="async"{{ if .lazy }} loading="lazy"{{ end }}>

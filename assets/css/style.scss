@@ -50,7 +50,10 @@
 // The Entry, one stylesheet for every list; the pages below style what is around it.
 @import "entry";
 @import "home";
+@import "band";
 @import "about";
+@import "homelab";
+@import "coffee";
 @import "reading-list";
 @import "kit";
 @import "apps";

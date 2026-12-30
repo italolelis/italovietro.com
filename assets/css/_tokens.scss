@@ -43,6 +43,7 @@
 //   --floor-light    the light it throws on the floor      #f8f2ea    #5a3f2c
 //   --hairline       the faint divider under a heading     #e3d9cd    #3a2d25
 //   --rule           a visible rule: a quote's bar         #d3c6b8    #4a3b31
+//   --ground-line    a rule on one of the grounds          18% ink    18% ink
 //   --accent         the Accent (ADR-0008)                 #9b4021    #eca183
 //   --accent-hover   the Accent, hovered                   #7a2f16    #f7c3ad
 //   --accent-wash    the tint under a hovered Entry        7% accent  10% accent
@@ -146,6 +147,9 @@ $accent-dark: #eca183;
     // each written this grey out and agreed by accident.
     --hairline: #e3d9cd;
     --rule: #d3c6b8;
+
+    // A rule on one of the grounds, where --rule is nearly the ground itself: the ink, thinned.
+    --ground-line: #{rgba(#33261f, 0.18)};
 
     // --- The Accent (ADR-0008) ---------------------------------------------
     //
@@ -272,6 +276,7 @@ $accent-dark: #eca183;
 
     --hairline: #3a2d25;
     --rule: #4a3b31;
+    --ground-line: #{rgba(#f2e8de, 0.18)};
 
     --accent: #{$accent-dark};
     --accent-hover: #f7c3ad;

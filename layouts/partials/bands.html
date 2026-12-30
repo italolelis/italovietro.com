@@ -1,0 +1,24 @@
+{{- /*
+    A page's Markdown as bands: each h2 stands beside the text under it, on a ground of its
+    own. What comes before the first h2 is not here; the caller has it.
+
+        partial "bands.html" (dict "page" . "html" $html "grounds" (slice "blush" "" "sage"))
+
+    `grounds` names one per part, in order; "" is the page itself. The part with the anchor
+    `#cobogo` has a wall beside it instead: it is the one that says where the wall is from.
+*/ -}}
+{{- $page := .page }}{{ $grounds := .grounds -}}
+{{- range $i, $html := after 1 (split (.html | string) "<h2") }}
+    {{- $part := split (printf "<h2%s" $html) "</h2>" -}}
+    {{- $wall := in (index $part 0) `id="cobogo"` -}}
+    {{- $ground := "" }}{{ if lt $i (len $grounds) }}{{ $ground = index $grounds $i }}{{ end }}
+<section class="band{{ with $ground }} band--{{ . }}{{ end }}{{ if $wall }} band--wall{{ end }}">
+    <div class="band__in">
+        {{- if $wall }}
+        <div class="band__wall">{{ partial "cobogo.html" (dict "page" $page "block" "home" "cols" 4 "rows" 3 "cup" (dict "col" 2 "row" 1)) }}</div>
+        {{- end }}
+        <div class="band__head">{{ index $part 0 | safeHTML }}</h2></div>
+        <div class="content">{{ delimit (after 1 $part) "</h2>" | safeHTML }}</div>
+    </div>
+</section>
+{{- end }}

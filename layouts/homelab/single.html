@@ -1,0 +1,46 @@
+{{- /* The homelab: a photo of the rack with each machine named beside it, at its own height;
+       what runs on it; then the Markdown body as bands. The first two are `rack` and `runs`
+       in front matter. What must never be on this page is in ADR-0008, and the gate looks. */ -}}
+{{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    {{- partial "page-top.html" (dict "page" . "dek" .Params.subtitle) -}}
+    <div class="single banded homelab">
+        {{- with .Params.rack }}
+        <section class="band">
+            <div class="rack">
+                <div class="rack__text">
+                    <h2>{{ .heading }}</h2>
+                    <ul class="rack__units">
+                        {{- range .units }}
+                        <li style="--at: {{ .at }}%"><h3>{{ .name }}</h3><p>{{ .text }}</p></li>
+                        {{- end }}
+                    </ul>
+                </div>
+                {{ partial "photo.html" (dict "page" $ "src" .photo "alt" .alt) }}
+                <p class="rack__note">{{ $.RenderString .note }}</p>
+            </div>
+        </section>
+        {{- end }}
+        {{- with .Params.runs }}
+        <section class="band band--sage">
+            <div class="band__in">
+                <div class="band__head"><h2>{{ .heading }}</h2></div>
+                <div class="runs">
+                    {{- range .groups }}
+                    <section>
+                        <h3>{{ .name }}</h3>
+                        <dl>
+                            {{- range .items }}
+                            <div><dt>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</dt><dd>{{ .text }}</dd></div>
+                            {{- end }}
+                        </dl>
+                    </section>
+                    {{- end }}
+                </div>
+            </div>
+        </section>
+        {{- end }}
+        {{- partial "bands.html" (dict "page" . "html" .Content "grounds" (slice "" "blush" "")) }}
+    </div>
+{{- end -}}

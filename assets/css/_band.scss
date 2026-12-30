@@ -1,0 +1,105 @@
+// ==============================
+// A band
+// ==============================
+//
+// A part of a page the width of the window, on one of the four grounds or on the page
+// itself. Most have a heading at the left and its text beside it (layouts/partials/bands.html):
+// About, Homelab and Coffee.
+
+.banded .content {
+    margin: 0;
+}
+
+.band {
+    padding: 4rem 0;
+}
+
+.band--sand {
+    background: var(--sand);
+}
+
+.band--blush {
+    background: var(--blush);
+}
+
+.band--sage {
+    background: var(--sage);
+}
+
+.band--sky {
+    background: var(--sky);
+}
+
+.band__in {
+    @include wide;
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    gap: 1.5rem 4rem;
+}
+
+// The heading stays in view while its text goes by.
+.band__head {
+    position: sticky;
+    top: 1.75rem;
+    align-self: start;
+}
+
+.band h2 {
+    @include title;
+    margin: 0;
+    color: var(--heading);
+}
+
+.band .content > :last-child {
+    margin-bottom: 0;
+}
+
+// --- With a wall ----------------------------------------------------------
+//
+// The wall takes the heading's place, and the heading goes over the text.
+.band--wall .band__in {
+    grid-template-rows: auto 1fr;
+    row-gap: 1rem;
+}
+
+.band--wall .band__head {
+    position: static;
+    grid-column: 2;
+}
+
+.band--wall .content {
+    grid-column: 2;
+}
+
+.band__wall {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    border-radius: 16px;
+    overflow: hidden;
+
+    .cobogo {
+        height: auto;
+    }
+}
+
+@media (max-width: 820px) {
+    .band {
+        padding: 3rem 0;
+    }
+
+    .band__in {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .band__head {
+        position: static;
+    }
+
+    .band--wall .band__head,
+    .band--wall .content,
+    .band__wall {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
