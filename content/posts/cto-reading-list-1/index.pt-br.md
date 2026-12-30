@@ -20,7 +20,6 @@ tags:
 
 categories: ["Reading-List"]
 
-lightgallery: true
 ---
 
 These last two weeks were an interesting one for me, full of new challenges and discoveries. I'm a person who likes data quite a lot. For me, a data-driven organization can be a much more successful one. Recently, I've learned about the [Four Keys](https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance) project, which will help us measure our maturity when it comes to throughput and incident resolution. These metrics are the key for a high performing team, and that's where I want to take us.
@@ -52,7 +51,7 @@ One thing that I noticed after all those years in the industry is that mastering
 
 I really love this book. It tells a great story about how concepts like Lean, Agile and DevOps can help you build a more effective and organized business. I really recommend every engineer, product, designer, or anybody working in Tech to read this book.
 
-![https://prodimage.images-bn.com/pimages/9781942788294_p0_v2_s550x406.jpg](https://prodimage.images-bn.com/pimages/9781942788294_p0_v2_s550x406.jpg)
+![The cover of The Phoenix Project, by Gene Kim, Kevin Behr and George Spafford](the-phoenix-project.jpg)
 
 > After hearing from Grant Fritchey that "Anyone who wants to know what DevOps really means should read this" Claire Brooking picked up a copy of The Phoenix Project. This parable of an IT project on the brink of destruction is told with humor and insight. Claire reviews the book, finding that conflict, incidents and mistakes are inevitable - what counts is how the team members grow to manage and resolve them.
 

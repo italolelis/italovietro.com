@@ -30,10 +30,6 @@ A base legal é o interesse legítimo em saber o que é lido e se o site está r
 
 Se você alternar entre os temas claro e escuro, o seu navegador guarda a escolha no próprio armazenamento. Ela nunca é enviada a lugar nenhum, e limpar os dados do site a apaga.
 
-## Imagens de outros sites
-
-Alguns artigos mais antigos mostram imagens carregadas da Amazon, da Barnes & Noble ou do GitHub. Quando você abre um desses artigos, a empresa recebe o seu endereço IP, como receberia se você visitasse o site dela.
-
 ## Se você escrever
 
 O Impressum também tem um link para um formulário de contato. Esse formulário fica no site da Online-Impressum.de (Clear-Media UG, Alemanha), que repassa a mensagem e tem [a sua própria política de privacidade](https://www.online-impressum.de/datenschutzerklaerung/).

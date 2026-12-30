@@ -77,7 +77,7 @@ Two documented footguns:
 
 ## Content conventions
 
-Blog posts and pages are **page bundles** — a directory holding `index.en.md`, `index.pt-br.md`, and that page's images, referenced relatively (`![alt](image.jpg)`).
+Blog posts and pages are **page bundles** — a directory holding `index.en.md`, `index.pt-br.md`, and that page's images, referenced relatively (`![alt](image.jpg)`, or `![alt](image.jpg "caption")` for a figure). The build fails on a picture that is not beside the page or has no alt text.
 
 ```yaml
 ---

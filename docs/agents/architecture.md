@@ -96,7 +96,7 @@ The home page routes to all five in prose — the **Signpost**, not a list of ca
 layouts/
 ├── _default/
 │   ├── section.html              # post archive, incl. Elsewhere rows, each an Entry
-│   └── _markup/                  # codeblock render hooks (goat, mermaid, default)
+│   └── _markup/                  # render hooks: a picture in a post (render-image), code blocks (goat, mermaid, default)
 ├── _default/baseof.html          # theme mirror: .Site.Language.Locale
 ├── 404.html                      # what happened, and the sections as ways back in
 ├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
@@ -116,12 +116,12 @@ layouts/
 │   ├── header.html               # theme mirror: the menu and theme switches are buttons
 │   ├── language-link.html        # the link to this page in the other language, for both headers
 │   ├── footer.html               # the contact address and the legal pages, on every page
+│   ├── assets.html               # the scripts at the foot of every page
 │   ├── init.html                 # theme version + CDN/analytics scratch setup
 │   ├── internal/x.html, x_simple.html
 │   ├── rss/item.html
 │   └── plugin/
-│       ├── analytics.html        # Vercel Analytics + Speed Insights
-│       └── img.html
+│       └── analytics.html        # Vercel Analytics + Speed Insights
 ├── shortcodes/
 │   ├── talk.html                 # speaking Entries, through partials/entry.html
 │   ├── plate.html                # a Plate in Markdown: the home page's desk, or one in a post

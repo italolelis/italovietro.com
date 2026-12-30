@@ -268,8 +268,6 @@ ignoreLogs = ['shortcode-twitter-getremote']
   [params.page]
     # whether to hide a page from home page
     hiddenFromHomePage = false
-    # whether to enable lightgallery
-    lightgallery = false
     # whether to enable the ruby extended syntax
     ruby = true
     # whether to enable the fraction extended syntax

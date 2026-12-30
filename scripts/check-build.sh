@@ -1925,13 +1925,18 @@ for page in "$PUBLIC/impressum/index.html" "$PUBLIC/pt-br/impressum/index.html";
     contains "$page" 'mailto:me@italovietro.com' "$name: the email"
 done
 
-picture_hosts=$(grep -rhoE '<img[^>]* src="?https?://[^/" >]+' "$PUBLIC" --include='*.html' | grep -oE 'https?://[^/]+$' | sort -u |
-    grep -vE '^https://(github\.com|images-na\.ssl-images-amazon\.com|prodimage\.images-bn\.com)$' || true)
-if [ -z "$picture_hosts" ]; then
-    ok 'pictures load only from this site and the hosts the privacy page names'
-else
-    bad "pictures load only from this site and the hosts the privacy page names (also: $(echo $picture_hosts))"
-fi
+# Pictures. Every one is served from here: one on another server gives its owner the
+# reader's address, which the privacy page would have to say.
+echo 'Pictures'
+far=$(grep -rhoE '<img[^>]* src="?(https?:)?//[^/" >]+' "$PUBLIC" --include='*.html' | grep -oE '//[^/]+$' | sort -u || true)
+if [ -z "$far" ]; then ok 'every picture is served from this site'; else bad "every picture is served from this site (also: $(echo $far))"; fi
+unnamed=$(grep -rlE --include='*.html' '<img[^>]* alt="?[^" >]*\.(jpe?g|png|webp|gif)' "$PUBLIC" || true)
+if [ -z "$unnamed" ]; then ok 'no picture has its file name for alt text'; else bad "no picture has its file name for alt text: $(echo $unnamed)"; fi
+nowhere '/lib/lightgallery' 'no overlay library is loaded'
+nowhere '/lib/lazysizes' 'nor one for what loading=lazy does'
+missing "$PUBLIC/svg/loading.min.svg" 'no picture starts as a spinner'
+FIVE_WAYS="$PUBLIC/5-ways-to-keep-coding-being-an-engineering-manager/index.html"
+matches "$FIVE_WAYS" '<figure><a href=[^ >]*/books\.jpg><img [^>]*alt="A stack of' 'a captioned picture links to its own file'
 
 # Presence only. These assert the rules survive a refactor or a theme bump --
 # they say nothing about whether the result looks right, which is why the

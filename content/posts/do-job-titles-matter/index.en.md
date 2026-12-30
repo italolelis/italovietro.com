@@ -19,7 +19,6 @@ tags:
 
 categories: ["Engineering Management"]
 
-lightgallery: true
 ---
 
 Over the past years in my career, I always wondered if job titles matter. When I started in tech, titles for me represented level of knowledge, where the most senior person would be the most experiment and their word would be the final one. But, as everything in life, when you start growing in your field, you start realizing that titles sometimes are just something to fill somebody's ego.

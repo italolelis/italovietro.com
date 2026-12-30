@@ -12,8 +12,6 @@
                     {{- with .logo -}}
                         {{- with resources.Get . -}}
                             <span class="logo logo-mark">{{ .Content | safeHTML }}</span>
-                        {{- else -}}
-                            {{- dict "Src" . "Class" "logo" | partial "plugin/img.html" -}}
                         {{- end -}}
                     {{- end -}}
                     {{- with .pre -}}
@@ -82,8 +80,6 @@
                         {{- with .logo -}}
                             {{- with resources.Get . -}}
                                 <span class="logo logo-mark">{{ .Content | safeHTML }}</span>
-                            {{- else -}}
-                                {{- dict "Src" . "Class" "logo" | partial "plugin/img.html" -}}
                             {{- end -}}
                         {{- end -}}
                         {{- with .pre -}}

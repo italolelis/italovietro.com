@@ -19,7 +19,6 @@ tags:
 
 categories: ["Engineering Management"]
 
-lightgallery: true
 ---
 
 I currently work as an Engineering Manager at [N26](https://n26.com/). We are going through a hyper-growth phase that involves many different challenges. This is extremely exciting as I have the opportunity to help in shaping how the organization can grow but still maintain its principles and alignment.
@@ -53,13 +52,13 @@ I like contributing to OS projects in my free time. If you’re interested check
 
 ### 2. Be part of a community
 
-![March 2018 Golang meetup](meetup.jpg "March 2018 Golang meetup picture with Italo Vietro as a speaker.")
+![A full room at a meetup, seen from behind, with Italo Vietro at the front beside a slide with his name](meetup.jpg "March 2018 Golang meetup picture with Italo Vietro as a speaker.")
 
 Whatever language or technology you’re into, make sure to [find](http://meetup.com/) in your city a community that supports it. Go to this community’s meetups, try to participate in projects, and make sure to build a good network. One example is the [Gophers Slack group](https://invite.slack.golangbridge.org/), which is great for any kind of discussion around the language. I’m also a huge fan of the [GDG Berlin Golang](https://www.meetup.com/golang-users-berlin/).
 
 ### 3. Read… a lot
 
-![Photo by Daria Nepriakhina on Unsplash](books.jpg "Photo by Daria Nepriakhina on Unsplash showing a stack of books.")
+![A stack of business books on a white table](books.jpg "Photo by Daria Nepriakhina on Unsplash showing a stack of books.")
 
 Read everything that you can (and that you like), books, articles, or papers. This is a great way to see what’s happening in the technology field. Interestingly enough, I like using the [discover](https://github.com/discover) functionality on Github to discover new OS projects that are out there.
 
@@ -79,7 +78,7 @@ Time won’t allow you to take part in the implementation details, and that is f
 
 ### 5. Code reviews
 
-![Photo by Goran Ivos on Unsplash](review.jpg "Photo by Goran Ivos on Unsplash showing a laptop with code. Next to it shows a brown coffee mug and one iPhone facing down.")
+![A laptop showing code, beside a kettle, a mug and a phone lying face down](review.jpg "Photo by Goran Ivos on Unsplash showing a laptop with code. Next to it shows a brown coffee mug and one iPhone facing down.")
 
 You must be wondering… “How in the world will I find time to do that?”. And you’re right, not every EM will have the opportunity to review some PRs. I know some engineering managers at Google that have the opportunity to review some code, but that’s because they are expected to contribute to coding as managers. In most companies that’s not the case. This is a task that requires time, attention and dedication as the main goal is to provide feedback and not simply approve changes.
 

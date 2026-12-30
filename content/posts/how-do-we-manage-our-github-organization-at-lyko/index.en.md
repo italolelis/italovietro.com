@@ -19,7 +19,6 @@ tags:
 
 categories: ["Infrastructure"]
 
-lightgallery: true
 ---
 
 GitHub is probably the most used code-sharing platform in the world today. Many companies are using it, and all of them have to manage users, repositories, branch rules, and much more. Standardizing all of this is quite challenging and involves creating things like CLI tools, scripts, and  [other ways](https://backstage.io/docs/features/software-templates/software-templates-index)  to try to automate how people deal with GitHub.
@@ -93,7 +92,7 @@ Every time we open a PR, we need to select at least one of these labels to defin
 
 This is how the release notes would look like:
 
-![Release Drafter](https://github.com/release-drafter/release-drafter/blob/master/design/screenshot-2.png?raw=true)
+![A draft release on GitHub, written by Release Drafter, its changes grouped into features and bug fixes](release-drafter.png)
 
 Every time someone creates a new repo, the release drafter comes pre-configured and you can start enjoying good release notes without any effort.
 
