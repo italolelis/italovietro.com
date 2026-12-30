@@ -9,16 +9,19 @@ The single 800px column every page is laid out in. One number, one left edge, si
 _Avoid_: Container, wrapper, content width, column width
 
 **Signpost**:
-The sentence on the home page that links to each section and says which ones are still moving. It replaced a four-row list of labelled routes, which repeated the navigation one line below it. Routing is its job; the navigation's job is getting there from anywhere. Its links are the menu's: the sentence is copy, and the URLs are not.
-_Avoid_: Route list, section cards, links block, secondary nav
+Retired. The sentence on the home page that linked to each section, while the phone's header hid them behind a button. The header shows all five on every screen now, and the home page shows what is in them.
 
 **Invitation**:
-The sentence on the home page, after the Signpost, that says how to book Italo to speak: the address and the speaker kit. Its own paragraph, because the Signpost's links are the menu's and nothing else. About closes on the same thing in its own words.
+The sentence that says how to book Italo to speak: the address and the speaker kit. Held in the home page's front matter and printed in the footer of every page, so there is one copy. About closes on the same thing in its own words.
 _Avoid_: Call to action, CTA, contact block, contact form
 
 **Greeting**:
-The line opening the home page — "Hey 👋", "Oi 👋". It is the loudest text on the page and is the page's `<h1>`, styled as a heading, not as body text. It greets and nothing else; the paragraph beneath it does the introducing. It is not the site title, which lives in the header, and it is not a tagline — the aphorism that used to sit here read as a claim made before anything had been said.
+The line opening the home page: "Hey, I’m Italo.", "Oi, eu sou o Italo." It is the loudest text on the page and is the page's `<h1>`, styled as a heading, not as body text. It greets and nothing else; the paragraph beneath it does the introducing. It is not a tagline: the aphorism that used to sit here read as a claim made before anything had been said.
 _Avoid_: Tagline, subtitle, headline, strapline, hero text
+
+**Panel**:
+One of the three painted blocks on the home page: the work, the homelab, the coffee. A drawing, a sentence as its heading, and one link to the page it is about.
+_Avoid_: Card, tile, feature
 
 **Upcoming**:
 A confirmed future appearance, held in `data/upcoming.yaml` and rendered above the past ones on the speaking page. It disappears by itself once its date passes; nothing has to remember to remove it. Rendered as an Entry like the ones below it; what tells it apart is its heading and its calendar icon, and that the others already happened.

@@ -71,6 +71,10 @@
 {{- end }}
 {{- with $slidesUrl }}{{- $links = $links | append (dict "label" (i18n "entry.slides") "url" .) -}}{{- end }}
 {{- with $eventUrl }}{{- $links = $links | append (dict "label" (i18n "entry.event") "url" .) -}}{{- end }}
+{{- /* Remembered on the page, under its title, for the home page's list of recent talks
+       (layouts/index.html), so a talk is written down in one place. */ -}}
+{{- $first := "" }}{{ with $links }}{{ $first = (index . 0).url }}{{ end -}}
+{{- .Page.Store.SetInMap "talks" $title (dict "title" $title "link" $first "meta" $event "date" $date "when" (.Get "date") "kind" $type) -}}
 {{- /* The title is plain text, not a link: a talk's destinations are on the meta line.
        An h3 under the group's h2, as the reading list's are; an h4 skipped a level and
        left the outline broken. */ -}}

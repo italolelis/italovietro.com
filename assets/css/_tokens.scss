@@ -40,6 +40,7 @@
 //   --on-clay        text on it, and --clay-line a rule    #fff       #fff
 //   --wall, --wall-joint, --wall-depth: the clay of a Block, its joints, its thickness
 //   --behind-top, --behind-mid, --behind-low: what is seen through the wall
+//   --floor-light    the light it throws on the floor      #f8f2ea    #5a3f2c
 //   --hairline       the faint divider under a heading     #e3d9cd    #3a2d25
 //   --rule           a visible rule: a quote's bar         #d3c6b8    #4a3b31
 //   --accent         the Accent (ADR-0008)                 #9b4021    #eca183
@@ -135,6 +136,9 @@ $accent-dark: #eca183;
     --behind-top: #d3dfe2;
     --behind-mid: #f0e6dc;
     --behind-low: #eed9cd;
+
+    // The light it lets through onto the floor of the home page, which is --sand.
+    --floor-light: #f8f2ea;
 
     // --- Lines --------------------------------------------------------------
     //
@@ -278,6 +282,7 @@ $accent-dark: #eca183;
     --behind-top: #f3cf96;
     --behind-mid: #eeb57c;
     --behind-low: #dc8f62;
+    --floor-light: #5a3f2c;
 
     --hairline: #3a2d25;
     --rule: #4a3b31;

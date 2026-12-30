@@ -1,74 +1,87 @@
-{{- /* The home page.
+{{- /* The home page (ADR-0008): who Italo is, beside the wall, and then what a visitor may
+       want to know more about. Everything is in front matter or comes from the page it
+       belongs to, so content/_index.*.md hold prose and no layout HTML.
 
-       Replaced LoveIt's index.html, which drew a profile block (avatar,
-       title, subtitle, social row, disclaimer) from `params.home.profile`, then the
-       page's own content, then a paginated list of posts. None of that is wanted here
-       (the reasons are in _home.scss and the home notes in config.toml), so this is not
-       that template with the switches off: it assembles the page's named parts
-       (CONTEXT.md) from front matter, the menu and the Markdown body, in this order.
+         Greeting      `greeting`, the page's h1, and the body under it.
+         the wall      the tallest of the site, with the cup block of the mark in it, and
+                       the light it lets through on the floor.
+         panels        `panels`: the work, the homelab, the coffee. Each has a drawing
+                       (assets/drawings), a heading, and a link to `page`. A panel whose
+                       page is not there has no link.
+         quotes        `quotes`: a sentence from About, linking to the `section` it is in.
+         lists         what is next and the latest talks, from the speaking page, and the
+                       latest writing, from the archive. Entries, like everywhere.
 
-         Greeting      `greeting` in front matter, as the page's h1.
-         intro         the body above its first heading.
-         Signpost      `signpost` in front matter: a sentence with a `{identifier}` where
-                       a link to a section goes. Each becomes a link to the menu entry
-                       with that identifier, to its URL and in its label, lower-cased.
-                       The menu holds the URLs; the sentence only says where they fall.
-         Invitation    `invitation` in front matter: how to book Italo to speak, with the
-                       address. A paragraph of its own and not part of the Signpost,
-                       whose links are the menu's and nothing else.
-         section       the body from its first heading on ("Beyond the Code", and
-                       whatever follows: its paragraph, and the Plate, which is a
-                       shortcode in the body and so comes last).
-
-       So content/_index.*.md hold prose and the shortcode call and no layout HTML, and
-       the order is this template's, not each language file's. The Signpost used to be
-       a classed paragraph with every URL typed out once per language, which is the menu
-       again, one line below it, and was the only copy that did not follow a renamed
-       path. An identifier with no menu entry fails the build rather than printing
-       "{writing}" on the home page.
-
-       The wrapper classes are the ones the stylesheet already had (`home-content`,
-       `home-intro`, `home-signpost`): the structure changed, not the look. The Plate
-       is a `{{< plate >}}` in the body like any other, framed by _plate.scss, and
-       nothing here styles it. */ -}}
+       The invitation to book a talk is `invitation` in the same front matter; the footer
+       prints it, here and on every page. */ -}}
 {{- define "content" -}}
-    {{- $greeting := .Params.greeting -}}
-    {{- if not $greeting -}}
-        {{- errorf "home: %s has no `greeting` in front matter" .Path -}}
-    {{- end -}}
+    {{- if not .Params.greeting }}{{ errorf "home: %s has no `greeting` in front matter" .Path }}{{ end -}}
 
-    {{- /* The body, split at its first heading: what is above it is the intro, the rest is the section. */ -}}
-    {{- $body := .Content | string -}}
-    {{- $intro := index (split $body "<h2") 0 -}}
-    {{- $section := strings.TrimPrefix $intro $body -}}
+    <div class="home-hello">
+        <h1 class="home-greeting">{{ .Params.greeting }}</h1>
+        <div class="home-intro">{{ .Content }}</div>
+    </div>
+    <div class="home-wall">
+        {{- partial "cobogo.html" (dict "page" . "block" "home" "cols" 4 "rows" 6 "cup" (dict "col" 2 "row" 1)) -}}
+    </div>
+    {{- /* The light on the floor: the same Blocks, laid down. assets/js/site.js turns them
+           to the hour of the visit; without it they lie as at noon. */}}
+    <div class="home-floor" aria-hidden="true">
+        <svg class="home-floor__light" viewBox="0 0 400 600" focusable="false"><defs><g id="floor-course">{{ range seq 0 3 }}<use href="#block-1" x="{{ mul . 100 }}"/>{{ end }}</g></defs>{{ range seq 0 5 }}<use href="#floor-course" y="{{ mul . 100 }}"/>{{ end }}</svg>
+    </div>
 
-    {{- /* The Signpost: the sentence rendered as Markdown (so it is typeset like the rest
-           of the page), then each {identifier} swapped for a link from the menu. */ -}}
-    {{- $signpost := .RenderString (dict "display" "inline") .Params.signpost | string -}}
-    {{- range .Site.Menus.main -}}
-        {{- $link := printf `<a href="%s">%s</a>` (.URL | relLangURL) (.Name | lower | htmlEscape) -}}
-        {{- $signpost = replace $signpost (printf "{%s}" .Identifier) $link -}}
-    {{- end -}}
-    {{- with findRE `\{[a-z0-9-]+\}` $signpost -}}
-        {{- errorf "home: the signpost in %s names %s, which is not a menu identifier" $.Path (delimit . ", ") -}}
-    {{- end -}}
-
-    <div class="page home">
-        <h1 class="home-greeting">{{ $greeting }}</h1>
-
-        <div class="single">
-            <div class="content" id="content">
-                <div class="home-content">
-                    <div class="home-intro">{{ $intro | safeHTML }}</div>
-                    <p class="home-signpost">{{ $signpost | safeHTML }}</p>
-                    {{- with .Params.invitation }}
-                    <p class="home-invitation">{{ $.RenderString (dict "display" "inline") . }}</p>
-                    {{- end }}
-                    {{- with $section }}
-                    <section class="home-beyond">{{ . | safeHTML }}</section>
-                    {{- end }}
+    <div class="home-panels">
+        {{- range .Params.panels }}
+            {{- $drawing := resources.Get (printf "drawings/%s.svg" .drawing) -}}
+            {{- if not $drawing }}{{ errorf "home: there is no drawing %q" .drawing }}{{ end }}
+            <section class="home-panel home-panel--{{ .id }}">
+                <div class="home-panel__drawing">{{ $drawing.Content | safeHTML }}</div>
+                <div class="home-panel__text">
+                    <h2>{{ .heading }}</h2>
+                    {{- with .text }}<p>{{ . }}</p>{{ end }}
+                    {{- $label := .label }}
+                    {{- with site.GetPage .page }}<a class="home-panel__link" href="{{ .RelPermalink }}">{{ $label }}</a>{{ end }}
                 </div>
-            </div>
-        </div>
+            </section>
+        {{- end }}
+    </div>
+
+    {{- with .Params.quotes }}
+        {{- $about := site.GetPage "/about" }}
+    <section class="home-quotes" aria-label="{{ $about.Title }}">
+        <ul class="home-quotes__list">
+            {{- range . }}
+                {{- if not ($about.Fragments.Identifiers.Contains .section) }}{{ errorf "home: %s has no section %q" $about.Path .section }}{{ end }}
+            <li><a href="{{ $about.RelPermalink }}#{{ .section }}">{{ .text }}</a></li>
+            {{- end }}
+        </ul>
+    </section>
+    {{- end }}
+
+    <div class="home-lists">
+        {{- /* What is next comes first (ADR-0005), then the latest: four in all. The talks
+               are what the speaking page's own shortcodes wrote down, so it is rendered
+               before they are read. */ -}}
+        {{- with site.GetPage "/speaking" }}
+            {{- $rendered := .Content }}
+            {{- $next := slice }}
+            {{- range hugo.Data.upcoming }}
+                {{- if (time.AsTime .until).After now }}{{ $next = $next | append (dict "title" .event "link" .url "meta" .venue "date" .display "kind" "upcoming") }}{{ end }}
+            {{- end }}
+            {{- $talks := slice }}
+            {{- range .Store.GetSortedMapValues "talks" }}{{ $talks = $talks | append . }}{{ end }}
+        <section>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{- range first 4 ($next | append (sort $talks "when" "desc")) }}{{ partial "entry.html" . }}{{ end }}
+        </section>
+        {{- end }}
+        {{- with site.GetPage "/posts" }}
+        <section>
+            <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{- range first 4 .RegularPages.ByDate.Reverse }}
+                {{- partial "entry.html" (dict "title" (.Title | emojify) "link" (.Params.externalUrl | default .RelPermalink) "meta" (.Params.host | default (index (.Params.categories | default slice) 0)) "date" (.Date | time.Format (T "entry.monthYear"))) }}
+            {{- end }}
+        </section>
+        {{- end }}
     </div>
 {{- end -}}
