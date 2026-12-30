@@ -1830,11 +1830,17 @@ in_order "$PUBLIC/pt-br/404.html" 'id=content>.*href=/pt-br/palestras/' 'in pt-b
 
 echo 'Logo'
 LOGO="$PUBLIC/images/logo.svg"
-contains "$LOGO" '#c2680a' 'the standalone favicon copy carries a literal colour'
+contains "$LOGO" '#a84826' 'the favicon carries its own clay, having no document to inherit it from'
 # The header mark is inlined SVG so it can take the accent per theme -- no single
-# colour clears 3:1 on both headers (#f59e0b measures 2.02:1 on the light one).
+# colour clears 3:1 on both headers.
 contains "$EN_HOME" 'logo-mark' 'the header mark is inlined, not an <img>'
 rule_sets '\.header-title \.logo-mark' 'color:var\(--accent\)' 'the mark takes the Accent, whichever mode it is in'
+matches "$EN_HOME" 'logo-mark"?><svg[^>]*aria-hidden="?true"?[^>]*><path fill="?currentColor"? fill-rule="?evenodd"?' 'and it is the cup block, one path cut out of the clay'
+# An icon is a file nobody opens, so nobody saw that the largest was 375 KB, or that the
+# manifest installed the site on a phone under the name LoveIt.
+contains "$PUBLIC/site.webmanifest" '"name": "Italo Vietro"' 'the site is installed under its own name'
+heavy=$(find "$PUBLIC" -maxdepth 1 \( -name '*.png' -o -name '*.ico' \) -size +32k | head -1)
+if [ -z "$heavy" ]; then ok 'no icon is over 32 KB'; else bad "no icon is over 32 KB ($heavy)"; fi
 # The mark was a 247KB traced bitmap masquerading as a vector. A hand-authored
 # version of it is well under 2KB, so this ceiling fails loudly if a traced
 # export ever replaces it again.

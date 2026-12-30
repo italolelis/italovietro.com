@@ -40,7 +40,8 @@ italovietro.com/
 ├── scripts/
 │   ├── check-build.sh           # THE BUILD GATE (~670 lines)
 │   └── watercolour/             # paints the Plates, one script each, each naming its own DEST; not run in CI
-├── static/                      # favicons, manifest, og-card.jpg
+├── scripts/brand/make.py        # draws the mark, every icon and the preview card
+├── static/                      # favicons, manifest, og-card.jpg, the two fonts
 ├── CONTEXT.md                   # domain glossary — read before naming things
 ├── config.toml
 └── vercel.json
