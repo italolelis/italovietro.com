@@ -462,27 +462,19 @@ contains "$EN_HOME" '>Writing<' 'Writing appears in the en nav'
 contains "$PT_HOME" '>Artigos<' 'Artigos appears in the pt-br nav'
 contains "$EN_HOME" '>Reading<' 'nav uses the short parallel label, not the sentence fragment'
 
-# The four-row route list is gone -- it repeated the four nav labels one line
-# below the nav, in amber, which is a second navigation dressed as content. A
-# sentence routes instead. What still has to hold is the thing the list existed
-# for: every section reachable from the domain root, in both languages. That is
-# asserted on the links themselves rather than on any markup the sentence uses,
-# so rewording the copy cannot break it and deleting a link cannot pass.
-contains "$EN_HOME" 'home-signpost' 'the home page routes in prose'
-contains "$PT_HOME" 'home-signpost' 'and so does the pt-br home page'
+# Every section is reachable from the domain root, in both languages, on the links
+# themselves. A four-row route list did that once, then a sentence (the Signpost); the
+# header does it now that nothing hides it, on every page.
+#
 # The opening line greets and stops, and it is the page's h1. It was a div the theme
 # drew from config, which left the loudest text on the page with no heading meaning
-# at all: a screen reader's heading list opened on "Beyond the Code". It is front
-# matter now, in each language's own file, rendered by layouts/index.html.
-matches "$EN_HOME" '<h1 class=home-greeting>Hey' 'the en home page opens with the greeting, as its h1'
-matches "$PT_HOME" '<h1 class=home-greeting>Oi' 'the pt-br home page opens with the greeting, as its h1'
-# While the Greeting was LoveIt's `.home-subtitle` div a rule of ours could lose to it
-# silently, and it rendered at 1rem with 8px of padding while the stylesheet said 1.75rem
-# for two commits. Nothing else styles it now; what is asserted is that it is the headline
-# step, and that nothing pads it off the left edge.
-rule_sets '\.home-greeting' 'font-size:2\.75rem' 'the greeting is the headline step'
+# at all. It is front matter now, in each language's own file.
+matches "$EN_HOME" '<h1 class=home-greeting>Hey, I’m Italo\.</h1>' 'the en home page opens with the greeting, as its h1'
+matches "$PT_HOME" '<h1 class=home-greeting>Oi, eu sou o Italo\.</h1>' 'the pt-br home page opens with the greeting, as its h1'
+rule_sets '\.home-greeting' 'font-size:3\.75rem' 'the greeting is the display step, the largest on the site'
 rule_lacks '(.* )?\.home-greeting' 'padding-left' 'and keeps the one left edge, with no side padding of its own'
 absent_from "$EN_HOME" 'home-route__name' 'the route list that mirrored the nav is gone'
+absent_from "$EN_HOME" 'home-signpost' 'and so is the sentence that did'
 contains "$EN_HOME" 'href=/recommended-reading/' 'en home page reaches the reading list'
 contains "$EN_HOME" 'href=/speaking/' 'en home page reaches the speaking page'
 contains "$PT_HOME" 'href=/pt-br/leituras-recomendadas/' 'pt-br home page reaches the reading list'
@@ -512,63 +504,50 @@ absent_from "$EN_HOME" 'learned about people' 'the moved biography is not left b
 absent_from "$PT_HOME" 'aprendi sobre pessoas' 'the moved biography is not left behind on the pt-br home page'
 
 # The home page is a layout (layouts/index.html) that assembles named parts, in this
-# order: the Greeting, an intro, the Signpost, "Beyond the Code", the Plate. It was raw
-# HTML inside Markdown: a wrapper div, classed paragraphs, and a Signpost with every
-# URL typed out per language, repeating the menu that already holds them. Same order
-# and same words, by decision (Italo); only the structure changed, so what is asserted
-# here is the words, in order, and where each part's links come from.
+# order: the Greeting beside the wall, the light on the floor, the panels, the quotes, the
+# lists (ADR-0008). What is asserted is that order, the words, and where each part leads.
 echo 'Home page layout'
-in_order "$EN_HOME" '<h1 class=home-greeting>.*class=home-intro>.*<p class=home-signpost>.*<section class=home-beyond><h2[^>]*>Beyond the Code</h2>.*<figure class="plate plate--[a-z]+">' 'the en home page runs Greeting, intro, Signpost, Beyond the Code, Plate'
-in_order "$PT_HOME" '<h1 class=home-greeting>.*class=home-intro>.*<p class=home-signpost>.*<section class=home-beyond><h2[^>]*>Além do Código</h2>.*<figure class="plate plate--[a-z]+">' 'and so does the pt-br home page'
-# The home page renders no Entries, Upcoming included: it keeps the same order and the
-# same prose it had as a Markdown page, and Upcoming is on the speaking page. The
-# architecture notes and the Entry stylesheet said otherwise for a while.
-absent_from "$EN_HOME" 'class="entry ' 'the en home page renders no Entry, Upcoming included'
-absent_from "$PT_HOME" 'class="entry ' 'nor the pt-br one'
-# The Plate is last: nothing but closing tags between its figure and the end of the page's
-# content, so a new part cannot be added after the picture without this noticing.
-matches "$EN_HOME" '<figure class="plate plate--[a-z]+">.*</figure>(</section>|</div>)*</main>' 'the en Plate comes last'
-matches "$PT_HOME" '<figure class="plate plate--[a-z]+">.*</figure>(</section>|</div>)*</main>' 'the pt-br Plate comes last'
-# The words, whole, as a reader gets them. The typographer curls a quote or an apostrophe
-# the way it does anywhere else in Markdown, which is the one visible change from the
-# raw HTML these sentences used to sit in, so the needles are written curled (`&rsquo;`).
-text_has "$EN_HOME" 'I&rsquo;m VP of Engineering at Parloa, where we&rsquo;re figuring out how to make AI conversations actually work reliably at scale. The kind of problem where &ldquo;move fast and break things&rdquo; doesn&rsquo;t fly. I&rsquo;ve been in tech for 18+ years. Started fixing computers in João Pessoa, Brazil, eventually moved into software, and made my way across Europe building teams and systems.' 'the en intro, word for word'
-text_has "$PT_HOME" 'Sou VP of Engineering na Parloa, onde a gente tá descobrindo como fazer conversas com IA funcionarem de verdade em escala. O tipo de problema onde &ldquo;move fast and break things&rdquo; não cola. Estou na área de tecnologia há 18+ anos. Comecei consertando computadores em João Pessoa, migrei para software, e fui fazendo meu caminho pela Europa construindo times e sistemas.' 'the pt-br intro, word for word'
-text_has "$EN_HOME" 'I write from time to time, and those thoughts end up in writing. I read a good deal more than I write, and the books that stuck are in reading. I also like talking about what I have had to figure out the hard way, which is speaking. I’m also making an app of my own, and it lives in apps. If you want the longer version of all this, it is in about.' 'the en Signpost, word for word'
-text_has "$PT_HOME" 'Escrevo de vez em quando, e esses textos acabam em artigos. Leio bem mais do que escrevo, e os livros que ficaram estão em leituras. Também gosto de falar sobre o que tive que descobrir na marra, e isso está em palestras. Também estou fazendo um app meu, e ele está em apps. Se quiser a versão mais longa de tudo isso, está em sobre.' 'the pt-br Signpost, word for word'
-text_has "$EN_HOME" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
-text_has "$PT_HOME" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
-# The Invitation: how to book him to speak, with the address in the page's own column. It
-# was only in the footer, on the first page an organiser lands on (ADR-0005). Its own
-# paragraph, before the first section, so it is above the fold and not in the Signpost.
 for f in "$EN_HOME" "$PT_HOME"; do
-    in_order "$f" 'class=home-signpost>.*<p class=home-invitation>.*href=mailto:me@italovietro.com.*kit/[ >].*<section class=home-beyond>' "the invitation to book a talk comes before the first section (${f#"$PUBLIC"/})"
+    in_order "$f" '<h1 class=home-greeting>.*class=home-intro>.*class=home-wall>.*class=home-floor .*home-panel--work.*home-panel--homelab.*home-panel--coffee.*class=home-quotes .*class=home-lists>.*<footer' "${f#"$PUBLIC"/} runs Greeting, wall, floor, panels, quotes, lists"
+    matches "$f" '<svg class="cobogo" viewBox="0 0 400 600"[^>]*aria-hidden="true"' 'beside the tall wall, which a screen reader passes over'
+    contains "$f" 'M41.5 36Q18 36' 'with the cup block of the mark in it'
+    matches "$f" '<div class=home-floor aria-hidden=true>' 'and its light on the floor is hidden too'
+    # Four of each, no more: the home page says what is lately, the lists say the rest.
+    occurs "$f" 'class="entry entry--' 8 'eight Entries, four talks and four pieces of writing'
+    matches "$f" 'class=home-lists><section><h2><a href=[^>]*(speaking|palestras)/>.*entry__title.*<h2><a href=[^>]*posts/>' 'the talks first, under a heading that opens the whole list'
+    in_order "$f" '<footer.*href=mailto:me@italovietro.com.*kit/[ >]' 'and the way to book him closes the page'
+    if [ "$(grep -oE 'class="entry entry--[a-z]+' "$f" | head -5 | grep -c -- '--post')" -eq 1 ]; then ok 'four talks come before the writing'; else bad 'four talks come before the writing'; fi
 done
-rule_lacks '(.* )?\.home-(intro|signpost|invitation)( p)?' 'font-size' 'the home page is set in one size of prose'
-# About ends on the same way in.
+# The words, whole, as a reader gets them. The typographer curls a quote or an apostrophe
+# in Markdown, so the needles are written curled (`&rsquo;`); front matter is as typed.
+text_has "$EN_HOME" 'I&rsquo;m VP of Engineering at Parloa, where we&rsquo;re figuring out how to make AI conversations actually work reliably at scale. The kind of problem where &ldquo;move fast and break things&rdquo; doesn&rsquo;t fly.' 'the en intro, word for word'
+text_has "$PT_HOME" 'Sou VP of Engineering na Parloa, onde a gente tá descobrindo como fazer conversas com IA funcionarem de verdade em escala. O tipo de problema onde &ldquo;move fast and break things&rdquo; não cola.' 'the pt-br intro, word for word'
+matches "$EN_HOME" 'home-panel--work.*href=/episodes/shipping-more-not-faster/>Shipping more, not faster</a>' 'the work panel opens the episode'
+matches "$PT_HOME" 'home-panel--work.*href=/pt-br/episodes/shipping-more-not-faster/>Entregando mais, não mais rápido</a>' 'in Portuguese too'
+# A quote links to the section of About it is a sentence of. The template fails the build
+# if the section is not there; this checks the sentence is.
+while IFS='|' read -r home about quote; do
+    contains "$home" ">$quote</a></li>" "quoted on the home page: $quote"
+    text_has "$about" "$(sed "s/’/\\&rsquo;/g" <<<"$quote")" 'and said in About'
+done <<QUOTES
+$EN_HOME|$EN_ABOUT|Adding people doesn’t make you faster. Making people effective does.
+$EN_HOME|$EN_ABOUT|Your org chart is your architecture.
+$PT_HOME|$PT_ABOUT|Adicionar pessoas não te faz mais rápido. Tornar as pessoas eficazes, sim.
+$PT_HOME|$PT_ABOUT|Seu organograma é sua arquitetura.
+QUOTES
+contains "$EN_ABOUT" 'the best engineering cultures are built on trust, not process.' 'and the one that opens a sentence only on the home page'
+contains "$PT_ABOUT" 'as melhores culturas de engenharia são construídas com confiança, não com processo.' 'in Portuguese too'
+matches "$CSS" '\.home-floor__light\{[^}]*skewX\(var\(--lean,' 'the light on the floor turns with the hour'
+# "Beyond the Code" moved to About, whole, with its Plate.
+text_has "$EN_ABOUT" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
+text_has "$PT_ABOUT" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
+# About ends on the way to book him.
 for f in "$EN_ABOUT" "$PT_ABOUT"; do
     in_order "$f" '<hr>.*href=mailto:me@italovietro.com.*speaking|<hr>.*href=mailto:me@italovietro.com.*palestras' "About ends on how to book him (${f#"$PUBLIC"/})"
 done
 rule_sets ':where\(\.single \.content\) figure' 'margin:0' 'the portrait is on the left edge, with every other figure (ADR-0004)'
 rule_lacks '.*\.portrait(__img)?' 'text-align:center|margin:[^;]*auto' 'and nothing centres it'
 
-# The Signpost's links are the menu's: the set of hrefs inside the sentence is exactly
-# the set in the navigation, in each language. Typing a URL into the sentence, or a menu
-# entry that the sentence forgets, makes the two sets differ. Compared as sets, so the
-# order the sentence mentions the sections in is the copy's business.
-links_in() { # links_in <file> <sed-expression picking the region> -- its hrefs, one a line, unique
-    tr -d '\n' < "$1" | sed -E "$2" | grep -oE 'href=[^ >]+' | sort -u
-}
-for lang in en pt; do
-    if [ "$lang" = en ]; then file=$EN_HOME; else file=$PT_HOME; fi
-    signpost=$(links_in "$file" 's#.*<p class=home-signpost>##; s#</p>.*##')
-    menu=$(links_in "$file" 's#.*<nav class=menu[^>]*>##; s#</nav>.*##')
-    if [ -n "$signpost" ] && [ "$signpost" = "$menu" ]; then
-        ok "the $lang Signpost links to exactly the sections the menu lists"
-    else
-        bad "the $lang Signpost links to exactly the sections the menu lists (signpost: $(echo $signpost), menu: $(echo $menu))"
-    fi
-done
 # The one assertion in this script that reads source and not output, because the output
 # cannot say who wrote a <div>: the page's wrapper, its classed paragraphs and its typed
 # URLs were all authored in the content file, and what compiled from them looks the same
@@ -584,18 +563,6 @@ for f in "$(dirname "${BASH_SOURCE[0]}")"/../content/_index.*.md; do
     fi
 done
 
-# One measure, one left edge -- see docs/adr/0004. The profile block sits outside
-# the wrapper that carries the 800px cap, so without this rule the tagline drifts
-# 140px left of the prose on any screen wider than about 1690px. Invisible on a
-# laptop, which is exactly why it needs asserting rather than eyeballing.
-#
-# The route list is asserted as a grid because the alignment of the four
-# descriptions depends on it: under flex each description started wherever its own
-# label ended, and `max-content` is what sizes the label track to the longest label
-# in whichever language is rendering.
-rule_sets '\.home-greeting' 'max-width:800px' 'the greeting shares the 800px measure'
-absent_from "$EN_HOME" '<hr' 'no rule between the routes and the last section'
-absent_from "$PT_HOME" '<hr' 'nor on the pt-br home page'
 rule_sets '\.home-intro' 'color:var\(--ink\)' 'the intro paragraph is body colour, not muted'
 
 # Dark mode gave headings the same colour as the body text under them, so hierarchy
@@ -622,11 +589,11 @@ rule_sets '\.home-greeting' 'color:var\(--heading\)' 'the greeting is treated as
 # Last and lazy, so the greeting stays the first thing painted; a still life, so
 # the no-portrait decision above still holds.
 echo 'Home page plate'
-contains "$EN_HOME" 'class="plate plate--inline"' 'the en home page carries its plate'
-contains "$PT_HOME" 'class="plate plate--inline"' 'and so does the pt-br home page'
-in_order "$EN_HOME" 'Beyond the Code.*class="plate plate--inline"' 'the plate closes the page, after the paragraph it illustrates'
-in_order "$PT_HOME" 'Além do Código.*class="plate plate--inline"' 'in pt-br too'
-matches "$EN_HOME" 'class="plate plate--inline"><img [^>]*loading=lazy' 'the plate is lazy-loaded, behind the text'
+contains "$EN_ABOUT" 'class="plate plate--inline"' 'the en About page carries its plate'
+contains "$PT_ABOUT" 'class="plate plate--inline"' 'and so does the pt-br one'
+in_order "$EN_ABOUT" 'Beyond the Code.*class="plate plate--inline"' 'after the paragraph it illustrates'
+in_order "$PT_ABOUT" 'Além do Código.*class="plate plate--inline"' 'in pt-br too'
+matches "$EN_ABOUT" 'class="plate plate--inline"><img [^>]*loading=lazy' 'the plate is lazy-loaded, behind the text'
 
 echo 'About page'
 exists "$EN_ABOUT" 'en About page is built'
@@ -864,7 +831,7 @@ plates_sized_by_role() {
         { if ($0 !~ /sizes="[^"]*800px/) n++ }
         END { print n + 0 }'
 }
-plate_pages=("$EN_HOME" "$PT_HOME")
+plate_pages=("$EN_ABOUT" "$PT_ABOUT")
 for entry in "${EPISODES[@]}"; do
     read -r slug _ <<< "$entry"
     plate_pages+=("$PUBLIC/episodes/$slug/index.html" "$PUBLIC/pt-br/episodes/$slug/index.html")
@@ -1420,7 +1387,7 @@ rule_sets '\.single \.content>h3' 'font-family:var\(--global-font-family\)' 'and
 # in a list, not a subhead. An article rule that reached it would also outrank the
 # Entry's own, which is how the speaking page's titles once grew to 1.375rem.
 rule_lacks '\.single \.content h[1-6]' 'font-family' 'no article heading rule reaches into the markup of an Entry'
-rule_sets '\.home-beyond h2' 'font-family:var\(--global-font-family\)' 'and so is the one heading on the home page'
+rule_sets '\.home-panel h2' 'font-family:var\(--global-font-family\)' 'and so is a heading on a panel'
 rule_sets '\.masthead__dek' 'font-family:var\(--global-font-family\)' 'a dek is sans, so it is not taken for the first paragraph'
 # Running text. The paragraph has no rule of its own: it inherits from the column,
 # so a post, About and an Episode page read in the same face.
@@ -1459,7 +1426,7 @@ rule_sets '\.single \.content' 'max-width:800px' 'the column is the 800px measur
 rule_sets '\.single-title' 'max-width:800px' 'and the title above it starts on the same edge'
 # The module comes first. With the headings' rules in it, and none of them
 # restated later, which file was imported last no longer decides a heading.
-for marker in 'home-signpost' 'portrait__img' 'entry__head' 'entry__meta' 'masthead__kicker'; do
+for marker in 'home-greeting' 'portrait__img' 'entry__head' 'entry__meta' 'masthead__kicker'; do
     in_order "$CSS" ":root\{--font-serif:.*\.$marker" "the type module is compiled before .$marker"
 done
 
@@ -1486,6 +1453,7 @@ token wall-depth '#853618' '#4a1d0e' 'the thickness of one'
 token behind-top '#d3dfe2' '#f3cf96' 'what is behind the wall: a sky by day, a lit room by night'
 token behind-mid '#f0e6dc' '#eeb57c' 'halfway down'
 token behind-low '#eed9cd' '#dc8f62' 'and at the foot'
+token floor-light '#f8f2ea' '#5a3f2c' 'the light it throws on the floor'
 token ink '#33261f' '#f2e8de' 'body text'
 token heading '#33261f' '#f2e8de' 'headlines'
 token muted '#66554a' '#c4b2a3' 'muted text'
@@ -1809,7 +1777,6 @@ contains "$EN_ARCHIVE" 'Parloa Labs' 'off-site rows name their source'
 contains "$PT_ARCHIVE" 'Parloa Labs' 'in both languages -- the source is a name, not prose'
 contains "$EN_ARCHIVE" 'Scaling Parloa' 'the Parloa Labs piece is listed'
 contains "$EN_ARCHIVE" 'parloa.com/labs' 'and links to it'
-contains "$EN_HOME" 'I write from time to time' 'the en home page routes in first person, not in a status report'
 absent_from "$EN_SPEAKING" 'Encourage Heroism' 'the written interview is off the podcast list'
 
 # Portuguese with its diacritics intact. Asserted on the words that were wrong,

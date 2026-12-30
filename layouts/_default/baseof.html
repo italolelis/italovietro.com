@@ -12,7 +12,7 @@
         {{- partial "head/link.html" . -}}
         {{- partial "head/seo.html" . -}}
     </head>
-    <body>
+    <body{{ if .IsHome }} class="is-home"{{ end }}>
         {{- /* The Theme, before anything is drawn, so a dark page never flashes light: the
                reader's choice (assets/js/site.js stores it), or else the system's. Reading
                localStorage throws where a browser blocks it. */ -}}

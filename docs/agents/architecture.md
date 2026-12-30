@@ -88,7 +88,7 @@ Five routes, same order in both languages, asserted by name in the build gate:
 | Apps | Apps | `/apps/` |
 | About | Sobre | `/about/` ・ `/sobre/` |
 
-The home page routes to all five in prose — the **Signpost**, not a list of cards. That distinction is deliberate and defined in `CONTEXT.md`; a labelled route list was tried and removed because it repeated the navigation one line below it.
+The header links all five on every page, at every width; the home page adds what is in them: three panels, three quotes from About, the latest talks and writing.
 
 ## Layouts
 
@@ -102,7 +102,7 @@ layouts/
 │   └── _markup/                  # render hooks: a picture, a link, a block of code
 ├── _default/baseof.html          # the shell of every page
 ├── 404.html                      # what happened, and the sections as ways back in
-├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
+├── index.html                    # the home page: Greeting, wall, panels, quotes, lists (see The home page)
 ├── index.rss.xml, posts/rss.xml  # the feeds; a tag's or a category's is Hugo's own
 ├── robots.txt, sitemap.xml
 ├── apps/single.html              # the Apps page: one App panel per app
@@ -133,7 +133,7 @@ layouts/
 │       └── analytics.html        # Vercel Analytics + Speed Insights
 ├── shortcodes/
 │   ├── talk.html                 # speaking Entries, through partials/entry.html
-│   ├── plate.html                # a Plate in Markdown: the home page's desk, or one in a post
+│   ├── plate.html                # a Plate in Markdown: About's desk, or one in a post
 │   ├── upcoming.html             # future appearances from data/upcoming.yaml, as Entries
 │   ├── book.html                 # reading list Entries, through partials/entry.html
 │   ├── portrait.html             # About page headshot + downloads
@@ -143,21 +143,20 @@ layouts/
 
 ## The home page
 
-The home page is a layout, `layouts/index.html`, that assembles named parts (`CONTEXT.md`) from front matter, the menu and the Markdown body, in this order. It replaced LoveIt's `index.html`, which drew a profile block from config; none of that is wanted here.
+`layouts/index.html` assembles named parts (`CONTEXT.md`), in this order. The words are in `content/_index.*.md`: the introduction is the Markdown body, the rest is front matter, so there is no layout HTML in a content file (the gate checks).
 
-| Part | Where it comes from |
+| Part | From |
 | --- | --- |
-| **Greeting** | `greeting` in front matter, as the page's `<h1>` (`.home-greeting`) |
-| intro | the body above its first heading (`.home-intro`) |
-| **Signpost** | `signpost` in front matter: a sentence with a `{identifier}` where a link goes. The layout swaps each one for a link to the menu entry with that identifier, with that entry's URL and its label lower-cased (`.home-signpost`) |
-| **Invitation** | `invitation` in front matter: how to book Italo to speak, with the address and the speaker kit (`.home-invitation`) |
-| section | the body from its first heading on, "Beyond the Code" (`.home-beyond`) |
-| **Plate** | `{{< plate >}}` in the body, so it comes last; framed by `_plate.scss` like every Plate (see *Plates*) |
+| **Greeting** and introduction | `greeting`, the h1, and the body |
+| The wall | `partials/cobogo.html`, 4 × 6 Blocks with the cup block in one place. On a wide screen the header stands beside it: `.is-home .wrapper` is a grid, and `main` is `display: contents` |
+| The light on the floor | the wall's own Blocks, leaned by CSS. `assets/js/site.js` sets `--lean` from the hour; without it there is a default |
+| **Panels** | `panels`: `id` (picks the ground), `drawing` (`assets/drawings/`), `heading`, `text`, `page`, `label`. No link if the page does not exist |
+| Quotes | `quotes`: a sentence from About and the `section` it is in. The build fails if About has no such section |
+| Lists | four talks and four pieces of writing, as Entries. Upcoming appearances come first. The talks are the speaking page's: its `talk` shortcode writes each one down in the page's Store, and the home page reads them after rendering it |
 
-- **`content/_index.*.md` hold prose and a shortcode call, no layout HTML.** Raw HTML in Markdown is refused (`unsafe = false` in `config.toml`), and the build fails on it; the gate also reads those two files and fails on a tag. The order is the layout's, not each language file's.
-- **The Signpost's URLs are the menu's.** A renamed path changes it by itself. Menu identifiers are the same in both languages (`writing`, `reading-list`, `speaking`, `apps`, `about`) because the sentence names them; an identifier with no menu entry fails the build instead of printing `{writing}`. The sentence reads in whatever order the copy wants: the gate compares the *set* of its links to the set in the navigation.
-- **A new part is a change to the layout, then to the gate's order assertion.** The wrapper `.home-content` stays, for a reason in `_home.scss`: it keeps the page's paragraphs and heading out of the article rules, which are set on the column's direct children.
-- **The Greeting is not config any more.** `[params.home.profile]` was the theme's slot for it; the decisions recorded there (no portrait, no typing animation, no social icons, no post list) are comments under `[languages.en.params.home]` in `config.toml`.
+The `invitation` in the same front matter is printed by the footer, on every page.
+
+The home page keeps a face off it, by Italo's choice.
 
 ## The masthead
 
@@ -204,10 +203,10 @@ A **Plate** (`CONTEXT.md`) is a watercolour on a page. Placing one anywhere is *
 {{ partial "plate.html" (dict "page" . "src" "kitchen.webp" "alt" "…" "role" "hero" "caption" "…") }}
 ```
 
-`src` is a file in the page's own bundle, or else one in `assets/` (the home page's content is `content/_index.*.md` with no bundle to hold an image, so its desk is `assets/images/plates/desk.webp`). A `src` found in neither, or a role that is not one of the three, stops the build. A Plate does not quietly render as nothing.
+`src` is a file in the page's own bundle, or else one in `assets/` (the desk on About was the home page's, which has no bundle to hold an image, so it is `assets/images/plates/desk.webp`). A `src` found in neither, or a role that is not one of the three, stops the build. A Plate does not quietly render as nothing.
 
 - **From front matter**, an Episode page does it for you: `episode.hero` is the hero, and a chapter's `plate: { src, alt, caption, role }` is a spot or inline one (no `role` is inline). See *Episode pages*.
-- **From Markdown**, the `plate` shortcode takes the same: `{{< plate src="desk.webp" alt="…" role="inline" caption="…" >}}`. The home page ends on one. A post could place one the same way, from its own bundle.
+- **From Markdown**, the `plate` shortcode takes the same: `{{< plate src="desk.webp" alt="…" role="inline" caption="…" >}}`. About has one. A post could place one the same way, from its own bundle.
 - **From a layout**, call the partial, as `layouts/episodes/single.html` does.
 
 **What the markup is** is `<figure class="plate plate--<role>"><img … sizes loading|fetchpriority …><figcaption>…`, with the master's width and height on the image so nothing jumps when it loads, and Hugo's own 640, 960 and 1280 widths in the `srcset`. The role decides the `sizes` and whether the image is lazy; the page decides neither.

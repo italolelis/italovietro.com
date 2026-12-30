@@ -17,6 +17,12 @@
         });
     });
 
+    // The light through the wall on the home page falls as it does at this hour: leaning one
+    // way in the morning, the other in the evening, short at one in the afternoon.
+    const now = new Date();
+    const sun = Math.max(-1, Math.min(1, (now.getHours() + now.getMinutes() / 60 - 13) / 6)) || 0.1;
+    document.querySelector('.home-floor')?.style.setProperty('--lean', `${(-sun * 48).toFixed(1)}deg`);
+
     // The button to the top comes once there is a top to go back to. On a phone it goes
     // again on the way down, where it would sit on the text. A scroll of a few pixels is a
     // thumb resting, not a change of direction.
