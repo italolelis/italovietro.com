@@ -1733,9 +1733,16 @@ done
 echo 'Inbound: contact, sharing, what is next'
 contains "$EN_HOME" 'mailto:me@italovietro.com' 'the email is reachable from the en home page'
 contains "$PT_HOME" 'mailto:me@italovietro.com' 'and from the pt-br home page'
+contains "$EN_SPEAKING" 'content="Talks, panels and podcasts by Italo Vietro' 'the en speaking page has a description of its own'
+contains "$PT_SPEAKING" 'content="Palestras, painéis e podcasts de Italo Vietro' 'and the pt-br one'
 contains "$EN_SPEAKING" 'Happy to talk at your event' 'the en speaking page invites invitations'
 contains "$PT_SPEAKING" 'Fico feliz em falar no seu evento' 'the pt-br speaking page invites invitations'
 contains "$EN_HOME" '/images/og-card.jpg' 'the preview card is the og:image'
+# LoveIt's robots.txt kept every crawler out of /images/, /js/ and /css/: the card above, and
+# what a search engine needs to draw a page.
+for path in images js css; do
+    absent_from "$PUBLIC/robots.txt" "Disallow: /$path/" "crawlers may fetch /$path/"
+done
 exists "$PUBLIC/images/og-card.jpg" 'and the card is actually published'
 nowhere 'Apple-Devices-Preview' 'the theme demo mockup is referenced nowhere'
 # LoveIt's sample tag pages in Chinese and French were published, and in the sitemap,

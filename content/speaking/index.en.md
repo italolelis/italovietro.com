@@ -1,5 +1,6 @@
 ---
 title: "Speaking"
+description: "Talks, panels and podcasts by Italo Vietro on platform engineering, growing teams without slowing them down, and leadership and culture."
 date: 2019-08-02T11:04:49+08:00
 draft: false
 featuredimage: "/images/speaking.webp"
