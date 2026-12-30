@@ -1,0 +1,30 @@
+// The column, and a footer that stays at the bottom of a short page. From LoveIt (MIT,
+// static/licenses.txt).
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+
+    main {
+        flex: 1 0 auto;
+
+        .container {
+            padding: 0 1rem;
+        }
+    }
+}
+
+.page {
+    position: relative;
+    max-width: 1080px;
+    width: 64%;
+    margin: 0 auto;
+
+    [data-header-desktop] & {
+        padding-top: var(--header-height);
+    }
+
+    @include blur;
+}

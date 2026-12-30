@@ -1247,6 +1247,7 @@ bare=$(grep -rlE --include='*.html' 'class="?[^">]*\bfa[srb]? fa-|<i class' "$PU
 if [ -z "$bare" ]; then ok 'no page asks for one'; else bad "no page asks for one: $(echo $bare)"; fi
 occurs "$EN_HOME" 'icon icon--theme' 2 'the theme switch has its icon, in both headers'
 contains "$PUBLIC/licenses.txt" 'Font Awesome Free' 'whoever drew them is credited'
+contains "$PUBLIC/licenses.txt" 'DILLONZQ.COM' 'and LoveIt, for the styles that began there'
 
 echo 'Reading list'
 nowhere '[Book Title]' 'the placeholder entry appears nowhere'
@@ -1829,6 +1830,16 @@ absent_from "$EN_HOME" '#1aa3ff' 'theme default banner blue is gone'
 # half-screen home page scroll -- a defect that only shows on the shortest page,
 # which is the one least likely to be checked for scrolling.
 matches "$CSS" 'footer\{height:auto' 'the footer sizes to its contents, not to a fixed 2rem'
+
+# Nothing of LoveIt's that the site does not use comes back with its styles: it shipped
+# rules for search, comments, maps, music and code gists to every visitor.
+for gone in '\.search-dropdown' '\.admonition' '\.gist' '\.lg-toolbar' '\.home-profile' '\.typeit' '#content-404'; do
+    if [ "$(rules_with "[^{]*$gone[^{]*" '.')" -eq 0 ]; then
+        ok "no styles for $gone, which the site does not have"
+    else
+        bad "styles for $gone, which the site does not have"
+    fi
+done
 
 # The scripts are ours, with no library (ADR-0007). LoveIt's read its settings from
 # window.config and stopped at its first line when that was null, taking the phone menu

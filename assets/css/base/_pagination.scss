@@ -1,0 +1,84 @@
+// The archive's page numbers (layouts/partials/paginator.html), once it has two pages. A
+// line grows under the page you are on. From LoveIt (MIT, static/licenses.txt).
+
+.pagination {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    list-style: none;
+    white-space: nowrap;
+    width: 100%;
+    padding: 1rem 0 0;
+
+    a {
+        font-size: .8rem;
+        color: #bfbfbf;
+        letter-spacing: .1rem;
+        font-weight: 700;
+        padding: 5px 5px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    li {
+        padding-bottom: 3px;
+        margin: 0 20px;
+        box-sizing: border-box;
+        position: relative;
+        display: inline;
+
+        &:hover a {
+            color: $pagination-link-hover-color;
+        }
+
+        [theme=dark] &:hover a {
+            color: $pagination-link-hover-color-dark;
+        }
+
+        &:before,
+        &:after {
+            position: absolute;
+            content: "";
+            width: 0;
+            height: 3px;
+            background: $pagination-link-hover-color;
+            transition: 0.3s;
+            bottom: 0;
+        }
+
+        [theme=dark] &:before,
+        [theme=dark] &:after {
+            background: $pagination-link-hover-color-dark;
+        }
+
+        &:before {
+            left: 50%;
+        }
+
+        &:after {
+            right: 50%;
+        }
+
+        &:hover {
+            &:before,
+            &:after {
+                width: 50%;
+            }
+        }
+
+        &.active {
+            a {
+                color: $pagination-link-hover-color;
+            }
+
+            [theme=dark] & a {
+                color: $pagination-link-hover-color-dark;
+            }
+
+            &:before,
+            &:after {
+                width: 60%;
+            }
+        }
+    }
+}

@@ -4,8 +4,8 @@ Detail split out of `AGENTS.md` so the always-loaded file stays small. Read this
 
 ## Stack
 
-- **Hugo extended** — pinned once, in `.hugo-version`, which both workflows and `vercel.json` read; `scripts/check-build.sh` notes when the Hugo that built the output differs. Every build goes through `scripts/build.sh`: it empties `public/` first and fails on any Hugo warning (`--panicOnWarning`, with missing translations and duplicate paths reported). The standard (non-extended) build cannot compile the theme's SCSS. **0.158 is the floor**: the templates use `hugo.Sites`, `hugo.Data`, `.Site.Language.Locale` and `.Language.Label`, and `config.toml` uses the `locale`/`label` language keys, all of which replaced deprecated names in 0.156–0.158. A new warning now fails the build rather than waiting to be noticed.
-- **LoveIt theme** — git submodule at `themes/LoveIt`, currently `v0.2.11-219-gc8b65127`. Never edit it; override instead.
+- **Hugo extended** — pinned once, in `.hugo-version`, which both workflows and `vercel.json` read; `scripts/check-build.sh` notes when the Hugo that built the output differs. Every build goes through `scripts/build.sh`: it empties `public/` first and fails on any Hugo warning (`--panicOnWarning`, with missing translations and duplicate paths reported). The standard (non-extended) build cannot compile the SCSS. **0.158 is the floor**: the templates use `hugo.Sites`, `hugo.Data`, `.Site.Language.Locale` and `.Language.Label`, and `config.toml` uses the `locale`/`label` language keys, all of which replaced deprecated names in 0.156–0.158. A new warning now fails the build rather than waiting to be noticed.
+- **LoveIt theme** — git submodule at `themes/LoveIt`, no longer part of the build and about to be removed (ADR-0007). What the site used of it is in `layouts/` and `assets/css/base/`.
 - **Goldmark** markdown, **SCSS** via Hugo Pipes, **TOML** config (~570 lines, heavily commented).
 - **No npm dependencies at the site root.** The workflows run `npm ci` only if a root `package-lock.json` exists; it doesn't. The lockfile under `themes/LoveIt/` is the theme's own tooling and plays no part in building this site.
 - **No CDN.** Everything a page loads comes from this origin; why is in `config.toml`, above `[params.social]`.
@@ -93,7 +93,7 @@ The home page routes to all five in prose — the **Signpost**, not a list of ca
 
 ## Layouts
 
-Every template is here. Of LoveIt only `assets/` is mounted (`[module]` in `config.toml`), for the stylesheets, so none of its templates, strings or settings can reach a page.
+Every template is here. There is no Hugo theme.
 
 ```
 layouts/
@@ -226,11 +226,14 @@ SHARE_CARD = True                        # optional: also cut that page's 1200x6
 
 ## Stylesheets
 
-`assets/css/` — the partials:
+`assets/css/style.scss` imports everything, in the order the browser reads it: `base/` first, then `_custom.scss`, which imports the rest. `base/` is what the site used of LoveIt, only the rules that match something, in their old order, because our rules were written to win over them. Where these docs or a comment say "the theme's" rule, it is in there.
+
+The partials:
 
 | File | Scope |
 | --- | --- |
-| `_override.scss` | Theme variable overrides, the Sass inputs the theme reads at compile time: accent, muted text, entry type accents, code font, motion |
+| `base/` | What came from LoveIt, a file per part of the page: `normalize`, `variables` (the values, light and dark), `properties`, `mixins`, `page`, `controls`, `layout`, `contents`, `single` with `code-block`, `lists`, `header`, `footer`, `pagination`, `widths` |
+| `_override.scss` | The site's own values for what `base/` reads at compile time: accent, muted text, entry type accents, code font, motion |
 | `_tokens.scss` | **The site's colour** (see *Colour is tokens* below), imported first of all. Every colour as a custom property, set on `:root` and overridden once on `[theme=dark]`, with its measured contrast beside it. Components read `var(--ink)` and never say which mode they are in |
 | `_typography.scss` | **The site's voice** (ADR-0006), imported right after the tokens. The serif stack (`--font-serif`) and the `serif`/`sans` mixins, the size scale, the Measure (`$measure`, `measure`), the masthead mixins (`headline`, `display`, `dek`, `kicker`), and what holds for every `.single` page: the column, the title above it, an article's headings, lists, quotations, the rule. Page stylesheets read from it and set no `font-family` of their own |
 | `_masthead.scss` | The masthead of a post and of an Episode page (see *The masthead*): kicker, headline, dek, meta line, built from the type module's mixins. Imported right after the type module, before the page stylesheets |
@@ -257,7 +260,7 @@ Every colour the site chooses is a custom property in `_tokens.scss`: set on `:r
 .thing { color: var(--muted); border-bottom: 1px solid var(--hairline); }   // both themes
 ```
 
-There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing sets that attribute. `baseof.html` sets `theme=dark` on `<body>` once, before first paint, from the visitor's saved choice or else their OS (`defaultTheme = "auto"`), and the theme's own script toggles light and dark. Light is the default and has no selector of its own. The stylesheet never reads the OS preference.
+There is no `[theme=dark] .thing`, and there is never a `[theme=auto]`: nothing sets that attribute. `baseof.html` sets `theme=dark` on `<body>` once, before first paint, from the visitor's saved choice or else their OS ; `assets/js/site.js` switches it. Light is the default and has no selector of its own. The stylesheet never reads the OS preference.
 
 | Token | What it is | Token | What it is |
 | --- | --- | --- | --- |
@@ -278,7 +281,7 @@ Adding or changing a colour:
 4. A token that is the same in both modes (`--ep-ruler-ink`) is set on `:root` only; the gate asserts `[theme=dark]` does not set it.
 5. A value the theme's own stylesheet also reads (the accent, the greys, the borders) stays in `_override.scss`, because the theme consumes it at compile time. The token is wired to that variable, so the value is still chosen once.
 
-Mobile breakpoint is 680px, aligned with LoveIt's own.
+Mobile breakpoint is 680px (`base/_widths.scss`).
 
 ## Shortcode contracts
 

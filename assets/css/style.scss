@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+// The stylesheet, in the order the browser reads it. base/ is what the site used of LoveIt,
+// the Hugo theme it was built on (ADR-0007): only the rules that match something here, in
+// their old order, because the rest of assets/css/ was written to win over them.
+
+@import "base/normalize";
+
+// Values. _override.scss sets ours over the defaults in base/_variables.scss.
+@import "base/variables";
+@import "override";
+@import "base/properties";
+@import "base/mixins";
+
+@import "base/page";
+@import "base/controls";
+@import "base/layout";
+@import "base/contents";
+@import "base/single";
+@import "base/lists";
+@import "base/header";
+@import "base/footer";
+@import "base/pagination";
+@import "base/widths";
+
+// Ours.
+@import "custom";
