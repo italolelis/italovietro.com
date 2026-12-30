@@ -227,8 +227,6 @@ ignoreLogs = ['shortcode-twitter-getremote']
     enable = true
     # Custom content (HTML format is supported)
     custom = ''
-    # whether to show Hugo and theme info
-    hugo = false
     # whether to show copyright info
     copyright = true
     # whether to show the author
@@ -272,8 +270,6 @@ ignoreLogs = ['shortcode-twitter-getremote']
     ruby = true
     # whether to enable the fraction extended syntax
     fraction = true
-    # whether to enable the fontawesome extended syntax
-    fontawesome = true
     # whether to show link to Raw Markdown content of the content
     linkToMarkdown = true
     # whether to show the full text content in RSS
@@ -287,53 +283,6 @@ ignoreLogs = ['shortcode-twitter-getremote']
     [params.page.code]
       copy = true
       maxShownLines = 10
-    # Social share links in post page
-    #
-    # Line and Weibo were theme defaults that arrived with the template rather than
-    # choices. Neither is plausible for a readership that reads in English and
-    # Portuguese, so a post page offered five buttons where three were meant.
-    #
-    # The 2025 theme bump did it again, switching on Threads and Diaspora, and
-    # renamed Twitter to X. Both new ones are off for the same reason as before: a
-    # network nobody chose is not a choice. `Twitter = true` still drives the
-    # button, which now renders as X -- same decision, the theme's key just kept
-    # its old name. Telegram was a third one, on by default and missed until 2026-12.
-    #
-    # LinkedIn is on because it is where the people this site is for (ADR-0005:
-    # organisers, hosts, peers) pass a link to each other.
-    [params.page.share]
-      enable = true
-      Twitter = true
-      Facebook = true
-      Linkedin = true
-      Whatsapp = false
-      Pinterest = false
-      Tumblr = false
-      HackerNews = true
-      Telegram = false
-      Reddit = false
-      VK = false
-      Buffer = false
-      Xing = false
-      Line = false
-      Threads = false
-      Diaspora = false
-      Instapaper = false
-      Pocket = false
-      Digg = false
-      Stumbleupon = false
-      Flipboard = false
-      Weibo = false
-      Renren = false
-      Myspace = false
-      Blogger = false
-      Baidu = false
-      Odnoklassniki = false
-      Evernote = false
-      Skype = false
-      Trello = false
-      Mix = false
-
     # Page SEO config
     [params.page.seo]
       # image URL
@@ -402,8 +351,6 @@ ignoreLogs = ['shortcode-twitter-getremote']
   # so a public CDN no longer buys a warm cache from some other site -- and
   # same-origin assets ride a connection that is already open.
   #
-  # Cost is roughly 1.5MB added to the deploy, most of it FontAwesome webfonts.
-  # Visitors download about the same bytes as before, just from here.
   [params.cdn]
     data = ""
 

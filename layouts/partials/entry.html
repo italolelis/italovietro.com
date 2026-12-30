@@ -42,14 +42,14 @@
 */ -}}
 {{- $kind  := .kind | default "post" -}}
 {{- $level := .level | default 3 -}}
-{{- $icon  := index (dict "talk" "fa-microphone" "panel" "fa-users" "podcast" "fa-podcast" "host" "fa-headphones" "upcoming" "fa-calendar-day") $kind -}}
+{{- $icon  := index (dict "talk" "microphone" "panel" "users" "podcast" "podcast" "host" "headphones" "upcoming" "calendar-day") $kind -}}
 {{- $link  := .link | default "" -}}
 {{- $anchor := `<a href="%s"%s>%s</a>` -}}
 {{- $external := ` target="_blank" rel="noopener noreferrer"` -}}
 <div class="entry entry--{{ $kind }}{{ if .featured }} entry--featured{{ end }}{{ if .note }} entry--noted{{ end }}">
     <div class="entry__head">
         {{- printf `<h%d class="entry__title">` $level | safeHTML -}}
-        {{- with $icon }}<span class="entry__icon"><i class="fas {{ . }}"></i></span>{{ end -}}
+        {{- with $icon }}<span class="entry__icon">{{ partial "icon.html" (dict "name" . "snug" true) }}</span>{{ end -}}
         {{- with $link -}}
             <a href="{{ . }}"{{ if hasPrefix . "http" }}{{ $external | safeHTMLAttr }}{{ end }}>{{ $.title }}</a>
         {{- else -}}

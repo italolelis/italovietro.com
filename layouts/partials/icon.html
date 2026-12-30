@@ -1,0 +1,23 @@
+{{- /*
+    One icon, inline: partial "icon.html" "copy", or with a class and without the fixed
+    width, partial "icon.html" (dict "name" "copy" "class" "arrow" "snug" true).
+
+    The shapes are in assets/icons/, from Font Awesome Free 6.7.2 (CC BY 4.0, credited in
+    static/licenses.txt), which the site used to load whole: a stylesheet and three fonts
+    on every page for these fifteen (ADR-0007).
+
+    Always hidden from a screen reader: what an icon means is said beside it, or by the
+    label of the link or button around it. An icon stands in a box 1.25em wide so that
+    different ones line up; `snug` is as wide as the shape. Styles: _icon.scss.
+*/ -}}
+{{- $icon := . -}}
+{{- if not (reflect.IsMap .) -}}{{- $icon = dict "name" . -}}{{- end -}}
+{{- $file := printf "icons/%s.svg" $icon.name -}}
+{{- with resources.Get $file -}}
+    {{- $class := printf "icon icon--%s" $icon.name -}}
+    {{- if $icon.snug -}}{{- $class = printf "%s icon--snug" $class -}}{{- end -}}
+    {{- with $icon.class -}}{{- $class = printf "%s %s" $class . -}}{{- end -}}
+    {{- replace (.Content | strings.TrimSpace) `<svg xmlns="http://www.w3.org/2000/svg"` (printf `<svg class="%s" aria-hidden="true"` $class) | safeHTML -}}
+{{- else -}}
+    {{- errorf "icon.html: there is no %s in assets/" $file -}}
+{{- end -}}

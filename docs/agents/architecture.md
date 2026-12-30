@@ -96,7 +96,7 @@ The home page routes to all five in prose — the **Signpost**, not a list of ca
 layouts/
 ├── _default/
 │   ├── section.html              # post archive, incl. Elsewhere rows, each an Entry
-│   └── _markup/                  # render hooks: a picture in a post (render-image), code blocks (goat, mermaid, default)
+│   └── _markup/                  # render hooks: a picture in a post (render-image), code blocks (default is ours; goat, mermaid)
 ├── _default/baseof.html          # theme mirror: .Site.Language.Locale
 ├── 404.html                      # what happened, and the sections as ways back in
 ├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
@@ -112,6 +112,8 @@ layouts/
 │   ├── episode/                  # timeline, chapters, chapter-heading, moment, clock, seconds
 │   ├── entry.html                # THE Entry: every list's items, one markup (see its contract below)
 │   ├── plate.html                # a Plate: page, src, alt, role (see Plates); every page that has one
+│   ├── icon.html                 # one icon, inline, from assets/icons/ (Font Awesome Free shapes; credit in static/licenses.txt)
+│   ├── head/link.html            # LoveIt mirror: favicons, canonical, feeds, stylesheets
 │   ├── picture.html              # the <img> of a picture in a post, sized for the Measure
 │   ├── head/seo.html             # theme mirror: .Site.Language.Locale
 │   ├── header.html               # theme mirror: the menu and theme switches are buttons
