@@ -35,10 +35,10 @@ Eu sempre gostei de um bom café, mas não investia muito nisso. Em 2019 fiz um 
 
 ## Os grãos que eu compro
 
-Sou cliente da The Barn desde 2015. Também adoro a La Cabra e a % Arabica. E gosto de experimentar uma torrefação nova de vez em quando.
+Sou cliente da [The Barn](https://thebarn.de/) desde 2015. Também adoro a [La Cabra](https://lacabra.com/) e a [% Arabica](https://arabica.com/). E gosto de experimentar uma torrefação nova de vez em quando.
 
 ## Onde tomar café em Berlim
 
-Five Elephant, The Barn e Silo. Recomendo as três sem pensar duas vezes.
+Meus favoritos são [The Barn](https://thebarn.de/), [Five Elephant](https://www.fiveelephant.com/) e [Father Carpenter](https://fathercarpenter.com/). Recomendo os três sem pensar duas vezes.
 
 [Meu guia de café em Berlim, de 2017 (em inglês)](https://medium.com/@italovietro/an-awesome-coffee-guide-in-berlin-325202ee38f3)

@@ -44,7 +44,7 @@ runs:
     - name: "Por baixo do capô"
       items:
         - name: "IA"
-          text: "Agentes de código que trabalham dia e noite, um gateway de LLMs e um agente de SRE que me ajuda a cuidar do cluster."
+          text: "Um monte de agentes e skills em harnesses diferentes, tudo rodando pelo T3 Code, que é bem legal para o meu setup. Um deles é um agente de SRE que me ajuda a cuidar do cluster."
         - name: "Deploys"
           text: "O Ansible configura as máquinas, e o Flux entrega o que eu faço merge. O Renovate mantém tudo atualizado."
         - name: "CI"

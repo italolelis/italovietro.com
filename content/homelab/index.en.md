@@ -44,7 +44,7 @@ runs:
     - name: "Under the hood"
       items:
         - name: "AI"
-          text: "Coding agents that work around the clock, an LLM gateway, and an SRE agent that helps me look after the cluster."
+          text: "A bunch of agents and skills across different harnesses, all run from T3 Code, which is quite nice for my setup. One of them is an SRE agent that helps me look after the cluster."
         - name: "Deploys"
           text: "Ansible sets up the machines, and Flux ships whatever I merge. Renovate keeps it all up to date."
         - name: "CI"

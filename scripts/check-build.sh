@@ -2061,6 +2061,11 @@ done
 for page in "$EN_LAB" "$PT_LAB" "$EN_COFFEE" "$PT_COFFEE"; do
     matches "$page" '<img src=[^ ]+\.webp srcset="[^"]+ 560w, [^"]+" sizes=[^>]*alt="[^"]{40,}"' "${page#"$PUBLIC"/}: its photo is sized, and described"
 done
+for page in "$EN_COFFEE" "$PT_COFFEE"; do
+    for shop in thebarn.de lacabra.com arabica.com www.fiveelephant.com fathercarpenter.com; do
+        contains "$page" "href=https://$shop/" "${page#"$PUBLIC"/} links to $shop"
+    done
+done
 # A photo of a home says where it was taken, if it is let: no EXIF or XMP in these.
 for photo in "$PUBLIC"/homelab/*.webp "$PUBLIC"/coffee/*.webp; do
     if grep -qaE 'EXIF|XMP |<x:xmpmeta' "$photo"; then bad "${photo##*/} carries metadata"; else ok "${photo##*/} carries no metadata"; fi

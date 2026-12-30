@@ -35,10 +35,10 @@ I always enjoyed good coffee, but I didn’t really invest in it. In 2019 I did 
 
 ## The beans I buy
 
-I’ve been a customer of The Barn since 2015. I also love La Cabra and % Arabica. And I like to try a new roaster every now and then.
+I’ve been a customer of [The Barn](https://thebarn.de/) since 2015. I also love [La Cabra](https://lacabra.com/) and [% Arabica](https://arabica.com/). And I like to try a new roaster every now and then.
 
 ## Where to drink it in Berlin
 
-Five Elephant, The Barn and Silo. I recommend all three, for sure.
+My favourites are [The Barn](https://thebarn.de/), [Five Elephant](https://www.fiveelephant.com/) and [Father Carpenter](https://fathercarpenter.com/). I recommend all three, for sure.
 
 [My Berlin coffee guide, from 2017](https://medium.com/@italovietro/an-awesome-coffee-guide-in-berlin-325202ee38f3)
