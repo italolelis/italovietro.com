@@ -72,6 +72,14 @@ _Avoid_: Imprint, legal notice, legal page, about the publisher
 The reader's choice of light or dark. It follows the system until they press the switch in the header, and is remembered in their browser. The word does not mean a Hugo theme: the one this site was built on is called LoveIt, by name -- see [ADR-0007](./docs/adr/0007-the-site-owns-its-templates.md). Older comments say "the theme" for LoveIt; they change as its code goes.
 _Avoid_: Mode, colour scheme, skin; "the theme" for LoveIt
 
+**Cobogó**:
+The wall of pierced clay Blocks beside the top of a page, and the look named after it. A cobogó is a Brazilian building block, invented in Recife in 1929, that lets light and air through a wall. Decoration, hidden from assistive technology. See [ADR-0008](./docs/adr/0008-the-cobogo-look.md).
+_Avoid_: Pattern, hero image, tiles, banner
+
+**Block**:
+One unit of the Cobogó. Each section has its own, told by the shape of its opening: a leaf flower for home, a network port for the homelab, a coffee bean for coffee.
+_Avoid_: Tile, icon, brick
+
 **Post-build assertion**:
 A check in `scripts/check-build.sh` run against the generated HTML and compiled CSS, not against source. It asserts what a browser receives, so it survives reorganisation of content and stylesheets.
 _Avoid_: Test, lint, smoke test

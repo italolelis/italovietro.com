@@ -4,6 +4,8 @@
 
 Accepted — 2026-08-05
 
+> **Superseded** by [ADR-0008](./0008-the-cobogo-look.md), 2026-12-30: the accent is terracotta. Its counted roles, and the measuring, carry over.
+
 ## Context
 
 The site ran the LoveIt theme's stock palette with no accent of its own. Two things were wrong with that, one aesthetic and one not.

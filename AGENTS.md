@@ -25,7 +25,7 @@ Hugo must be the **extended** build, at the version in `.hugo-version` (CI and V
 ## Hard rules
 
 - **Never add a Hugo theme, or a CSS or JavaScript library**, without an ADR (ADR-0007).
-- **Never add a webfont or Google Fonts import** — ADR-0002.
+- **Never import a font from another host, Google Fonts included** — ADR-0002. The two fonts of ADR-0008 are served from this site, and a third needs an ADR.
 - **Never add a third-party asset host** — the gate fails on jsDelivr, cdnjs, unpkg.
 - **Never reintroduce Google Analytics or the cookie banner** without asking first.
 - **Never delete `aliases`** on renamed pages — they are live inbound links.
@@ -40,7 +40,7 @@ Hugo must be the **extended** build, at the version in `.hugo-version` (CI and V
 This repo documents its own decisions. Before anything non-trivial:
 
 - **`CONTEXT.md`** — the domain glossary. When your output names a concept (commit message, issue title, class name, assertion description), use the term as defined there and avoid the synonyms it explicitly rejects: Measure, Signpost, Greeting, Upcoming, Elsewhere, Entry, Accent, Featured, Episode page, Masthead, Moment, Plate, Speaker kit, Post-build assertion.
-- **`docs/adr/`** — seven accepted decisions. Read the ones touching your area:
+- **`docs/adr/`** — eight accepted decisions. Read the ones touching your area:
   - `0001-amber-accent-colour.md` — the accent, and its counted roles
   - `0002-no-webfonts.md` — why no webfont is loaded
   - `0003-logo-redrawn-as-vector.md`
@@ -48,6 +48,7 @@ This repo documents its own decisions. Before anything non-trivial:
   - `0005-the-site-serves-inbound.md` — **read this before any content or layout work.** It decides what the site is for, and therefore what wins: contact is first-class, sharing is part of the product, **what is next outranks what happened**, and every claim about currency must be true because the audience is checking.
   - `0006-serif-to-read-sans-to-navigate.md` — **read this before touching type.** Serif for headlines, the dek and running text; sans for the header, footer, nav, kickers, meta lines, Entry lists, tables and captions. One module, `_typography.scss`, owns the stacks, the scale and the Measure, and no page stylesheet sets a `font-family` of its own.
   - `0007-the-site-owns-its-templates.md` — **read this before touching a template, a script or a stylesheet.** The site was built on LoveIt and no longer is; no third-party library comes in without an ADR. A comment that says "the theme's" means LoveIt's.
+  - `0008-the-cobogo-look.md` — **read this before touching the look.** Chalky neutrals and pastels with terracotta as the one strong colour, a wall of clay Blocks, two self-hosted fonts and the cup-block mark. It supersedes 0001 and 0003 and amends 0002, 0004 and 0006.
 - **`docs/agents/architecture.md`** — directory map, content and routing map, stylesheets, shortcode contracts, deployment, analytics. Split out of this file to keep it small; read it when you need the layout of things.
 - **Source comments** — `config.toml`, `scripts/check-build.sh` and the layouts carry long comments explaining why each non-obvious choice was made, including rejected alternatives. They are the most reliable source in the repo. Read them before "simplifying" anything.
 
