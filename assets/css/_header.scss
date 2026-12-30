@@ -52,16 +52,10 @@ header {
 
 // The mark takes the site accent, per theme.
 //
-// It used to carry its own #c2680a, chosen so one file could clear 3:1 against
-// both backgrounds without a per-theme swap. That worked, and it meant the mark
-// was a near-miss of the accent everywhere -- duller than the amber beside it in
-// the nav, in both themes.
-//
-// No single colour fixes that: the light accent measures 2.02:1 on the light
-// header and the dark accent 3.02:1 on the dark one. So the mark is inlined SVG
-// now and takes the Accent token, which is the matching one in each mode, at
-// 4.73:1 light and 7.06:1 dark. The standalone file at static/images/logo.svg keeps
-// a literal colour, because a favicon has no document to inherit from.
+// One path in currentColor, inlined by header-title.html, so it is the Accent of the mode it
+// is in. No single colour would do: the light Accent is 2.59:1 on the dark header and the
+// dark one 1.83:1 on the light. The favicon at static/images/logo.svg is a file and has
+// nothing to inherit from, so it carries its own clay and paper.
 .header-title .logo-mark {
     display: inline-block;
     line-height: 0;

@@ -59,8 +59,8 @@ enableEmoji = true
         title = "Italo Vietro"
         svgFavicon = "/images/logo.svg"
         themeColor = "#f3efe9"
-        iconColor = "#5bbad5"
-        tileColor = "#da532c"
+        iconColor = "#a84826"
+        tileColor = "#a84826"
       # Home page config
       #
       # The page is layouts/index.html, and it reads none of the theme's `home.profile`
@@ -139,8 +139,8 @@ enableEmoji = true
         title = "Italo Vietro"
         svgFavicon = "/images/logo.svg"
         themeColor = "#f3efe9"
-        iconColor = "#5bbad5"
-        tileColor = "#da532c"
+        iconColor = "#a84826"
+        tileColor = "#a84826"
       # See the en block above: the page is layouts/index.html, and the Greeting is
       # `greeting` in content/_index.pt-br.md.
       [languages.pt-br.params.home]
