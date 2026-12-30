@@ -1746,6 +1746,12 @@ missing "$PUBLIC/index.json" 'no search index is published'
 missing "$PUBLIC/pt-br/index.json" 'in either language'
 nowhere 'id=view-comments ' 'no comments button waits on a page without comments'
 nowhere '"xxxx"' 'the theme placeholder publisher name is gone'
+# The head's own neighbours. A post beside one published elsewhere, which has no page here,
+# told crawlers its neighbour was at an empty address.
+nowhere '<link rel=prev href>' 'no page names a previous page without an address'
+nowhere '<link rel=next href>' 'nor a next one'
+nowhere '"datePublished":"0001' 'a page without a date claims none in its structured data'
+nowhere 'noreffer' 'rel says noreferrer, spelled the way a browser reads it'
 absent_from "$EN_HOME" 'images/logo.svg" />' 'og:image is not an SVG, which no platform renders'
 
 # The Critical Channel stopped in January 2023 and the page said "Ongoing" -- the

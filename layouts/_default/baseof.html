@@ -1,9 +1,5 @@
-{{- /* Mirrors themes/LoveIt/layouts/_default/baseof.html with two changes: `.Site.LanguageCode`, deprecated
-       in Hugo 0.158, is `.Site.Language.Locale`, and the hidden "view comments" button is
-       gone, since no page has comments. Everything else is the theme's.
-       Re-copy from the theme, and re-apply the changes, if a theme bump touches it. */ -}}
-{{- partial "init.html" . -}}
-
+{{- /* The shell of every page: the head, both headers, the page, the footer, the button to
+       the top, the scripts. */ -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale }}">
     <head>
@@ -16,14 +12,16 @@
         {{- partial "head/link.html" . -}}
         {{- partial "head/seo.html" . -}}
     </head>
-    <body data-header-desktop="{{ .Site.Params.header.desktopMode }}" data-header-mobile="{{ .Site.Params.header.mobileMode }}">
-        {{- /* Check theme isDark before body rendering */ -}}
-        {{- $theme := .Site.Params.defaulttheme -}}
-        <script>(window.localStorage && localStorage.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('{{ $theme }}' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : '{{ $theme }}' === 'dark')) && document.body.setAttribute('theme', 'dark');</script>
+    {{- /* The two attributes are what the stylesheet hangs the headers on: fixed on a wide
+           screen, sliding away on a phone. */ -}}
+    <body data-header-desktop="fixed" data-header-mobile="auto">
+        {{- /* The Theme, before anything is drawn, so a dark page never flashes light: the
+               reader's choice (assets/js/site.js stores it), or else the system's. Reading
+               localStorage throws where a browser blocks it. */ -}}
+        <script>(() => { let theme; try { theme = localStorage.getItem('theme') } catch {} if (theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.body.setAttribute('theme', 'dark') })()</script>
 
         <div id="mask"></div>
 
-        {{- /* Body wrapper */ -}}
         <div class="wrapper">
             {{- partial "header.html" . -}}
             <main class="main">
@@ -35,8 +33,7 @@
         </div>
 
         <div id="fixed-buttons">
-            {{- /* top button */ -}}
-            <a href="#" id="back-to-top" class="fixed-button" title="{{ T `backToTop` }}">
+            <a href="#" id="back-to-top" class="fixed-button" title="{{ T "site.top" }}">
                 {{ partial "icon.html" "arrow-up" }}
             </a>
         </div>

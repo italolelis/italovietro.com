@@ -1,6 +1,6 @@
 {{- /* The home page.
 
-       Mirrors themes/LoveIt/layouts/index.html, which draws a profile block (avatar,
+       Replaced LoveIt's index.html, which drew a profile block (avatar,
        title, subtitle, social row, disclaimer) from `params.home.profile`, then the
        page's own content, then a paginated list of posts. None of that is wanted here
        (the reasons are in _home.scss and the home notes in config.toml), so this is not
@@ -30,19 +30,15 @@
        The wrapper classes are the ones the stylesheet already had (`home-content`,
        `home-intro`, `home-signpost`): the structure changed, not the look. The Plate
        is a `{{< plate >}}` in the body like any other, framed by _plate.scss, and
-       nothing here styles it. Re-read the theme's index.html if a theme bump touches
-       it. */ -}}
+       nothing here styles it. */ -}}
 {{- define "content" -}}
-    {{- $params := .Scratch.Get "params" -}}
-
     {{- $greeting := .Params.greeting -}}
     {{- if not $greeting -}}
         {{- errorf "home: %s has no `greeting` in front matter" .Path -}}
     {{- end -}}
 
-    {{- /* The body, through the same pass the theme gives any page's content, split at
-           its first heading: what is above it is the intro, the rest is the section. */ -}}
-    {{- $body := dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction | partial "function/content.html" | string -}}
+    {{- /* The body, split at its first heading: what is above it is the intro, the rest is the section. */ -}}
+    {{- $body := .Content | string -}}
     {{- $intro := index (split $body "<h2") 0 -}}
     {{- $section := strings.TrimPrefix $intro $body -}}
 

@@ -8,7 +8,7 @@ Detail split out of `AGENTS.md` so the always-loaded file stays small. Read this
 - **LoveIt theme** — git submodule at `themes/LoveIt`, currently `v0.2.11-219-gc8b65127`. Never edit it; override instead.
 - **Goldmark** markdown, **SCSS** via Hugo Pipes, **TOML** config (~570 lines, heavily commented).
 - **No npm dependencies at the site root.** The workflows run `npm ci` only if a root `package-lock.json` exists; it doesn't. The lockfile under `themes/LoveIt/` is the theme's own tooling and plays no part in building this site.
-- **No CDN.** `params.cdn.data` is deliberately empty so the theme serves the library copies it ships instead of rewriting URLs to jsDelivr.
+- **No CDN.** Everything a page loads comes from this origin; why is in `config.toml`, above `[params.social]`.
 
 ## Directory map
 
@@ -32,11 +32,11 @@ italovietro.com/
 ├── content/                     # see content map below
 ├── data/upcoming.yaml           # confirmed future appearances
 ├── data/imprint.yaml            # the Impressum's name, address and wording
-├── i18n/                        # strings for the episode layout and the speaking links, merged over the theme's
+├── i18n/                        # every string the templates print, in both languages
 ├── docs/
 │   ├── adr/                     # 7 architecture decision records
 │   └── agents/                  # agent-facing conventions (incl. this file)
-├── layouts/                     # theme overrides only
+├── layouts/                     # every template, all ours
 ├── scripts/
 │   ├── check-build.sh           # THE BUILD GATE (~670 lines)
 │   ├── compare/                 # screenshots against the last build before LoveIt came out (ADR-0007); by hand, temporary
@@ -91,18 +91,21 @@ Five routes, same order in both languages, asserted by name in the build gate:
 
 The home page routes to all five in prose — the **Signpost**, not a list of cards. That distinction is deliberate and defined in `CONTEXT.md`; a labelled route list was tried and removed because it repeated the navigation one line below it.
 
-## Layout overrides
+## Layouts
+
+Every template is here. Of LoveIt only `assets/` is mounted (`[module]` in `config.toml`), for the stylesheets, so none of its templates, strings or settings can reach a page.
 
 ```
 layouts/
 ├── _default/
 │   ├── section.html              # post archive, incl. Elsewhere rows, each an Entry
-│   └── _markup/                  # render hooks: a picture in a post (render-image), code blocks (default is ours; goat, mermaid)
-├── _default/baseof.html          # theme mirror: .Site.Language.Locale
+│   ├── single.html, single.md    # a plain page (the reading list); the raw Markdown published beside every page
+│   └── _markup/                  # render hooks: a picture, a link, a block of code
+├── _default/baseof.html          # the shell of every page
 ├── 404.html                      # what happened, and the sections as ways back in
 ├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
-├── index.rss.xml, posts/rss.xml, # theme mirrors: .Site.Language.Locale
-│   taxonomy/rss.xml
+├── index.rss.xml, posts/rss.xml  # the feeds; a tag's or a category's is Hugo's own
+├── robots.txt, sitemap.xml
 ├── apps/single.html              # the Apps page: one App panel per app
 ├── impressum/single.html         # the Impressum, three languages on one page
 ├── episodes/single.html          # episode pages
@@ -114,15 +117,16 @@ layouts/
 │   ├── entry.html                # THE Entry: every list's items, one markup (see its contract below)
 │   ├── plate.html                # a Plate: page, src, alt, role (see Plates); every page that has one
 │   ├── icon.html                 # one icon, inline, from assets/icons/ (Font Awesome Free shapes; credit in static/licenses.txt)
-│   ├── head/link.html            # LoveIt mirror: favicons, canonical, feeds, stylesheets
+│   ├── head/link.html            # icons, canonical, neighbours, feed, stylesheet
+│   ├── head/meta.html            # description, share card, app names and colours
+│   ├── neighbours.html           # the previous and next page that have a page, for the head and the foot of a post
+│   ├── paginator.html            # the archive's page numbers, once it has two pages
 │   ├── picture.html              # the <img> of a picture in a post, sized for the Measure
-│   ├── head/seo.html             # theme mirror: .Site.Language.Locale
-│   ├── header.html               # theme mirror: the menu and theme switches are buttons
+│   ├── head/seo.html             # structured data (JSON-LD), built as data
+│   ├── header.html               # both headers; header-title.html is the mark and name in each
 │   ├── language-link.html        # the link to this page in the other language, for both headers
 │   ├── footer.html               # the contact address and the legal pages, on every page
 │   ├── assets.html               # the scripts at the foot of every page
-│   ├── init.html                 # theme version + CDN/analytics scratch setup
-│   ├── internal/x.html, x_simple.html
 │   ├── rss/item.html
 │   └── plugin/
 │       └── analytics.html        # Vercel Analytics + Speed Insights
@@ -132,14 +136,13 @@ layouts/
 │   ├── upcoming.html             # future appearances from data/upcoming.yaml, as Entries
 │   ├── book.html                 # reading list Entries, through partials/entry.html
 │   ├── portrait.html             # About page headshot + downloads
-│   ├── x.html, x_simple.html, instagram.html
 ├── speaking/single.html
 └── taxonomy/term.html            # a tag page: an h1, then Entries
 ```
 
 ## The home page
 
-The home page is a layout, `layouts/index.html`, that assembles named parts (`CONTEXT.md`) from front matter, the menu and the Markdown body, in this order. It mirrors the theme's `index.html`, which drew a profile block from config; none of that is wanted here.
+The home page is a layout, `layouts/index.html`, that assembles named parts (`CONTEXT.md`) from front matter, the menu and the Markdown body, in this order. It replaced LoveIt's `index.html`, which drew a profile block from config; none of that is wanted here.
 
 | Part | Where it comes from |
 | --- | --- |
@@ -178,8 +181,8 @@ What each part is, for the two kinds of page:
 
 What a post keeps and loses was Italo's decision (#320). **Kept:** the Contents box, reading time, the share links (ADR-0005), tags, previous and next. **Gone:** the icons beside the byline and the category (and the one beside the tags), the word count, the hash of the last commit, "Read Markdown", "Back | Home", the title's flip-in animation. An Episode page keeps the share links and none of the rest of the footer.
 
-- `layouts/posts/single.html` mirrors the theme's. The Contents box is the theme's too (its script moves one list between a floating box and a collapsible one by the width of the window, and measures `#post-footer`, so both ids stay), with two changes: its entries carry **no emoji** (stripped from the box only; the heading keeps its own), and it is drawn only when the post has headings.
-- `layouts/partials/single/footer.html` mirrors the theme's: share, tags, previous and next. `single/share.html` is the share row alone, which the Episode layout calls. The buttons and which networks are on are still the theme's (`[params.page.share]`).
+- `layouts/posts/single.html` began as LoveIt's. The Contents box is the theme's too (its script moves one list between a floating box and a collapsible one by the width of the window, and measures `#post-footer`, so both ids stay), with two changes: its entries carry **no emoji** (stripped from the box only; the heading keeps its own), and it is drawn only when the post has headings.
+- `layouts/partials/single/footer.html`: share, tags, previous and next. `single/share.html` is the share row alone, which the Episode layout calls. The buttons and which networks are on are still the theme's (`[params.page.share]`).
 - Both are asserted for **every post page in both languages**. The gate finds the posts rather than listing them: a local row of the writing archive (an Elsewhere row links off the site) is a post, so a new one is covered the day it is written. The Episode pages are the `EPISODES` list. A page with the masthead needs no new assertion of its own beyond that loop.
 
 ## Plates
@@ -431,6 +434,6 @@ Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. `vercel.json` set
 
 They render **only** in production (`hugo.IsProduction`), because `/_vercel/*` exists on Vercel's edge and not in Hugo's output — on `hugo server` they would 404 into the console.
 
-**The cookie banner is off** (`params.cookieconsent.enable = false`) because both replacements are cookieless, so there is nothing left to consent to. The gate asserts the banner's CSS and JS are absent from output. If it is ever re-enabled, recover the palette settings from git history — they were tuned to fix a 2.72:1 contrast failure in the theme's default banner.
+**The cookie banner is off** because both replacements are cookieless, so there is nothing left to consent to. The gate asserts the banner's CSS and JS are absent from output. If it is ever re-enabled, recover the palette settings from git history — they were tuned to fix a 2.72:1 contrast failure in the theme's default banner.
 
 Still active: `[privacy.x] enableDNT`, `[privacy.youtube] privacyEnhanced`.

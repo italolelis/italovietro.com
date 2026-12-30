@@ -1,11 +1,6 @@
 {{- /*
     Vercel Web Analytics and Speed Insights.
 
-    This overrides the theme's partial, which only knows about Google, Fathom,
-    Plausible and Yandex. Those branches are dropped rather than carried dead:
-    none were configured, and an unused branch in an override is a thing that
-    looks maintained without being maintained.
-
     No npm package is involved. @vercel/analytics and @vercel/speed-insights are
     framework wrappers around exactly these two scripts, which Vercel serves from
     its edge at /_vercel/* for any project it hosts -- static Hugo included. The
@@ -20,7 +15,7 @@
     neither carries a data-cookieconsent attribute the way the Google tag did.
 */ -}}
 
-{{- $analytics := .Scratch.Get "analytics" | default dict -}}
+{{- $analytics := .Site.Params.analytics -}}
 
 {{- if and $analytics.enable hugo.IsProduction -}}
     {{- if $analytics.vercel.webAnalytics -}}

@@ -1,6 +1,5 @@
 {{- /*
-    A post. Mirrors themes/LoveIt/layouts/posts/single.html, which renders it
-    otherwise; what differs is the masthead and what the footer keeps.
+    A post. It began as LoveIt's; what differs is the masthead and what the footer keeps.
 
     The theme's title, subtitle and meta block are replaced by the masthead partial
     (partials/masthead.html), the one the Episode page has: a kicker, a serif headline,
@@ -14,8 +13,7 @@
                 previous and next posts (partials/single/footer.html)
 
     The raw Markdown is still published beside each post (`index.md`, from
-    `[outputs]` in config.toml), only no longer linked, so `linkToMarkdown` under
-    `[params.page]` has no visible effect on a post now.
+    `[outputs]` in config.toml), only no longer linked, on the page.
 
     The Contents box is the theme's, with two changes. Its entries carry no emoji: a
     heading is written with one, the Contents box is a list to scan, and an emoji in
@@ -30,15 +28,6 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    {{- $params := .Scratch.Get "params" -}}
-
-    {{- $toc := $params.toc -}}
-    {{- if eq $toc true -}}
-        {{- $toc = .Site.Params.page.toc | default dict -}}
-    {{- else if eq $toc false -}}
-        {{- $toc = dict "enable" false -}}
-    {{- end -}}
-
     {{- /* The Contents box lists the headings, so a post without any has none. The
            pictographs, joiners and variation selectors go, with the space beside them
            (a heading is written "🧩 Avoiding difficult discussions"). Only the box is
@@ -53,19 +42,17 @@
            in the middle is replaced by a single space. */ -}}
     {{- $emoji := `(?:\s*[\x{1F000}-\x{1FAFF}\x{2300}-\x{23FF}\x{2600}-\x{27BF}\x{2B00}-\x{2BFF}\x{FE0F}\x{200D}\x{20E3}])+\s*` -}}
     {{- $tocHTML := "" -}}
-    {{- if ne $toc.enable false -}}
-        {{- if in .TableOfContents "<li" -}}
-            {{- $tocHTML = .TableOfContents
-                | replaceRE (printf `(<a [^>]*>)%s` $emoji) "${1}"
-                | replaceRE (printf `%s(</a>)` $emoji) "${1}"
-                | replaceRE $emoji " " -}}
-        {{- end -}}
+    {{- if in .TableOfContents "<li" -}}
+        {{- $tocHTML = .TableOfContents
+            | replaceRE (printf `(<a [^>]*>)%s` $emoji) "${1}"
+            | replaceRE (printf `%s(</a>)` $emoji) "${1}"
+            | replaceRE $emoji " " -}}
     {{- end -}}
 
     {{- /* Auto TOC */ -}}
     {{- if $tocHTML -}}
         <div class="toc" id="toc-auto">
-            <h2 class="toc-title">{{ T "contents" }}</h2>
+            <h2 class="toc-title">{{ T "post.contents" }}</h2>
             <div class="toc-content" id="toc-content-auto"></div>
         </div>
     {{- end -}}
@@ -85,24 +72,21 @@
         {{- if $tocHTML -}}
             <div class="details toc" id="toc-static">
                 <button type="button" class="details-summary toc-title" aria-expanded="false" aria-controls="toc-content-static">
-                    <span>{{ T "contents" }}</span>
+                    <span>{{ T "post.contents" }}</span>
                     <span>{{ partial "icon.html" (dict "name" "angle-right" "class" "details-icon" "snug" true) }}</span>
                 </button>
                 <div class="details-content toc-content" id="toc-content-static">
-                    {{- dict "Content" $tocHTML "Ruby" $params.ruby "Fraction" $params.fraction | partial "function/content.html" | safeHTML -}}
+                    {{- $tocHTML | safeHTML -}}
                 </div>
             </div>
         {{- end -}}
 
         {{- /* Content */ -}}
         <div class="content" id="content"{{ with .Params.textlang }} lang="{{ . }}"{{ end }}>
-            {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction | partial "function/content.html" | safeHTML -}}
+            {{- .Content -}}
         </div>
 
         {{- /* Footer */ -}}
         {{- partial "single/footer.html" . -}}
-
-        {{- /* Comment */ -}}
-        {{- partial "comment.html" . -}}
     </article>
 {{- end -}}

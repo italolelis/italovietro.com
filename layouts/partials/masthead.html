@@ -91,7 +91,7 @@
         <span class="masthead__line">
             {{- /* The byline goes to the About page: someone arriving from a search is
                    asking who this is, and that is the page that answers. */ -}}
-            {{- $author := .Params.author | default .Site.Params.Author.name | default (T "author") | htmlEscape -}}
+            {{- $author := .Params.author | default .Site.Params.Author.name | htmlEscape -}}
             {{- with .Site.GetPage "/about" }}{{ $author = printf `<a href="%s" rel="author">%s</a>` .RelPermalink $author }}{{ end -}}
             {{ T "masthead.by" $author | safeHTML }}<span class="masthead__sep" aria-hidden="true">·</span>
             {{- /* Written out, with the day machine-readable beside it. */ -}}

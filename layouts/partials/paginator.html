@@ -1,0 +1,11 @@
+{{- /* The pages of the writing archive, once there is more than one. */ -}}
+{{- $current := .Paginator -}}
+{{- if gt $current.TotalPages 1 -}}
+    <ul class="pagination">
+        {{- range $current.Pagers -}}
+            <li class="page-item{{ if eq . $current }} active{{ end }}">
+                <span class="page-link"><a href="{{ .URL }}"{{ if eq . $current }} aria-current="page"{{ end }}>{{ .PageNumber }}</a></span>
+            </li>
+        {{- end -}}
+    </ul>
+{{- end -}}

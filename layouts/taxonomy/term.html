@@ -1,8 +1,6 @@
 {{- define "title" }}{{ .Title }} - {{ .Site.Title }}{{ end -}}
 
 {{- define "content" -}}
-    {{- $params := .Scratch.Get "params" -}}
-
     <div class="page archive">
         {{- /* Title. An h1, as the archive's is (layouts/_default/section.html): the
                theme had an h2 here and so no h1 on the page at all. */ -}}
@@ -11,7 +9,7 @@
         </h1>
 
         {{- /* Subtitle */ -}}
-        {{- with $params.subtitle -}}
+        {{- with .Params.subtitle -}}
             <h2 class="single-subtitle">{{ . }}</h2>
         {{- end -}}
 
