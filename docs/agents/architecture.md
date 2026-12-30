@@ -33,11 +33,12 @@ italovietro.com/
 ├── data/imprint.yaml            # the Impressum's name, address and wording
 ├── i18n/                        # strings for the episode layout and the speaking links, merged over the theme's
 ├── docs/
-│   ├── adr/                     # 6 architecture decision records
+│   ├── adr/                     # 7 architecture decision records
 │   └── agents/                  # agent-facing conventions (incl. this file)
 ├── layouts/                     # theme overrides only
 ├── scripts/
 │   ├── check-build.sh           # THE BUILD GATE (~670 lines)
+│   ├── compare/                 # screenshots against the last build before LoveIt came out (ADR-0007); by hand, temporary
 │   └── watercolour/             # paints the Plates, one script each, each naming its own DEST; not run in CI
 ├── static/                      # favicons, manifest, og-card.jpg
 ├── themes/LoveIt/               # submodule — do not edit
@@ -74,8 +75,6 @@ Page bundles, one file per language. **The directory name is not the URL** — `
 The **speaker kit** lives in `content/speaker-kit/` with `type: speaking` and `layout: kit`, so it renders through `layouts/speaking/kit.html`, and sets its URL with `url:`, which Hugo does not prefix with the language: the Portuguese file writes `/pt-br/palestras/kit/` in full. See *Speaker kit* under *Shortcode contracts*.
 
 Old paths are preserved as `aliases` (`/talks/` → `/speaking/`, `/my-reading-list/` → `/recommended-reading/`). Keep them when renaming; they are live inbound links.
-
-`content/tags/*/_index.{fr,zh-cn}.md` are leftover theme samples in languages this site doesn't build. Harmless; ignore.
 
 ## Navigation
 
