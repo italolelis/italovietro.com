@@ -1,6 +1,4 @@
-{{- /* Mirrors themes/LoveIt/layouts/index.rss.xml with one change: `.Site.LanguageCode`, deprecated
-       in Hugo 0.158, is `.Site.Language.Locale`. Everything else is the theme's.
-       Re-copy from the theme, and re-apply the change, if a theme bump touches it. */ -}}
+{{- /* The site's feed: the posts, newest first. */ -}}
 <rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
     <channel>
         <title>
@@ -40,7 +38,7 @@
             {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
         {{ end }}
         {{- range where .Site.RegularPages "Type" "posts" | first (.Site.Params.home.rss | default 10) -}}
-            {{- dict "Page" . "Site" .Site | partial "rss/item.html" -}}
+            {{- partial "rss/item.html" . -}}
         {{- end -}}
     </channel>
 </rss>

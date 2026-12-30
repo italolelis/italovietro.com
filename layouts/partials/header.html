@@ -1,37 +1,7 @@
 {{- /* Desktop header */ -}}
 <header class="desktop" id="header-desktop">
     <div class="header-wrapper">
-        <div class="header-title">
-            <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
-                {{- with .Site.Params.header.title -}}
-                    {{- /* Inlined rather than served through <img>, so the mark can take the
-                           site accent per theme. It cannot do that as a file: the light accent
-                           measures 2.02:1 on the light header and the dark accent 3.02:1 on the
-                           dark one, so no single colour matches the site in both. Inline, CSS
-                           picks #b45309 or #f59e0b and both clear 3:1. See docs/adr/0003. */ -}}
-                    {{- with .logo -}}
-                        {{- with resources.Get . -}}
-                            <span class="logo logo-mark">{{ .Content | safeHTML }}</span>
-                        {{- end -}}
-                    {{- end -}}
-                    {{- with .pre -}}
-                        <span class="header-title-pre">{{ . | safeHTML }}</span>
-                    {{- end -}}
-                    {{- if .typeit -}}
-                        {{- $id := dict "Content" .name "Scratch" $.Scratch | partial "function/id.html" -}}
-                        <span id="{{ $id }}" class="typeit"></span>
-                        {{- dict $id (slice $id) | dict "typeitMap" | merge ($.Scratch.Get "this") | $.Scratch.Set "this" -}}
-                    {{- else -}}
-                        {{- .name -}}
-                    {{- end -}}
-                    {{- with .post -}}
-                        <span class="header-title-post">{{ . | safeHTML }}</span>
-                    {{- end -}}
-                {{- else -}}
-                    {{- .Site.Title -}}
-                {{- end -}}
-            </a>
-        </div>
+        {{- partial "header-title.html" . -}}
         <div class="menu">
             <div class="menu-inner">
                 {{- range .Site.Menus.main -}}
@@ -39,15 +9,13 @@
                     {{- with .Page -}}
                         {{- $url = .RelPermalink -}}
                     {{- end -}}
-                    <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
-                        {{- .Pre | safeHTML }} {{ .Name }} {{ .Post | safeHTML -}}
+                    <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}">
+                         {{ .Name }} 
                     </a>
                 {{- end -}}
-                {{- if .Site.Menus.main -}}
-                    <span class="menu-item delimiter"></span>
-                {{- end -}}
+                <span class="menu-item delimiter"></span>
 
-                <button type="button" class="menu-item theme-switch" title="{{ T "switchTheme" }}" aria-label="{{ T "switchTheme" }}">
+                <button type="button" class="menu-item theme-switch" title="{{ T "site.switchTheme" }}" aria-label="{{ T "site.switchTheme" }}">
                     {{ partial "icon.html" "theme" }}
                 </button>
                 {{- partial "language-link.html" (dict "page" . "full" false) -}}
@@ -60,42 +28,16 @@
 <header class="mobile" id="header-mobile">
     <div class="header-container">
         <div class="header-wrapper">
-            <div class="header-title">
-                <a href="{{ .Site.Home.RelPermalink }}" title="{{ .Site.Title }}">
-                    {{- with .Site.Params.header.title -}}
-                        {{- with .logo -}}
-                            {{- with resources.Get . -}}
-                                <span class="logo logo-mark">{{ .Content | safeHTML }}</span>
-                            {{- end -}}
-                        {{- end -}}
-                        {{- with .pre -}}
-                            <span class="header-title-pre">{{ . | safeHTML }}</span>
-                        {{- end -}}
-                        {{- if .typeit -}}
-                            {{- $id := dict "Content" .name "Scratch" $.Scratch | partial "function/id.html" -}}
-                            <span id="{{ $id }}" class="typeit"></span>
-                            {{- dict $id (slice $id) | dict "typeitMap" | merge ($.Scratch.Get "this") | $.Scratch.Set "this" -}}
-                        {{- else -}}
-                            {{- .name -}}
-                        {{- end -}}
-                        {{- with .post -}}
-                            <span class="header-title-post">{{ . | safeHTML }}</span>
-                        {{- end -}}
-                    {{- else -}}
-                        {{- .Site.Title -}}
-                    {{- end -}}
-                </a>
-            </div>
+            {{- partial "header-title.html" . -}}
             {{- /* A button. The theme's was a <div> with a click handler: no name, no role
                    and no tab stop, so on a phone-width screen the navigation could not be
                    opened from a keyboard or found by a screen reader. assets/js/site.js
-                   keeps aria-expanded true to the class the theme toggles. */ -}}
+                   keeps aria-expanded true to the menu's class. */ -}}
             <button type="button" class="menu-toggle" id="menu-toggle-mobile" aria-label="{{ T "site.menu" }}" aria-expanded="false" aria-controls="menu-mobile">
                 <span></span><span></span><span></span>
             </button>
         </div>
         <div class="menu" id="menu-mobile">
-            {{- $currentPage := . -}}
             {{- range .Site.Menus.main -}}
                 {{- $url := .URL | relLangURL -}}
                 {{- with .Page -}}
@@ -105,11 +47,11 @@
                        mobile menu marked nothing, so on a phone -- where the menu
                        is a list you have opened deliberately -- there was no sign
                        of which section you were already in. */ -}}
-                <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}" title="{{ .Title }}"{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
-                    {{- .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML -}}
+                <a class="menu-item{{ if $.IsMenuCurrent `main` . | or ($.HasMenuCurrent `main` .) | or (eq $.RelPermalink $url) }} active{{ end }}" href="{{ $url }}">
+                    {{- .Name -}}
                 </a>
             {{- end -}}
-            <button type="button" class="menu-item theme-switch" title="{{ T "switchTheme" }}" aria-label="{{ T "switchTheme" }}">
+            <button type="button" class="menu-item theme-switch" title="{{ T "site.switchTheme" }}" aria-label="{{ T "site.switchTheme" }}">
                 {{ partial "icon.html" "theme" }}
             </button>
             {{- partial "language-link.html" (dict "page" . "full" true) -}}

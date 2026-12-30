@@ -150,3 +150,20 @@ other = "Início"
 other = "Página não encontrada"
 ["site.notFoundText"]
 other = "Não há nada neste endereço. Ele pode ter mudado, ou o link pode estar errado. Estes são os caminhos de volta:"
+
+# Words that came from LoveIt: the controls on every page, the Contents box, and the
+# pages of tags and categories.
+["site.switchTheme"]
+other = "Trocar tema"
+["site.top"]
+other = "Voltar ao topo"
+["post.contents"]
+other = "Conteúdos"
+["taxonomy.all"]
+other = "{{ . }}"
+["taxonomy.more"]
+other = "Mais"
+["taxonomy.tags"]
+other = "Tags"
+["taxonomy.categories"]
+other = "Categorias"

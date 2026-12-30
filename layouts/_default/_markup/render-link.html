@@ -1,0 +1,9 @@
+{{- /* A link in Markdown. A file beside the page resolves to its address; a link to another
+       site opens in a new tab. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- if and (not $url.Host) $url.Path -}}
+    {{- with .Page.Resources.Get $url.Path }}{{ $href = .RelPermalink }}{{ end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $url.Host }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}

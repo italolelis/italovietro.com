@@ -1,0 +1,14 @@
+{{- /* What a page says about itself: its description, the card shown where it is shared (Hugo's
+       own templates, from `images` and the front matter), and the colours of a browser's
+       chrome. */ -}}
+{{- $app := .Site.Params.app -}}
+<meta name="Description" content="{{ .Params.description | default .Site.Params.description }}">
+
+{{- partial "opengraph.html" . -}}
+{{- partial "twitter_cards.html" . -}}
+
+<meta name="application-name" content="{{ $app.title }}">
+<meta name="apple-mobile-web-app-title" content="{{ $app.title }}">
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="{{ $app.themeColor }}">
+<meta name="msapplication-TileColor" content="{{ $app.tileColor }}">

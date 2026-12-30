@@ -1,7 +1,7 @@
-{{- /* The index of tags and the index of categories. Mirrors
-       themes/LoveIt/layouts/taxonomy/terms.html, with the icon inline (partials/icon.html). */ -}}
+{{- /* The index of tags and the index of categories. It began as
+       LoveIt's. */ -}}
 {{- define "title" -}}
-    {{- .Params.Title | default (T .Data.Plural) | default .Data.Plural | dict "Some" | T "allSome" }} - {{ .Site.Title -}}
+    {{- T "taxonomy.all" (T (printf "taxonomy.%s" .Data.Plural)) }} - {{ .Site.Title -}}
 {{- end -}}
 
 {{- define "content" -}}
@@ -12,7 +12,7 @@
     <div class="page archive">
         {{- /* Title */ -}}
         <h2 class="single-title title-arrives">
-            {{- .Params.Title | default (T $taxonomies) | default $taxonomies | dict "Some" | T "allSome" -}}
+            {{- T "taxonomy.all" (T (printf "taxonomy.%s" $taxonomies)) -}}
         </h2>
 
         {{- /* Categories Page */ -}}
@@ -38,7 +38,7 @@
                             {{- end -}}
                             {{- if gt (len $pages) 5 -}}
                                 <span class="more-post">
-                                    <a href="{{ .RelPermalink }}" class="more-single-link">{{ T "more" }} >></a>
+                                    <a href="{{ .RelPermalink }}" class="more-single-link">{{ T "taxonomy.more" }} >></a>
                                 </span>
                             {{- end -}}
                         </div>

@@ -155,3 +155,20 @@ other = "Home"
 other = "Page not found"
 ["site.notFoundText"]
 other = "There is nothing at this address. It may have moved, or the link may be wrong. These are the ways back in:"
+
+# Words that came from LoveIt: the controls on every page, the Contents box, and the
+# pages of tags and categories.
+["site.switchTheme"]
+other = "Switch Theme"
+["site.top"]
+other = "Back to Top"
+["post.contents"]
+other = "Contents"
+["taxonomy.all"]
+other = "All {{ . }}"
+["taxonomy.more"]
+other = "More"
+["taxonomy.tags"]
+other = "Tags"
+["taxonomy.categories"]
+other = "Categories"

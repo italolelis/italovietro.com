@@ -1,7 +1,7 @@
 {{- /*
-    Overrides the theme's footer to carry the social links.
+    The social links, the legal pages and the copyright line.
 
-    They used to be an icon row on the home page, directly under the tagline --
+    The links used to be an icon row on the home page, directly under the tagline --
     the first interactive thing a visitor met, before anything the site is
     actually about. The survey in .planning/research/minimal-personal-site-patterns.md
     counted iconised social rows on 1 of 14 comparable sites; 7 of 14 have no
@@ -12,92 +12,62 @@
     someone who wants to find you elsewhere will look for them, and out of the way
     of someone who does not.
 
-    URLs are built from the same [params.social] values the theme's icon partial
-    reads, so there is one place to change a handle.
+    URLs are built from [params.social], so there is one place to change a handle.
 */ -}}
-{{- if ne .Site.Params.footer.enable false -}}
-    <footer class="footer">
-        <div class="footer-container">
-            {{- /* Custom Content */ -}}
-            {{- with .Site.Params.footer.custom -}}
-                <div class="footer-line">
-                    {{- safeHTML . -}}
-                </div>
-            {{- end -}}
-
-            {{- /* Elsewhere */ -}}
-            {{- $social := .Site.Params.social | default dict -}}
-            {{- $links := slice -}}
-            {{- with $social.GitHub -}}
-                {{- $links = $links | append (printf `<a href="https://github.com/%v" target="_blank" rel="noopener noreferrer me">GitHub</a>` .) -}}
-            {{- end -}}
-            {{- with $social.Linkedin -}}
-                {{- $links = $links | append (printf `<a href="https://linkedin.com/in/%v" target="_blank" rel="noopener noreferrer me">LinkedIn</a>` .) -}}
-            {{- end -}}
-            {{- /* The only way to reach him from this site. It sat in
-                   [params.author] email and rendered on no page, while /about/
-                   offered a headshot "for event organisers" and the speaking page
-                   listed eight appearances -- an organiser who wanted to book him
-                   had nowhere to go. */ -}}
-            {{- with .Site.Params.author.email -}}
-                {{- $links = $links | append (printf `<a href="mailto:%v">Email</a>` .) -}}
-            {{- end -}}
-            {{- if $social.RSS -}}
-                {{- $links = $links | append (printf `<a href="%v" target="_blank" rel="noopener noreferrer">RSS</a>` ("index.xml" | relLangURL)) -}}
-            {{- end -}}
-            {{- with $links -}}
-                <div class="footer-line footer-social">
-                    {{- delimit . " · " | safeHTML -}}
-                </div>
-            {{- end -}}
-
-            {{- /* Legal pages, on a line of their own under the ways to reach him: a
-                   different kind of link, and the row above is already four. Looked up by
-                   page, so each language gets its own path and label, and a page that
-                   does not exist prints nothing. */ -}}
-            {{- $legal := slice -}}
-            {{- range slice "/impressum" "/privacy" -}}
-                {{- with site.GetPage . -}}
-                    {{- $legal = $legal | append (printf `<a href="%v">%v</a>` .RelPermalink .Title) -}}
-                {{- end -}}
-            {{- end -}}
-            {{- with $legal -}}
-                <div class="footer-line footer-social footer-legal">
-                    {{- delimit . " · " | safeHTML -}}
-                </div>
-            {{- end -}}
-
-            <div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork">
-                {{- /* Copyright year */ -}}
-                {{- if ne .Site.Params.footer.copyright false -}}
-                    {{- /* The character, not the theme's icon: an icon hidden from a
-                           screen reader left the line reading "2021 - 2026". */ -}}
-                    &copy;&nbsp;
-                    {{- with .Site.Params.footer.since -}}
-                        <span itemprop="copyrightYear">
-                            {{- if lt . now.Year }}{{ . }}&ndash;{{ end }}{{ now.Year -}}
-                        </span>
-                    {{- else -}}
-                        <span itemprop="copyrightYear">{{ now.Year }}</span>
-                    {{- end -}}
-                {{- end -}}
-
-                {{- /* Author */ -}}
-                {{- if ne .Site.Params.footer.author false -}}
-                    <span class="author" itemprop="copyrightHolder">&nbsp;<a href="{{ $.Site.Params.Author.link | default .Site.Home.RelPermalink }}" target="_blank">{{ .Site.Params.Author.name }}</a></span>
-                {{- end -}}
-
-                {{- /* License */ -}}
-                {{- with .Site.Params.footer.license -}}
-                    &nbsp;|&nbsp;<span class="license">{{ . | safeHTML }}</span>
-                {{- end -}}
-
-                {{- /* ICP */ -}}
-                {{- with .Site.Params.footer.icp -}}
-                    <span class="icp-splitter">&nbsp;|&nbsp;</span><br class="icp-br"/>
-                    <span class="icp">{{ . | safeHTML }}</span>
-                {{- end -}}
+<footer class="footer">
+    <div class="footer-container">
+        {{- /* Elsewhere */ -}}
+        {{- $social := .Site.Params.social | default dict -}}
+        {{- $links := slice -}}
+        {{- with $social.GitHub -}}
+            {{- $links = $links | append (printf `<a href="https://github.com/%v" target="_blank" rel="noopener noreferrer me">GitHub</a>` .) -}}
+        {{- end -}}
+        {{- with $social.Linkedin -}}
+            {{- $links = $links | append (printf `<a href="https://linkedin.com/in/%v" target="_blank" rel="noopener noreferrer me">LinkedIn</a>` .) -}}
+        {{- end -}}
+        {{- /* The only way to reach him from this site. It sat in
+               [params.author] email and rendered on no page, while /about/
+               offered a headshot "for event organisers" and the speaking page
+               listed eight appearances -- an organiser who wanted to book him
+               had nowhere to go. */ -}}
+        {{- with .Site.Params.author.email -}}
+            {{- $links = $links | append (printf `<a href="mailto:%v">Email</a>` .) -}}
+        {{- end -}}
+        {{- if $social.RSS -}}
+            {{- $links = $links | append (printf `<a href="%v" target="_blank" rel="noopener noreferrer">RSS</a>` ("index.xml" | relLangURL)) -}}
+        {{- end -}}
+        {{- with $links -}}
+            <div class="footer-line footer-social">
+                {{- delimit . " · " | safeHTML -}}
             </div>
+        {{- end -}}
+
+        {{- /* Legal pages, on a line of their own under the ways to reach him: a
+               different kind of link, and the row above is already four. Looked up by
+               page, so each language gets its own path and label, and a page that
+               does not exist prints nothing. */ -}}
+        {{- $legal := slice -}}
+        {{- range slice "/impressum" "/privacy" -}}
+            {{- with site.GetPage . -}}
+                {{- $legal = $legal | append (printf `<a href="%v">%v</a>` .RelPermalink .Title) -}}
+            {{- end -}}
+        {{- end -}}
+        {{- with $legal -}}
+            <div class="footer-line footer-social footer-legal">
+                {{- delimit . " · " | safeHTML -}}
+            </div>
+        {{- end -}}
+
+        <div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork">
+            {{- /* The character, not an icon: an icon hidden from a screen reader left
+                   the line reading "2021 - 2026". */ -}}
+            &copy;&nbsp;
+            {{- with .Site.Params.footer.since -}}
+                <span itemprop="copyrightYear">
+                    {{- . }}&ndash;{{ now.Year -}}
+                </span>
+            {{- end -}}
+            <span class="author" itemprop="copyrightHolder">&nbsp;<a href="{{ .Site.Home.RelPermalink }}" target="_blank">{{ .Site.Params.author.name }}</a></span>
         </div>
-    </footer>
-{{- end -}}
+    </div>
+</footer>

@@ -1,10 +1,10 @@
 {{- define "title" }}
-    {{- .Title | default (T .Section) | default .Section }} - {{ .Site.Title -}}
+    {{- .Title }} - {{ .Site.Title -}}
 {{- end -}}
 
 {{- define "content" -}}
     {{- /*
-        Overrides the theme's section template.
+        The writing archive. It replaced LoveIt's section template.
 
         The theme rendered a bare list: a right-aligned "All Posts" heading, then
         year groups of link + numeric date and nothing else. Every post already
@@ -30,7 +30,7 @@
                arrives the same way. The reduced-motion guard in _interactions.scss
                suppresses it for anyone who asks. */ -}}
         <h1 class="single-title title-arrives">
-            {{- .Title | default (T .Section) | default .Section | emojify -}}
+            {{- .Title | emojify -}}
         </h1>
 
         {{- with .Content -}}
@@ -52,11 +52,7 @@
             bilingual site is the whole game.
         */ -}}
         {{- $pages := .Pages.GroupByDate "2006" -}}
-        {{- with .Site.Params.section.paginate | default .Site.Params.paginate -}}
-            {{- $pages = $.Paginate $pages . -}}
-        {{- else -}}
-            {{- $pages = .Paginate $pages -}}
-        {{- end -}}
+        {{- $pages = .Paginate $pages .Site.Params.section.paginate -}}
         {{- range $pages.PageGroups -}}
             <h2 class="group-title">{{ .Key }}</h2>
             {{- range .Pages -}}
