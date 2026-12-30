@@ -536,10 +536,23 @@ matches "$PT_HOME" '<figure class="plate plate--[a-z]+">.*</figure>(</section>|<
 # raw HTML these sentences used to sit in, so the needles are written curled (`&rsquo;`).
 text_has "$EN_HOME" 'I&rsquo;m VP of Engineering at Parloa, where we&rsquo;re figuring out how to make AI conversations actually work reliably at scale. The kind of problem where &ldquo;move fast and break things&rdquo; doesn&rsquo;t fly. I&rsquo;ve been in tech for 18+ years. Started fixing computers in João Pessoa, Brazil, eventually moved into software, and made my way across Europe building teams and systems.' 'the en intro, word for word'
 text_has "$PT_HOME" 'Sou VP of Engineering na Parloa, onde a gente tá descobrindo como fazer conversas com IA funcionarem de verdade em escala. O tipo de problema onde &ldquo;move fast and break things&rdquo; não cola. Estou na área de tecnologia há 18+ anos. Comecei consertando computadores em João Pessoa, migrei para software, e fui fazendo meu caminho pela Europa construindo times e sistemas.' 'the pt-br intro, word for word'
-text_has "$EN_HOME" 'I write from time to time, and those thoughts end up in writing. I read a good deal more than I write, and the books that stuck are in reading. I also like talking about what I have had to figure out the hard way, which is speaking. I also make a few apps of my own, and those live in apps. If you want the longer version of all this, it is in about.' 'the en Signpost, word for word'
-text_has "$PT_HOME" 'Escrevo de vez em quando, e esses textos acabam em artigos. Leio bem mais do que escrevo, e os livros que ficaram estão em leituras. Também gosto de falar sobre o que tive que descobrir na marra, e isso está em palestras. Também faço alguns mobile apps. Você pode encontrá-los em apps. Se quiser a versão mais longa de tudo isso, está em sobre.' 'the pt-br Signpost, word for word'
+text_has "$EN_HOME" 'I write from time to time, and those thoughts end up in writing. I read a good deal more than I write, and the books that stuck are in reading. I also like talking about what I have had to figure out the hard way, which is speaking. I’m also making an app of my own, and it lives in apps. If you want the longer version of all this, it is in about.' 'the en Signpost, word for word'
+text_has "$PT_HOME" 'Escrevo de vez em quando, e esses textos acabam em artigos. Leio bem mais do que escrevo, e os livros que ficaram estão em leituras. Também gosto de falar sobre o que tive que descobrir na marra, e isso está em palestras. Também estou fazendo um app meu, e ele está em apps. Se quiser a versão mais longa de tudo isso, está em sobre.' 'the pt-br Signpost, word for word'
 text_has "$EN_HOME" 'When I&rsquo;m not thinking about distributed systems, you&rsquo;ll find me managing my homelab (Kubernetes clusters, self-hosted everything), brewing coffee with an amount of precision that my family finds unreasonable, strategizing over D&amp;D campaigns, and being a dedicated dad and husband. The homelab is where I experiment. The coffee is where I focus. The D&amp;D is where I accept that even the best-laid plans fall apart.' 'the en Beyond the Code paragraph, word for word'
 text_has "$PT_HOME" 'Quando não estou pensando em sistemas distribuídos, você me encontra gerenciando meu homelab (clusters Kubernetes, self-hosting de tudo), preparando café com uma precisão que minha família acha excessiva, bolando estratégias em campanhas de D&amp;D e sendo pai dedicado e marido presente. O homelab é onde eu experimento. O café é onde eu foco. O D&amp;D é onde eu aceito que até os melhores planos desmoronam.' 'the pt-br Além do Código paragraph, word for word'
+# The Invitation: how to book him to speak, with the address in the page's own column. It
+# was only in the footer, on the first page an organiser lands on (ADR-0005). Its own
+# paragraph, before the first section, so it is above the fold and not in the Signpost.
+for f in "$EN_HOME" "$PT_HOME"; do
+    in_order "$f" 'class=home-signpost>.*<p class=home-invitation>.*href=mailto:me@italovietro.com.*kit/[ >].*<section class=home-beyond>' "the invitation to book a talk comes before the first section (${f#"$PUBLIC"/})"
+done
+rule_lacks '(.* )?\.home-(intro|signpost|invitation)( p)?' 'font-size' 'the home page is set in one size of prose'
+# About ends on the same way in.
+for f in "$EN_ABOUT" "$PT_ABOUT"; do
+    in_order "$f" '<hr>.*href=mailto:me@italovietro.com.*speaking|<hr>.*href=mailto:me@italovietro.com.*palestras' "About ends on how to book him (${f#"$PUBLIC"/})"
+done
+rule_sets '\.single \.content figure\.portrait img\.portrait__img' 'margin:0' 'the portrait is on the left edge, over the rule of the theme that centres a figure (ADR-0004)'
+
 # The Signpost's links are the menu's: the set of hrefs inside the sentence is exactly
 # the set in the navigation, in each language. Typing a URL into the sentence, or a menu
 # entry that the sentence forgets, makes the two sets differ. Compared as sets, so the
@@ -702,6 +715,15 @@ contains "$PUBLIC/posts/index.xml" 'parloa.com/labs' 'the feed sends a link post
 # whole job: a reader who sees a gap between 2019 and 2024 can read it as a gap
 # without being told to. The assertions below keep it from creeping back in.
 echo 'Speaking page separates talks from podcasts'
+# The groups run newest first, by the newest Entry in each: what is recent outranks what
+# is old (ADR-0005). It opened on 2025, 2025, 2024 and 2019, with 2026 a screen below.
+# When a group gets a newer Entry than the ones above it, move the group and this line.
+in_order "$EN_SPEAKING" '>Podcast Appearances<.*Roundtables<.*>Conference Talks<.*>The Critical Channel<' 'en groups are in order of their newest entry'
+in_order "$PT_SPEAKING" '>Participações em Podcasts<.*>Painéis e Mesas Redondas<.*>Palestras<.*>The Critical Channel<' 'and so are the pt-br ones'
+rule_sets '\.single \.featured-image--stage img' 'aspect-ratio:5 / 2' 'the stage photo is cropped by ratio: a fixed height cut the top off his head'
+rule_sets '\.featured-image img' 'max-height:200px' 'and only there: the picture on a post keeps its strip'
+contains "$EN_SPEAKING" 'alt="Italo Vietro on stage' 'and its alt text says what it shows'
+contains "$PT_SPEAKING" 'alt="Italo Vietro no palco' 'in both languages'
 contains "$EN_SPEAKING" 'Conference Talks' 'en talks have their own heading'
 contains "$EN_SPEAKING" 'Podcast Appearances' 'en podcast appearances have their own heading'
 contains "$PT_SPEAKING" '>Palestras<' 'pt-br talks have their own heading'
@@ -922,9 +944,9 @@ for page in "${MASTHEAD_POSTS[@]}" "${MASTHEAD_EPISODES[@]}"; do
     # The dek is optional, since a post whose description only repeats its opening
     # paragraph has none (see the dek assertions below), so the order is checked for the
     # parts every page has, and again with the dek in it on a page that has one.
-    in_order "$page" 'class=masthead>.*class=masthead__kicker>.*<h1 class="single-title masthead__title">.*class=masthead__meta>' "$name: a kicker, the headline and the meta line, in that order"
+    in_order "$page" 'class=masthead>.*class=masthead__kicker>.*<h1 class="single-title masthead__title"( lang=en)?>.*class=masthead__meta>' "$name: a kicker, the headline and the meta line, in that order"
     if grep -q 'class=masthead__dek>' "$page"; then
-        in_order "$page" '<h1 class="single-title masthead__title">.*class=masthead__dek>.*class=masthead__meta>' "$name: and the dek, when there is one, sits between the headline and the meta line"
+        in_order "$page" '<h1 class="single-title masthead__title"( lang=en)?>.*class=masthead__dek>.*class=masthead__meta>' "$name: and the dek, when there is one, sits between the headline and the meta line"
     fi
     occurs "$page" 'class=masthead>' 1 "$name: one masthead"
     occurs "$page" '<h1' 1 "$name: and one h1, which is the headline"
@@ -973,6 +995,8 @@ every_date() {
 echo 'Entry dates, in the language of the page'
 every_date "$EN_ARCHIVE" '^(.* · )?('"$MONTHS_EN"') [0-9]{1,2}$' 'the archive writes the month and day out in English'
 every_date "$PT_ARCHIVE" '^(.* · )?[0-9]{1,2} de ('"$MONTHS_PT"')$' 'and in Portuguese, day first, with Portuguese month names'
+every_date "$EN_SPEAKING" '^(('"$MONTHS_EN"') )?[0-9]{4}(–[0-9]{4})?$' 'the speaking page writes a month in English'
+every_date "$PT_SPEAKING" '^(('"$MONTHS_PT"') de )?[0-9]{4}(–[0-9]{4})?$' 'and in Portuguese: it said "August 2026" under a Portuguese heading'
 for page in "$PUBLIC"/tags/*/index.html; do
     every_date "$page" '^(.* · )?('"$MONTHS_EN"') [0-9]{1,2}, [0-9]{4}$' "${page#"$PUBLIC"/}: a tag page writes the date out with its year, not as an ISO date"
 done
@@ -1022,6 +1046,16 @@ for page in "${MASTHEAD_POSTS[@]}"; do
         bad "$name: cannot find its source ($source_md) to check Updated against"
     fi
 done
+# The posts here were never translated. On a Portuguese page that is said before the
+# text, and the text carries `lang`, or a screen reader reads English as Portuguese.
+for page in "${MASTHEAD_POSTS[@]}"; do
+    name=${page#"$PUBLIC"/}; name=${name%/index.html}
+    case $name in
+        pt-br/*)
+            in_order "$page" 'class=masthead__meta>.*Em inglês.*<div class=content id=content lang=en>' "$name: says it is in English, and marks its text so" ;;
+        *) absent_from "$page" 'In English' "$name: an English page does not announce its language" ;;
+    esac
+done
 # A new post starts from the archetype, and the masthead reads three things from front
 # matter that the archetype once left out: `lastmod` (without one a post says nothing
 # about being updated, which is right, but nobody learns to bump it), `description` (the
@@ -1031,17 +1065,16 @@ for key in 'lastmod:' 'description:' 'categories:'; do
     contains "$(dirname "$0")/../archetypes/default.md" "$key" "the new-post archetype carries $key, as AGENTS.md's front matter does"
 done
 # The dek is the post's description, or its own `subtitle` where it has one.
-in_order "$PUBLIC/do-job-titles-matter/index.html" 'class=masthead__dek>I like to reflect on titles from time to time' 'the dek of a post is its description'
+in_order "$PUBLIC/do-job-titles-matter/index.html" 'class=masthead__dek>Not a symbol of authority, but a sign of experience' 'the dek of a post is its subtitle, where it has one'
 # Fixed text, not a character class: GNU grep on the CI runner rejects a range of
 # accented letters like [A-ZÀ-Ú] ("Invalid collation character") that macOS grep
-# accepts. The post was never translated, so its pt-br description is the English one.
-in_order "$PUBLIC/pt-br/do-job-titles-matter/index.html" 'class=masthead__dek>I like to reflect on titles from time to time' 'and in pt-br too'
+# accepts. The post was never translated, so its pt-br dek is the English one.
+in_order "$PUBLIC/pt-br/do-job-titles-matter/index.html" 'class=masthead__dek lang=en>Not a symbol of authority, but a sign of experience' 'and in pt-br too, marked as English'
 # The dek is not the first paragraph said twice. Four posts (Italo's, so their
 # descriptions are not ours to rewrite) have a `description` that is word for word
 # their opening paragraph, and the dek printed it straight above the same sentence. The
 # partial leaves the dek out when the description equals the opening paragraph or is the
-# start of it; one that only overlaps ("do-job-titles-matter" opens its description with a
-# sentence its body does not) is a different thing, and keeps its dek.
+# start of it; one that only overlaps ("cto-reading-list-1") is a different thing, and keeps its dek.
 for slug in 5-ways-to-keep-coding-being-an-engineering-manager cto-reading-list-2 cto-reading-list-3 how-do-we-manage-our-github-organization-at-lyko; do
     absent_from "$PUBLIC/$slug/index.html" 'class=masthead__dek' "$slug: no dek, its description is the opening paragraph"
     absent_from "$PUBLIC/pt-br/$slug/index.html" 'class=masthead__dek' "pt-br/$slug: nor in pt-br"
@@ -1199,6 +1232,9 @@ rule_lacks '\.single \.content h2' 'color:var\(--accent' 'section headings stay 
 # Line and Weibo were theme defaults, not choices, and neither is plausible for a
 # readership reading in English and Portuguese.
 echo 'Share buttons'
+contains "$EN_POST" 'data-sharer=linkedin' 'LinkedIn is offered: it is where organisers and peers pass a link on'
+nowhere 'href="https://t.me/' 'Telegram is offered on no page: a default of the theme, not a choice'
+rule_sets '\.post-share__links a' 'min-height:2\.75rem' 'a share link is as tall as a thumb'
 contains "$EN_POST" 'data-sharer=x' 'the Twitter button is still offered, under its new name'
 contains "$EN_POST" 'data-sharer=facebook' 'Facebook is still offered'
 contains "$EN_POST" 'data-sharer=hackernews' 'Hacker News is still offered'
@@ -1733,6 +1769,10 @@ valid_utf8
 echo 'Error pages'
 exists "$PUBLIC/404.html" 'en 404 page exists for the catch-all route'
 exists "$PUBLIC/pt-br/404.html" 'pt-br 404 page exists for the localized route'
+contains "$PUBLIC/404.html" 'Page not found</h1>' 'the 404 page says what happened, as its h1'
+contains "$PUBLIC/pt-br/404.html" 'Página não encontrada</h1>' 'in the language of the page'
+in_order "$PUBLIC/404.html" 'id=content>.*href=/speaking/' 'and lists the sections, a way out that is not the back button'
+in_order "$PUBLIC/pt-br/404.html" 'id=content>.*href=/pt-br/palestras/' 'in pt-br too'
 
 echo 'Logo'
 LOGO="$PUBLIC/images/logo.svg"
@@ -1889,6 +1929,23 @@ fi
 # they say nothing about whether the result looks right, which is why the
 # interaction work is signed off by review in both themes rather than by CI.
 echo 'Interaction rules present'
+# The header's controls are controls. The theme's menu button was a <div>, so a phone's
+# navigation could not be opened from a keyboard or found by a screen reader, and its
+# language switch an invisible <select> inside a link to nowhere.
+for page in "$EN_HOME" "$PT_HOME"; do
+    name=${page#"$PUBLIC"/}
+    matches "$page" '<button type=button class=menu-toggle id=menu-toggle-mobile aria-label=Menu aria-expanded=false aria-controls=menu-mobile>' "the phone menu opens from a named button ($name)"
+    occurs "$page" 'class="menu-item theme-switch"' 2 "both headers have the theme switch ($name)"
+    absent_from "$page" '<select' "the language switch is a link, not an invisible select ($name)"
+    matches "$page" '/js/site\.[0-9a-f]+\.js' "the script that keeps the menu state is loaded ($name)"
+done
+matches "$EN_HOME" '<a class="menu-item language" href=/pt-br/ lang=pt-BR hreflang=pt-BR>Português</a>' 'the en page links to the Portuguese one, by name'
+matches "$PT_HOME" '<a class="menu-item language" href=/ lang=en hreflang=en>English</a>' 'and back'
+rule_sets '\.single \.content>p a' 'text-decoration:underline' 'a link in a sentence is underlined, not told by hue alone (1.09:1 in dark)'
+absent_from "$CSS" '#e74c3c' 'code is not the red of the theme, 3.50:1 on its own background'
+rule_sets 'body:has\(#header-mobile\.animate__fadeOutUp\) \.episode \.ep-timeline' 'top:0' 'on a phone the timeline takes the top only when the header is away'
+occurs "$EN_KIT" 'class=kit__copy ' 2 'each bio in the kit has a copy button'
+matches "$EN_KIT" '(©|&copy;)&nbsp;.*2021&ndash;[0-9]{4}<' 'the footer names the copyright in text, not with an icon a screen reader skips'
 contains "$CSS" ':focus-visible' 'keyboard focus styling is present'
 contains "$CSS" 'prefers-reduced-motion' 'reduced-motion guard is present'
 contains "$CSS" '(hover: hover)' 'hover styling is gated to real pointers'

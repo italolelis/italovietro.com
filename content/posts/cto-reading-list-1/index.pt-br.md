@@ -1,5 +1,7 @@
 ---
-title: "CTO's reading list ed.1"
+title: "CTO’s reading list ed.1"
+# The post was never translated: this marks its text as English on the Portuguese page.
+textlang: "en"
 date: 2020-11-05T18:00:00.000Z
 lastmod: 2020-11-05T18:00:00.000Z
 draft: false

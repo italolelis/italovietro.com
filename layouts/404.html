@@ -1,0 +1,20 @@
+{{- /* The 404 page. The theme's drew a random kaomoji as the h1 and offered one icon that
+       pressed the browser's back button, which is no way out for someone who followed a
+       dead link from another site. This says what happened and lists the sections, from
+       the menu, so a renamed one follows. */ -}}
+{{- define "title" }}{{ T "site.notFound" }} - {{ .Site.Title }}{{ end -}}
+
+{{- define "content" -}}
+    <div class="page single special">
+        <h1 class="single-title">{{ T "site.notFound" }}</h1>
+        <div class="content" id="content">
+            <p>{{ T "site.notFoundText" }}</p>
+            <ul>
+                <li><a href="{{ .Site.Home.RelPermalink }}">{{ T "site.home" }}</a></li>
+                {{- range .Site.Menus.main }}
+                <li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>
+                {{- end }}
+            </ul>
+        </div>
+    </div>
+{{- end -}}

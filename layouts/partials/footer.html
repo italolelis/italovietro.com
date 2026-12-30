@@ -79,10 +79,12 @@
             <div class="footer-line" itemscope itemtype="http://schema.org/CreativeWork">
                 {{- /* Copyright year */ -}}
                 {{- if ne .Site.Params.footer.copyright false -}}
-                    <i class="far fa-copyright fa-fw" aria-hidden="true"></i>
+                    {{- /* The character, not the theme's icon: an icon hidden from a
+                           screen reader left the line reading "2021 - 2026". */ -}}
+                    &copy;&nbsp;
                     {{- with .Site.Params.footer.since -}}
                         <span itemprop="copyrightYear">
-                            {{- if lt . now.Year }}{{ . }} - {{ end }}{{ now.Year -}}
+                            {{- if lt . now.Year }}{{ . }}&ndash;{{ end }}{{ now.Year -}}
                         </span>
                     {{- else -}}
                         <span itemprop="copyrightYear">{{ now.Year }}</span>

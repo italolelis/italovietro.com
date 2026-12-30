@@ -1,5 +1,7 @@
 ---
 title: "5 ways to keep up with code as an Engineering Manager"
+# The post was never translated: this marks its text as English on the Portuguese page.
+textlang: "en"
 date: 2018-08-30T22:40:32.169Z
 lastmod: 2018-08-30T22:40:32.169Z
 draft: false

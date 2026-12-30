@@ -7,7 +7,7 @@ draft: false
 
 {{< portrait alt="Italo Vietro, in glasses and a dark sweater, with a prism streak of light on the wall behind him." caption="Headshot:" >}}
 
-I'm VP of Engineering at **[Parloa](https://parloa.com)**. I started fixing computers in João Pessoa, Brazil, moved into software, and spent the last 18 years building teams and systems across Europe.
+I'm VP of Engineering at **[Parloa](https://parloa.com)**. I started fixing computers in João Pessoa, Brazil, moved into software, and have spent 18 years building teams and systems, first in Brazil and then across Europe.
 
 ## What I've learned about people
 
@@ -32,3 +32,7 @@ My systems thinking started in Brazil, building high-load systems that handled c
 Your org chart is your architecture. That's [Conway's Law](https://martinfowler.com/bliki/ConwaysLaw.html), and I've seen it play out everywhere. No amount of design documents will overcome a team structure that pulls in the wrong direction.
 
 At **Babbel** as VP of Platform, I led 120+ people across Core Platform, Infrastructure, Reliability, and Enterprise Ops. Reading [Team Topologies](https://teamtopologies.com/) gave me the language, but the real lesson came from seeing it play out: platform teams fail when they operate as a service desk and succeed when they enable product teams to be autonomous. We pushed FinOps so teams owned their own cloud costs and introduced Shift-Left Testing to catch problems before they reached production.
+
+---
+
+If you'd like me at your event or on your podcast, write to [me@italovietro.com](mailto:me@italovietro.com). What I've done so far is in [Speaking](/speaking/), and a bio and photos are in the [speaker kit](/speaking/kit/).

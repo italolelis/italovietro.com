@@ -1,5 +1,5 @@
 ---
-title: "CTO's reading list ed.1"
+title: "CTO’s reading list ed.1"
 date: 2020-11-05T18:00:00.000Z
 lastmod: 2020-11-05T18:00:00.000Z
 draft: false

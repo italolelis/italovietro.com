@@ -24,6 +24,8 @@ italovietro.com/
 ├── assets/
 │   ├── css/                     # 10 SCSS partials, see below
 │   ├── images/                  # logo.svg, the Plates; the portrait is the speaker kit's headshot
+│   ├── js/site.js               # every page: the phone menu's aria-expanded, and Escape
+│   ├── js/kit.js                # the speaker kit's copy buttons
 │   ├── js/episode.js            # the episode page's timeline; no dependencies
 │   └── music/
 ├── content/                     # see content map below
@@ -97,6 +99,7 @@ layouts/
 │   ├── section.html              # post archive, incl. Elsewhere rows, each an Entry
 │   └── _markup/                  # codeblock render hooks (goat, mermaid, default)
 ├── _default/baseof.html          # theme mirror: .Site.Language.Locale
+├── 404.html                      # what happened, and the sections as ways back in
 ├── index.html                    # the home page: Greeting, intro, Signpost, section (see The home page)
 ├── index.rss.xml, posts/rss.xml, # theme mirrors: .Site.Language.Locale
 │   taxonomy/rss.xml
@@ -111,7 +114,8 @@ layouts/
 │   ├── entry.html                # THE Entry: every list's items, one markup (see its contract below)
 │   ├── plate.html                # a Plate: page, src, alt, role (see Plates); every page that has one
 │   ├── head/seo.html             # theme mirror: .Site.Language.Locale
-│   ├── header.html
+│   ├── header.html               # theme mirror: the menu and theme switches are buttons
+│   ├── language-link.html        # the link to this page in the other language, for both headers
 │   ├── footer.html               # the contact address and the legal pages, on every page
 │   ├── init.html                 # theme version + CDN/analytics scratch setup
 │   ├── internal/x.html, x_simple.html
@@ -139,6 +143,7 @@ The home page is a layout, `layouts/index.html`, that assembles named parts (`CO
 | **Greeting** | `greeting` in front matter, as the page's `<h1>` (`.home-greeting`) |
 | intro | the body above its first heading (`.home-intro`) |
 | **Signpost** | `signpost` in front matter: a sentence with a `{identifier}` where a link goes. The layout swaps each one for a link to the menu entry with that identifier, with that entry's URL and its label lower-cased (`.home-signpost`) |
+| **Invitation** | `invitation` in front matter: how to book Italo to speak, with the address and the speaker kit (`.home-invitation`) |
 | section | the body from its first heading on, "Beyond the Code" (`.home-beyond`) |
 | **Plate** | `{{< plate >}}` in the body, so it comes last; framed by `_plate.scss` like every Plate (see *Plates*) |
 
@@ -164,6 +169,7 @@ What each part is, for the two kinds of page:
 - **"Updated" reads the front matter's `lastmod`, not `.Lastmod`.** With `enableGitInfo` on, Hugo's default puts the date of the last commit to touch the file ahead of the front matter, so a revert of an experiment that changed no word of a post announced that it had been updated (the old footer showed *Updated on 2026-08-09* for two of them). A claim about currency has to be true (ADR-0005). It shows only when the front matter sets a `lastmod` and it falls on a later day than `date`, so a post whose `lastmod` equals its `date`, or that has none, shows no update at all. (A page without a `lastmod` has the key filled in by Hugo with the commit date, a time rather than a string, and the partial ignores that.) Change a post's text, and bump its `lastmod`; `archetypes/default.md` writes one for a new post. The gate reads each post's front matter and compares.
 - **The byline links to the About page**, which is where someone arriving from a search finds out who this is.
 - **A `div`, not a `<header>`.** The theme styles a bare `header` element as the site bar (full width, a grey fill, a hover shadow).
+- **`textlang: "en"`** in a Portuguese post's front matter says its text was never translated: the meta line adds "Em inglês" and the headline, dek and body carry `lang="en"`. Remove it with the translation.
 - Dates are written out in the page's language (`:date_long`: "October 7, 2026", "7 de outubro de 2026") with the day in `datetime`.
 - **Strings are generic keys**, `masthead.*` in `i18n/` (by, reading time, updated, and the Episode meta's based-on, released, length, written-up), and `post.*` for the footer (share, previous, next). The Episode page's own words stay `episode.*`, among them its disclaimer, which is not part of the masthead: it follows it (`</div><p class="ep-disclaimer">`), and it is the one thing an Episode page adds.
 
@@ -228,7 +234,7 @@ SHARE_CARD = True                        # optional: also cut that page's 1200x6
 | `_home.scss` | Home page, all of it but its Plate: the Greeting, the column, the intro, the signpost |
 | `_about.scss` | About page + portrait |
 | `_entry.scss` | **The Entry**, one stylesheet for every list: the row, the title, the muted line and its links, the date column in tabular figures, the note, the book's compact and featured weights, the icon colour per kind, the one hover, and the hairline under an h2 that heads a list of Entries. No page stylesheet restates any of it |
-| `_speaking.scss` | Speaking page: the banner photograph. Its Entries are `_entry.scss`'s |
+| `_speaking.scss` | The picture at the top of a page (a post's too), and the Speaking page's own crop of the stage photo. Its Entries are `_entry.scss`'s |
 | `_kit.scss` | The speaker kit: the facts as a two-column list, the two bios, the photos two to a row with their downloads |
 | `_episode.scss` | Episode pages: the timeline, chapter list, quotes, lessons, figures. Everything scoped under `.episode` (its Plates are `_plate.scss`'s) |
 | `_reading-list.scss` | The reading list's in-page nav and the line under each section heading. Scoped through `.single .content:has(.entry--book)`, so none of it reaches another page |
@@ -307,7 +313,7 @@ Renders an Entry through `layouts/partials/entry.html` (contract below): the tit
 | --- | --- | --- |
 | `title` | yes | |
 | `event` | yes | Event name, plus city where useful |
-| `date` | yes | Free text, e.g. `August 2026` |
+| `date` | yes | `2026-08`, printed in the page's language, or text with no month name in it (`2025`, `2020–2023`) |
 | `type` | yes | `talk` \| `panel` \| `podcast` \| `host` |
 | `video_url` | no | renders **Watch** (*Assistir* in pt-br) |
 | `recordings` | no | pipe-separated `Label=URL` for a talk given more than once |
@@ -319,6 +325,10 @@ Renders an Entry through `layouts/partials/entry.html` (contract below): the tit
 The words of Watch, Slides, Event and Highlights are i18n keys (`entry.watch`, `entry.slides`, `entry.event`, `entry.highlights` in `i18n/`), not template strings: the Portuguese page said all three in English until they were. A recording's own label is written per language in the content.
 
 Type drives icon and accent: `talk` → `fa-microphone` (amber), `panel` → `fa-users` (teal), `podcast` → `fa-podcast` (purple), `host` → `fa-headphones` (amber).
+
+**A `date` written `2026-08` is printed in the page's language** ("August 2026", "agosto de 2026", from `entry.monthYear` in `i18n/`). Anything else ("2025", "2020–2023") prints as written. Never type a month name.
+
+**The groups run newest first**, by the newest Entry in each. When an Entry makes a lower group the newest, move the group in both files, and the order assertion with it.
 
 **Speaking Entries carry no note.** Commit `b551ae7` removed all eight paragraphs: the titles already say what each session was, the voice now sits once at the top of the page next to the invitation, and eight paragraphs in two languages was 400 words per language of translation liability. The shortcode still renders inner content so a single entry *can* carry a note when there is genuinely something to add — but it is not the default, and adding one back to every entry reverses a deliberate decision.
 

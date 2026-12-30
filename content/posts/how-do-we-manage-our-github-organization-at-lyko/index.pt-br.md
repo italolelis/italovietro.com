@@ -1,5 +1,7 @@
 ---
 title: "How do we manage our GitHub Organization at Lykon"
+# The post was never translated: this marks its text as English on the Portuguese page.
+textlang: "en"
 date: 2021-03-20T10:34:51.360Z
 lastmod: 2021-03-20T10:34:51.360Z
 draft: false

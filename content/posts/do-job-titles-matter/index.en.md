@@ -5,6 +5,7 @@ lastmod: 2020-11-15T18:00:00.000Z
 draft: false
 author: "Italo Vietro"
 authorLink: "https://italovietro.com"
+subtitle: "Not a symbol of authority, but a sign of experience, influence and contribution."
 description: "I like to reflect on titles from time to time. Over the past years in my career, I always wondered if job titles matter. That's why I want to share my view on this subject."
 resources:
 - name: "featured-image"
@@ -88,16 +89,16 @@ Becoming a leader of people happens for a series of factors: you're good with pe
 
 What I don't agree is what happens in most places in our industry. To become a leader you have to be at the top of your individual contribution career. And then, from there on, you can become an Engineer Manager, Director, and VP. I saw this kind of career progression in lots of places:
 
-```sh
+```text
 Jr. Engineer -> Engineer -> Sr. Engineer -> Staff Engineer -> Tech Lead -> Engineering Manager
 ```
 
 This is terrible. This will limit or force you to go to a leading/managing position if you want to grow. Not everybody likes, or are a good fit to lead people.
 Let's look at another example of career progression:
 
-```sh
+```text
 Jr. Engineer -> Engineer -> Sr. Engineer -> Staff Engineer -> Principal Engineer
-                                         -> Tech Lead -> Engineering Manager -> Director of Engineering
+Jr. Engineer -> Engineer -> Sr. Engineer -> Tech Lead -> Engineering Manager -> Director of Engineering
 ```
 
 A bit better, right? It is, but now you have another problem. Is a tech lead position supposed to be in a managerial career track?

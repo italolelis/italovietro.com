@@ -63,31 +63,10 @@
                         </span>
                     </span>
                 {{- end -}}
-                <a href="javascript:void(0);" class="menu-item theme-switch" title="{{ T "switchTheme" }}">
+                <button type="button" class="menu-item theme-switch" title="{{ T "switchTheme" }}" aria-label="{{ T "switchTheme" }}">
                     <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-                </a>
-                {{- if hugo.IsMultilingual -}}
-                <a href="javascript:void(0);" class="menu-item language" title="{{ T "selectLanguage" }}">
-                    <i class="fa fa-globe" aria-hidden="true"></i>                      
-                    <select class="language-select" id="language-select-desktop" onchange="location = this.value;">
-                        {{- if eq .Kind "404" -}}
-                            {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
-                            {{- range hugo.Sites -}}
-                                {{- $link := printf "%v/404.html" .LanguagePrefix -}}
-                                <option value="{{ $link }}"{{ if eq . $.Site }} selected{{ end }}>
-                                    {{- .Language.Label -}}
-                                </option>
-                            {{- end -}}
-                        {{- else -}}
-                            {{- range .AllTranslations -}}
-                                <option value="{{ .RelPermalink }}"{{ if eq .Lang $.Lang }} selected{{ end }}>
-                                    {{- .Language.Label -}}
-                                </option>
-                            {{- end -}}
-                        {{- end -}}
-                    </select>
-                </a>
-            {{- end -}}
+                </button>
+                {{- partial "language-link.html" (dict "page" . "full" false) -}}
             </div>
         </div>
     </div>
@@ -125,9 +104,13 @@
                     {{- end -}}
                 </a>
             </div>
-            <div class="menu-toggle" id="menu-toggle-mobile">
+            {{- /* A button. The theme's was a <div> with a click handler: no name, no role
+                   and no tab stop, so on a phone-width screen the navigation could not be
+                   opened from a keyboard or found by a screen reader. assets/js/site.js
+                   keeps aria-expanded true to the class the theme toggles. */ -}}
+            <button type="button" class="menu-toggle" id="menu-toggle-mobile" aria-label="{{ T "site.menu" }}" aria-expanded="false" aria-controls="menu-mobile">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
         </div>
         <div class="menu" id="menu-mobile">
             {{- if .Site.Params.search.enable -}}
@@ -163,32 +146,10 @@
                     {{- .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML -}}
                 </a>
             {{- end -}}
-            <a href="javascript:void(0);" class="menu-item theme-switch" title="{{ T "switchTheme" }}">
+            <button type="button" class="menu-item theme-switch" title="{{ T "switchTheme" }}" aria-label="{{ T "switchTheme" }}">
                 <i class="fas fa-adjust fa-fw" aria-hidden="true"></i>
-            </a>
-            {{- if hugo.IsMultilingual -}}
-            
-                <a href="javascript:void(0);" class="menu-item" title="{{ T "selectLanguage" }}">
-                    <i class="fa fa-globe fa-fw" aria-hidden="true"></i>
-                    <select class="language-select" onchange="location = this.value;">
-                        {{- if eq .Kind "404" -}}
-                            {{- /* https://github.com/dillonzq/LoveIt/issues/378 */ -}}
-                            {{- range hugo.Sites -}}
-                                {{- $link := printf "%v/404.html" .LanguagePrefix -}}
-                                <option value="{{ $link }}"{{ if eq . $.Site }} selected{{ end }}>
-                                    {{- .Language.Label -}}
-                                </option>
-                            {{- end -}}
-                        {{- else -}}
-                            {{- range .AllTranslations -}}
-                                <option value="{{ .RelPermalink }}"{{ if eq .Lang $.Lang }} selected{{ end }}>
-                                    {{- .Language.Label -}}
-                                </option>
-                            {{- end -}}
-                        {{- end -}}
-                    </select>
-                </a>
-            {{- end -}}
+            </button>
+            {{- partial "language-link.html" (dict "page" . "full" true) -}}
         </div>
     </div>
 </header>

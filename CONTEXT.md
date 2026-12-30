@@ -12,6 +12,10 @@ _Avoid_: Container, wrapper, content width, column width
 The sentence on the home page that links to each section and says which ones are still moving. It replaced a four-row list of labelled routes, which repeated the navigation one line below it. Routing is its job; the navigation's job is getting there from anywhere. Its links are the menu's: the sentence is copy, and the URLs are not.
 _Avoid_: Route list, section cards, links block, secondary nav
 
+**Invitation**:
+The sentence on the home page, after the Signpost, that says how to book Italo to speak: the address and the speaker kit. Its own paragraph, because the Signpost's links are the menu's and nothing else. About closes on the same thing in its own words.
+_Avoid_: Call to action, CTA, contact block, contact form
+
 **Greeting**:
 The line opening the home page — "Hey 👋", "Oi 👋". It is the loudest text on the page and is the page's `<h1>`, styled as a heading, not as body text. It greets and nothing else; the paragraph beneath it does the introducing. It is not the site title, which lives in the header, and it is not a tagline — the aphorism that used to sit here read as a claim made before anything had been said.
 _Avoid_: Tagline, subtitle, headline, strapline, hero text
